@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c40">
+  <meta name="description" content="AI 原生网格平台的进度汇报。首次专题：已有工作的架构调研、九层对照与实现边界。">
+  <meta property="og:title" content="AI 原生网格平台 · 进度汇报">
+  <meta property="og:description" content="查看项目路线、已有工作的架构拆解、九层对照及可追溯来源。">
+  <title>AI 原生网格平台 · 进度汇报</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-view">跳到正文</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#report/2026-11-28/overview" aria-label="AI 原生网格平台首页">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 36 12v17L20 38 4 29V12Z M4 12l16 9 16-9M20 21v17M20 3v18M4 29l16-8 16 8"/></svg>
+        <span><strong>AI 原生网格平台</strong><small>项目进度与技术汇报</small></span>
+      </a>
+      <nav class="global-nav" aria-label="主导航">
+        <a href="#report/2026-11-28/overview" data-nav="report">本期汇报</a>
+        <a href="#plan" data-nav="plan">项目路线</a>
+        <a href="#reports" data-nav="reports">汇报记录</a>
+        <a href="#sources" data-nav="sources">资料与来源</a>
+      </nav>
+      <div class="header-actions">
+        <button class="button button-quiet" id="print-action" type="button" title="打印本期汇报">打印汇报</button>
+        <button class="button button-dark" id="present-action" type="button" aria-pressed="false">汇报模式</button>
+      </div>
+    </div>
+  </header>
+  <div class="workspace" id="workspace">
+    <aside class="report-sidebar" id="report-sidebar" aria-label="本期汇报目录">
+      <div class="sidebar-eyebrow">本期内容</div>
+      <div class="sidebar-date" id="sidebar-date">2026.11.28</div>
+      <nav id="report-nav" class="report-nav" aria-label="报告章节"></nav>
+      <div class="sidebar-context">
+        <span class="label">当前工作</span>
+        <strong>前期架构调研</strong>
+        <p>已形成源码与文档对照，运行和性能验证尚未开展。</p>
+        <a class="text-link" href="#plan">查看项目路线</a>
+      </div>
+      <div class="sidebar-download">
+        <span class="label">本次调研材料</span>
+        <a href="downloads/architecture-review.md" download>下载完整调研文档 <span>MD</span></a>
+        <a href="downloads/source-index.json" download>下载固定版本来源 <span>JSON</span></a>
+      </div>
+    </aside>
+    <main id="main-view" class="main-view" tabindex="-1">
+      <div class="initial-copy"><p>AI 原生网格平台 · 首次汇报</p><h1>已有工作的架构调研</h1><p>对照 MeshKit、SALOME/SMESH、Gmsh、Foam-Agent 和 MADA 的模块、数据、执行与验收机制。</p><a href="downloads/architecture-review.md">阅读完整调研文档</a></div>
+    </main>
+  </div>
+  <footer class="site-footer"><span>AI 原生网格平台 · 进度汇报</span><span>架构调研截至 2026.11.28 · 平台架构为设计目标</span><a href="https://github.com/chilazy01-blip/chilazy01-blip.github.io/tree/main/public/mesh-platform" target="_blank" rel="noopener noreferrer">网站仓库</a></footer>
+  <div class="presentation-toolbar" id="presentation-toolbar" hidden aria-label="汇报控制">
+    <button type="button" class="button" id="slide-prev" aria-label="上一页">上一页</button>
+    <div><strong id="slide-position"></strong><span>左右键翻页 · Esc 退出</span></div>
+    <button type="button" class="button" id="slide-next" aria-label="下一页">下一页</button>
+    <button type="button" class="button button-quiet" id="exit-presentation">退出汇报</button>
+  </div>
+  <dialog id="evidence-dialog" class="evidence-dialog" aria-labelledby="evidence-title"><div class="dialog-header"><div><span class="eyebrow">固定版本依据</span><h2 id="evidence-title">本页源码依据</h2></div><button type="button" class="button button-quiet" id="close-evidence">关闭</button></div><div id="evidence-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="print-deck"></div>
+  <noscript><div class="noscript-note">浏览器未启用 JavaScript。请下载侧栏中的完整调研文档阅读。</div></noscript>
+</body>
+</html>

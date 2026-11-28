@@ -20,6 +20,10 @@ jobs:
         uses: actions/checkout@v6
       - name: Build static report
         run: python3 build.py
+      - name: Build mesh platform progress site
+        run: |
+          python3 mesh-platform/build.py --publish-directory public/mesh-platform
+          python3 mesh-platform/checks/static.py
       - name: Verify links and asset checksums
         run: python3 checks/static.py
       - name: Configure Pages

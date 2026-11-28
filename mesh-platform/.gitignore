@@ -1,0 +1,7 @@
+__pycache__/
+checks/*.png
+checks/*.pdf
+checks/*-results.json
+checks/deployment.json
+*.zip
+dist/

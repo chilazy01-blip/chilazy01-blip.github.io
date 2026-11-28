@@ -1,0 +1,566 @@
+{
+  "review_date": "2026-11-28",
+  "report": "开源网格项目架构对照-20261128.md",
+  "method": "Static inspection of pinned source files and primary documentation. No builds, software executions, or performance measurements.",
+  "projects": [
+    {
+      "key": "meshkit",
+      "repo": "meshguy/meshkit",
+      "sha": "5389c057104f1a2e1cb08e1f01451a49b2264f23"
+    },
+    {
+      "key": "smesh",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74"
+    },
+    {
+      "key": "gmsh",
+      "repo": "live-clones/gmsh",
+      "sha": "e9aa756b9490d0025349c97c59eaf249fcb42dd2"
+    },
+    {
+      "key": "foam",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e"
+    },
+    {
+      "key": "mada",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47"
+    },
+    {
+      "key": "madatools",
+      "repo": "llnl/mada-tools",
+      "sha": "ea2cd365f170c7a3645f4ea3d72711580aff923f"
+    }
+  ],
+  "files": [
+    {
+      "key": "foam",
+      "path": "src/main.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/main.py",
+      "bytes": 13609,
+      "sha256": "cd7a9737ba26e83839e9f4798e517519f484a8c8a42b763bc0b88955e7318a06"
+    },
+    {
+      "key": "foam",
+      "path": "src/models.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/models.py",
+      "bytes": 2936,
+      "sha256": "044cb1e8746f77e9f4783b6ef02b14bcced5d6598afe12e535b78fc783af2bed"
+    },
+    {
+      "key": "foam",
+      "path": "src/router_func.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/router_func.py",
+      "bytes": 7109,
+      "sha256": "04862d43925f9ca803c215c8411f59bb05b35468c963f66b2edb973dc47f9e0a"
+    },
+    {
+      "key": "foam",
+      "path": "src/config.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/config.py",
+      "bytes": 10339,
+      "sha256": "9439b3cd52ac5a5d233ea075487e85dc22ce9782c8efcded5e4038fbc0e9de85"
+    },
+    {
+      "key": "foam",
+      "path": "src/services/stage_plan.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/stage_plan.py",
+      "bytes": 16206,
+      "sha256": "ca71595bf869d4fd1d673ec1bef1cb796f8632cc58ed8cfe56ebe1fbbed06f3d"
+    },
+    {
+      "key": "foam",
+      "path": "src/services/mesh.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/mesh.py",
+      "bytes": 13060,
+      "sha256": "b8a0cbfd6487132d6aa8e8b42bfe7e743816330b0930c9ad822d46e0a9e2398e"
+    },
+    {
+      "key": "foam",
+      "path": "src/services/meshing.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/meshing.py",
+      "bytes": 60832,
+      "sha256": "6866ca3a93a84208012f3d7e400e5ef76addb58a88490f916db589b6e4ff17c9"
+    },
+    {
+      "key": "foam",
+      "path": "src/services/review.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/review.py",
+      "bytes": 25950,
+      "sha256": "01a79aa630bea620fa655fbdcf2c884802a94def409a328ea4ec18204acff1ca"
+    },
+    {
+      "key": "foam",
+      "path": "src/services/static_review.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/static_review.py",
+      "bytes": 21004,
+      "sha256": "e1e8d1d458b0fcbc2025843dceba69f6f1bda442a9241e220f8277e8ed8cefda"
+    },
+    {
+      "key": "foam",
+      "path": "src/services/case_workspace.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/case_workspace.py",
+      "bytes": 13757,
+      "sha256": "d9156231e14aa3a2cb17d9392154e09a367a98442348a9e71f48359edcd5af12"
+    },
+    {
+      "key": "foam",
+      "path": "docs/mcp.md",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/docs/mcp.md",
+      "bytes": 7282,
+      "sha256": "3492547811ff1d4faa44404bfb47d2303294f1cd1fa7bce3d0022a38ce7575dd"
+    },
+    {
+      "key": "meshkit",
+      "path": "src/core/meshkit/MeshOp.hpp",
+      "repo": "meshguy/meshkit",
+      "sha": "5389c057104f1a2e1cb08e1f01451a49b2264f23",
+      "url": "https://raw.githubusercontent.com/meshguy/meshkit/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/meshkit/MeshOp.hpp",
+      "bytes": 5142,
+      "sha256": "da9aeb9e2b26b1414b03d8fd0854fc510094d93e2fc7bb3ba0ded43b03c607f5"
+    },
+    {
+      "key": "meshkit",
+      "path": "src/core/meshkit/MKGraph.hpp",
+      "repo": "meshguy/meshkit",
+      "sha": "5389c057104f1a2e1cb08e1f01451a49b2264f23",
+      "url": "https://raw.githubusercontent.com/meshguy/meshkit/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/meshkit/MKGraph.hpp",
+      "bytes": 5565,
+      "sha256": "4b8a6217c2dd83dba88bdc6cf2a40d37d1aa4a93e482856885eeb1e362b82b7a"
+    },
+    {
+      "key": "meshkit",
+      "path": "src/core/MKGraph.cpp",
+      "repo": "meshguy/meshkit",
+      "sha": "5389c057104f1a2e1cb08e1f01451a49b2264f23",
+      "url": "https://raw.githubusercontent.com/meshguy/meshkit/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/MKGraph.cpp",
+      "bytes": 10538,
+      "sha256": "8927373a9499ae89b0997d7c887c84e8e029ddf1f0cb77fccdd5f77ce63ad65d"
+    },
+    {
+      "key": "meshkit",
+      "path": "src/core/meshkit/ModelEnt.hpp",
+      "repo": "meshguy/meshkit",
+      "sha": "5389c057104f1a2e1cb08e1f01451a49b2264f23",
+      "url": "https://raw.githubusercontent.com/meshguy/meshkit/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/meshkit/ModelEnt.hpp",
+      "bytes": 23369,
+      "sha256": "3316b766a66728f30b3d88841eca79a554c416dfb7c05591cd4bd60a3264a629"
+    },
+    {
+      "key": "meshkit",
+      "path": "doc/userguide/thegraph.h",
+      "repo": "meshguy/meshkit",
+      "sha": "5389c057104f1a2e1cb08e1f01451a49b2264f23",
+      "url": "https://raw.githubusercontent.com/meshguy/meshkit/5389c057104f1a2e1cb08e1f01451a49b2264f23/doc/userguide/thegraph.h",
+      "bytes": 4422,
+      "sha256": "e111b2c888e64c813af8e5c5c346760dca57943d5cd242f2cb09139b629459f4"
+    },
+    {
+      "key": "meshkit",
+      "path": "doc/userguide/interfaces.h",
+      "repo": "meshguy/meshkit",
+      "sha": "5389c057104f1a2e1cb08e1f01451a49b2264f23",
+      "url": "https://raw.githubusercontent.com/meshguy/meshkit/5389c057104f1a2e1cb08e1f01451a49b2264f23/doc/userguide/interfaces.h",
+      "bytes": 1928,
+      "sha256": "898c561dc109bd2a3700031881b132a573ab1077851a247c0227b364d3769719"
+    },
+    {
+      "key": "smesh",
+      "path": "src/SMESH/SMESH_Gen.hxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_Gen.hxx",
+      "bytes": 7726,
+      "sha256": "1560425f4096e35e0964b02dc116beae4836d816ede110f66a2e167fc93b6002"
+    },
+    {
+      "key": "smesh",
+      "path": "src/SMESH/SMESH_Mesh.hxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_Mesh.hxx",
+      "bytes": 17144,
+      "sha256": "6df333ab2fb90c7a3598cb5445279477f754b85f24a90edea61ac221a111d6f9"
+    },
+    {
+      "key": "smesh",
+      "path": "src/SMESH/SMESH_subMesh.hxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_subMesh.hxx",
+      "bytes": 13038,
+      "sha256": "1693e9b263aa165434f27868a190af8106507e81baaeaec14b330ac0f31fe846"
+    },
+    {
+      "key": "smesh",
+      "path": "src/SMESH/SMESH_Algo.hxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_Algo.hxx",
+      "bytes": 19867,
+      "sha256": "f92fc89b598939640744ba7071351237b638ba5f5f6e1f9b100e8e5bc76ef02d"
+    },
+    {
+      "key": "smesh",
+      "path": "src/SMESHDS/SMESHDS_Mesh.hxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESHDS/SMESHDS_Mesh.hxx",
+      "bytes": 41105,
+      "sha256": "d39daf3a213ca361c777d384a2f1640a4a2b35d218028a8e11941080b7a3c2ec"
+    },
+    {
+      "key": "smesh",
+      "path": "src/SMDS/SMDS_Mesh.hxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMDS/SMDS_Mesh.hxx",
+      "bytes": 43148,
+      "sha256": "c765561fd3ccf6ae6faa8271247a74728144b9e3729150c7f03845cd2d4174df"
+    },
+    {
+      "key": "smesh",
+      "path": "src/SMESHDS/SMESH_Controls.hxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESHDS/SMESH_Controls.hxx",
+      "bytes": 2640,
+      "sha256": "ecb9357d3fcb001c11f4a515a7669d1b7ab102f55414ba68a7965912da864894"
+    },
+    {
+      "key": "gmsh",
+      "path": "src/geo/GModel.h",
+      "repo": "live-clones/gmsh",
+      "sha": "e9aa756b9490d0025349c97c59eaf249fcb42dd2",
+      "url": "https://raw.githubusercontent.com/live-clones/gmsh/e9aa756b9490d0025349c97c59eaf249fcb42dd2/src/geo/GModel.h",
+      "bytes": 44962,
+      "sha256": "acf8b32137b85805aa76d91cc177179c9dc43535ace009d3a5e49d7a2d549c0d"
+    },
+    {
+      "key": "gmsh",
+      "path": "src/geo/GEntity.h",
+      "repo": "live-clones/gmsh",
+      "sha": "e9aa756b9490d0025349c97c59eaf249fcb42dd2",
+      "url": "https://raw.githubusercontent.com/live-clones/gmsh/e9aa756b9490d0025349c97c59eaf249fcb42dd2/src/geo/GEntity.h",
+      "bytes": 15424,
+      "sha256": "251f79ebe1dcf02a190305c80cec3e07371fa8c0b2e5cada5daa9f4ff45f40f3"
+    },
+    {
+      "key": "gmsh",
+      "path": "src/geo/MElement.h",
+      "repo": "live-clones/gmsh",
+      "sha": "e9aa756b9490d0025349c97c59eaf249fcb42dd2",
+      "url": "https://raw.githubusercontent.com/live-clones/gmsh/e9aa756b9490d0025349c97c59eaf249fcb42dd2/src/geo/MElement.h",
+      "bytes": 24454,
+      "sha256": "662393f1014f3782c069bcdd013868abb0e7479b24971886ff39de7a6a7baba8"
+    },
+    {
+      "key": "gmsh",
+      "path": "src/geo/GModelIO_OCC.h",
+      "repo": "live-clones/gmsh",
+      "sha": "e9aa756b9490d0025349c97c59eaf249fcb42dd2",
+      "url": "https://raw.githubusercontent.com/live-clones/gmsh/e9aa756b9490d0025349c97c59eaf249fcb42dd2/src/geo/GModelIO_OCC.h",
+      "bytes": 45705,
+      "sha256": "db8470c26b48e0348227f03ec4626e6a99d822b2effd44e25dd743672a9beea5"
+    },
+    {
+      "key": "mada",
+      "path": "docs/developer_guide/architecture.md",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/docs/developer_guide/architecture.md",
+      "bytes": 3650,
+      "sha256": "d40b5c106ff95d3b1c345741e352c925be67848ef632f6ad630aff5823406fe3"
+    },
+    {
+      "key": "mada",
+      "path": "README.md",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/README.md",
+      "bytes": 11258,
+      "sha256": "267551329cd37301c3ec1c8f7e562ea7fa23c4b6dfa7ec85c4588cd2a4047fdd"
+    },
+    {
+      "key": "mada",
+      "path": "src/mada/core/orchestrator.py",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/orchestrator.py",
+      "bytes": 56458,
+      "sha256": "502bff6428c256860acde7a51f477a78676d256e90defe2a705fdc831f4ddae0"
+    },
+    {
+      "key": "mada",
+      "path": "src/mada/core/coordinator.py",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/coordinator.py",
+      "bytes": 3425,
+      "sha256": "20c2df7efcde168513e6cda2714c4787497722d7a0c1ef96bbe31f4cc1224faf"
+    },
+    {
+      "key": "mada",
+      "path": "src/mada/core/orchestration/base_strategy.py",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/orchestration/base_strategy.py",
+      "bytes": 10965,
+      "sha256": "f4c7bea8caa924346fbd1f92c5515c97fc9594114678e5d1315ea28a5200a0b0"
+    },
+    {
+      "key": "mada",
+      "path": "src/mada/core/orchestration/agent_as_tool_strategy.py",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/orchestration/agent_as_tool_strategy.py",
+      "bytes": 10201,
+      "sha256": "5400e4a31ffdbfc02bc28583c5ecc207b415662bbe883be266021d69e24b4afb"
+    },
+    {
+      "key": "mada",
+      "path": "src/mada/core/config/orchestration.py",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/config/orchestration.py",
+      "bytes": 3855,
+      "sha256": "896860af4b15a606dc4ea9368de73d31d2cb176e0c6e7c60fd4e6a393e1bbad2"
+    },
+    {
+      "key": "mada",
+      "path": "docs/user_guide/configuration.md",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/docs/user_guide/configuration.md",
+      "bytes": 27819,
+      "sha256": "38b6309fd64cb01befa3c9d7586e7c9358548770d24ce198d44290fc4422d814"
+    },
+    {
+      "key": "foam",
+      "path": "src/utils.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/utils.py",
+      "bytes": 70600,
+      "sha256": "48f58d5d8e8aa00172c3c86886bd57480135eb2946c6a7e0e6c2219903ab39fb"
+    },
+    {
+      "key": "meshkit",
+      "path": "src/core/ModelEnt.cpp",
+      "repo": "meshguy/meshkit",
+      "sha": "5389c057104f1a2e1cb08e1f01451a49b2264f23",
+      "url": "https://raw.githubusercontent.com/meshguy/meshkit/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/ModelEnt.cpp",
+      "bytes": 42313,
+      "sha256": "d1a3c10586c39a3ba0e7d50a2c55c50e43ff44c5d12e083ab601af448879704e"
+    },
+    {
+      "key": "meshkit",
+      "path": "src/core/meshkit/GraphNode.hpp",
+      "repo": "meshguy/meshkit",
+      "sha": "5389c057104f1a2e1cb08e1f01451a49b2264f23",
+      "url": "https://raw.githubusercontent.com/meshguy/meshkit/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/meshkit/GraphNode.hpp",
+      "bytes": 5835,
+      "sha256": "92c301a50e5ecdb6d451b1a012f470ff932cc6469a091d770b9fc4d5beff3ada"
+    },
+    {
+      "key": "smesh",
+      "path": "src/SMESH/SMESH_Gen.cxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_Gen.cxx",
+      "bytes": 54455,
+      "sha256": "b3f7ff10ce2bd364c5954bf168989773ffb73d8900bfcd2b8640b91f0a0deec6"
+    },
+    {
+      "key": "smesh",
+      "path": "src/SMESH/SMESH_subMesh.cxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_subMesh.cxx",
+      "bytes": 91483,
+      "sha256": "0a009ef247bde53d81f53e25ee91317d1671bcb8fdaa0f007e0b8db51bd9e6cf"
+    },
+    {
+      "key": "smesh",
+      "path": "src/SMESH_I/SMESH_Gen_i.hxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH_I/SMESH_Gen_i.hxx",
+      "bytes": 35763,
+      "sha256": "ab669a3fe6678d584fc4086f5d0061bf41a5efc8242381053eee1b8b34a18876"
+    },
+    {
+      "key": "mada",
+      "path": "src/mada/core/orchestration/magentic_strategy.py",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/orchestration/magentic_strategy.py",
+      "bytes": 37210,
+      "sha256": "dcca3b42961ba651158bc233cfcfe213fc364adb9189f5d3c036cbaa3eea5e54"
+    },
+    {
+      "key": "mada",
+      "path": "src/mada/core/database/session_manager.py",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/database/session_manager.py",
+      "bytes": 6476,
+      "sha256": "452f4132b2a41079987a42ff7bdb6782e0f026c45f91f7c4342e10398f06d399"
+    },
+    {
+      "key": "gmsh",
+      "path": "api/gmsh.h",
+      "repo": "live-clones/gmsh",
+      "sha": "e9aa756b9490d0025349c97c59eaf249fcb42dd2",
+      "url": "https://raw.githubusercontent.com/live-clones/gmsh/e9aa756b9490d0025349c97c59eaf249fcb42dd2/api/gmsh.h",
+      "bytes": 260952,
+      "sha256": "950848a6eac51902de56728d52a851478926feb55a420750a70cd906be05da2e"
+    },
+    {
+      "key": "madatools",
+      "path": "docs/user_guide/supported_servers/geometry/index.md",
+      "repo": "llnl/mada-tools",
+      "sha": "ea2cd365f170c7a3645f4ea3d72711580aff923f",
+      "url": "https://raw.githubusercontent.com/llnl/mada-tools/ea2cd365f170c7a3645f4ea3d72711580aff923f/docs/user_guide/supported_servers/geometry/index.md",
+      "bytes": 397,
+      "sha256": "dc75fc893536818d496c5faa84cdd7b91c02f19df4f3972c0826ccaa1d5171b7"
+    },
+    {
+      "key": "madatools",
+      "path": "docs/developer_guide/architecture.md",
+      "repo": "llnl/mada-tools",
+      "sha": "ea2cd365f170c7a3645f4ea3d72711580aff923f",
+      "url": "https://raw.githubusercontent.com/llnl/mada-tools/ea2cd365f170c7a3645f4ea3d72711580aff923f/docs/developer_guide/architecture.md",
+      "bytes": 4825,
+      "sha256": "cbc38e8fac942a50a7d13af4bc9bb86c99cbf2d73cd8ac6c3a0600d2814773bb"
+    },
+    {
+      "key": "madatools",
+      "path": "src/mada_tools/extensions/builtins.py",
+      "repo": "llnl/mada-tools",
+      "sha": "ea2cd365f170c7a3645f4ea3d72711580aff923f",
+      "url": "https://raw.githubusercontent.com/llnl/mada-tools/ea2cd365f170c7a3645f4ea3d72711580aff923f/src/mada_tools/extensions/builtins.py",
+      "bytes": 2207,
+      "sha256": "a50f89a3006b9cdcc55d2c64388a8a204f1289587842120b4800b23dfc9ea90e"
+    },
+    {
+      "key": "smesh",
+      "path": "src/Controls/SMESH_ControlsDef.hxx",
+      "repo": "SalomePlatform/smesh",
+      "sha": "83f8bf48211b922fb47623be7a74746a87f97d74",
+      "url": "https://raw.githubusercontent.com/SalomePlatform/smesh/83f8bf48211b922fb47623be7a74746a87f97d74/src/Controls/SMESH_ControlsDef.hxx",
+      "bytes": 43923,
+      "sha256": "94dbec39a108704fa5bf4b54cbde04cdda0a7b9101056dd8a520feb9177f3b53"
+    },
+    {
+      "key": "foam",
+      "path": "src/services/plan.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/plan.py",
+      "bytes": 35220,
+      "sha256": "0a70a14d0d88a4501af6780f18ddf1ce0801f9c26688c79fcaeab5bae6e9bdfd"
+    },
+    {
+      "key": "foam",
+      "path": "src/services/workflow_report.py",
+      "repo": "csml-rpi/Foam-Agent",
+      "sha": "ac1b19ee7b800be26ad6970974df66f39b861b9e",
+      "url": "https://raw.githubusercontent.com/csml-rpi/Foam-Agent/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/workflow_report.py",
+      "bytes": 16377,
+      "sha256": "add9aedf38d032fec243cff8d4af4bdf9c6c4a7626ebeadd6ba48e7f094e6e8f"
+    },
+    {
+      "key": "madatools",
+      "path": "README.md",
+      "repo": "llnl/mada-tools",
+      "sha": "ea2cd365f170c7a3645f4ea3d72711580aff923f",
+      "url": "https://raw.githubusercontent.com/llnl/mada-tools/ea2cd365f170c7a3645f4ea3d72711580aff923f/README.md",
+      "bytes": 10514,
+      "sha256": "a13f193d493fe5920b2df5e9c8e7c5dc742937945a684096865f0a1fe4baa170"
+    },
+    {
+      "key": "mada",
+      "path": "configs/orchestrator_vertex_cfd.json",
+      "repo": "llnl/mada",
+      "sha": "b245bc8efd0dba40dafde30ca788a35888908f47",
+      "url": "https://raw.githubusercontent.com/llnl/mada/b245bc8efd0dba40dafde30ca788a35888908f47/configs/orchestrator_vertex_cfd.json",
+      "bytes": 2303,
+      "sha256": "594928355c6c3986f38d450bbcd039df32b5dc1e2ae75eafb5e09857d5c1047a"
+    }
+  ],
+  "documentation_references": {
+    "MK_graph": "https://github.com/meshguy/meshkit/blob/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/MKGraph.cpp#L227",
+    "MK_node": "https://github.com/meshguy/meshkit/blob/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/meshkit/GraphNode.hpp#L20",
+    "MK_op": "https://github.com/meshguy/meshkit/blob/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/meshkit/MeshOp.hpp#L14",
+    "MK_ent": "https://github.com/meshguy/meshkit/blob/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/meshkit/ModelEnt.hpp#L18",
+    "MK_commit": "https://github.com/meshguy/meshkit/blob/5389c057104f1a2e1cb08e1f01451a49b2264f23/src/core/ModelEnt.cpp#L338",
+    "MK_interfaces": "https://github.com/meshguy/meshkit/blob/5389c057104f1a2e1cb08e1f01451a49b2264f23/doc/userguide/interfaces.h",
+    "SM_gen": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_Gen.cxx#L459",
+    "SM_algo": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_Algo.hxx#L140",
+    "SM_state": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_subMesh.hxx#L99",
+    "SM_state_impl": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_subMesh.cxx#L2097",
+    "SM_data": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESHDS/SMESHDS_Mesh.hxx#L91",
+    "SM_smds": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMDS/SMDS_Mesh.hxx#L57",
+    "SM_controls": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/Controls/SMESH_ControlsDef.hxx#L131",
+    "SM_interfaces": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH_I/SMESH_Gen_i.hxx#L181",
+    "SM_plugins": "https://docs.salome-platform.org/latest/extra/SALOME_Mesh_Plugins.pdf",
+    "SM_overview": "https://www.salome-platform.org/?page_id=374",
+    "G_model": "https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/src/geo/GModel.h#L48",
+    "G_entity": "https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/src/geo/GEntity.h#L30",
+    "G_element": "https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/src/geo/MElement.h",
+    "G_generate": "https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/api/gmsh.h#L712",
+    "G_quality": "https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/api/gmsh.h#L1232",
+    "G_sync": "https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/api/gmsh.h#L3862",
+    "G_guide": "https://gmsh.info/doc/texinfo/#Information-for-developers",
+    "F_graph": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/main.py#L43",
+    "F_state": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/utils.py#L928",
+    "F_plan": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/meshing.py#L32",
+    "F_ops": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/models.py#L53",
+    "F_router": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/router_func.py#L79",
+    "F_native": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/mesh.py#L54",
+    "F_snap": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/case_workspace.py#L37",
+    "F_commit": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/case_workspace.py#L183",
+    "F_static": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/static_review.py#L258",
+    "F_report": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/workflow_report.py#L143",
+    "F_rag": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/src/services/plan.py#L175",
+    "F_mcp": "https://github.com/csml-rpi/Foam-Agent/blob/ac1b19ee7b800be26ad6970974df66f39b861b9e/docs/mcp.md",
+    "M_arch": "https://github.com/llnl/mada/blob/b245bc8efd0dba40dafde30ca788a35888908f47/docs/developer_guide/architecture.md",
+    "M_orch": "https://github.com/llnl/mada/blob/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/orchestrator.py#L1",
+    "M_mode": "https://github.com/llnl/mada/blob/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/config/orchestration.py#L16",
+    "M_agenttool": "https://github.com/llnl/mada/blob/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/orchestration/agent_as_tool_strategy.py#L22",
+    "M_magentic": "https://github.com/llnl/mada/blob/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/orchestration/magentic_strategy.py#L100",
+    "M_db": "https://github.com/llnl/mada/blob/b245bc8efd0dba40dafde30ca788a35888908f47/src/mada/core/database/session_manager.py#L24",
+    "M_readme": "https://github.com/llnl/mada/blob/b245bc8efd0dba40dafde30ca788a35888908f47/README.md",
+    "MT_geometry": "https://github.com/llnl/mada-tools/blob/ea2cd365f170c7a3645f4ea3d72711580aff923f/docs/user_guide/supported_servers/geometry/index.md",
+    "MT_manifest": "https://github.com/llnl/mada-tools/blob/ea2cd365f170c7a3645f4ea3d72711580aff923f/src/mada_tools/extensions/builtins.py#L16",
+    "MT_arch": "https://github.com/llnl/mada-tools/blob/ea2cd365f170c7a3645f4ea3d72711580aff923f/docs/developer_guide/architecture.md",
+    "M_paper": "https://arxiv.org/html/2603.11515v1",
+    "P_paper": "https://link.springer.com/article/10.1007/s12206-026-0334-6",
+    "P_code": "https://figshare.com/articles/dataset/Pymapdl_code_PAMF_/28208666"
+  }
+}

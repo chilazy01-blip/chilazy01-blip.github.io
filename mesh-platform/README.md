@@ -1,0 +1,61 @@
+# AI 原生网格平台进度汇报网站
+
+网站地址：https://chilazy01-blip.github.io/mesh-platform/
+
+独立的网格平台汇报区，发布到 chilazy01-blip/chilazy01-blip.github.io 仓库的 public/mesh-platform。原有主站内容保持原来的路径和入口。
+
+首次汇报是 2026 年 11 月 28 日的已有工作架构调研。页面提供五个项目架构拆解、九层职责映射、项目路线、报告归档、固定版本来源检索、离线下载和汇报模式。
+
+## 内容与构建
+
+- content/report.json 保存首次架构调研的结构化内容及平台路线摘要。
+- content/source-index.json 固定 6 个仓库、53 个关键文件的来源版本。
+- content/architecture-review.md 是适合随网站分发的完整调研文档副本。
+- src 保存页面、样式和交互；dist 是可以直接部署的完整静态网站。
+- build.py 使用 Python 标准库构建，无需 Node、数据库或 CDN。
+- checks 保存本地检查脚本和验证记录，不作为网站公开内容。
+
+运行 python3 build.py 后，使用 python3 -m http.server 8765 --directory dist 本地预览。
+
+## 汇报与离线使用
+
+网页“汇报模式”可用左右键翻页，Esc 退出。架构图和来源数据均随静态文件提供，不依赖外部图表服务。“打印汇报”输出本期报告的各页。
+
+保持 dist 的目录结构，打开 index.html 即可离线阅读。外部源码链接仍需网络。
+
+## 追加后续进度
+
+在 content/updates 中新增按日期命名的 JSON 文件，再运行 build.py。新报告进入汇报记录，并按日期排序；旧报告保留。
+
+文件包含以下字段：
+
+~~~json
+{
+  "id": "实际汇报日期",
+  "date": "YYYY-MM-DD",
+  "kind": "progress",
+  "title": "本次汇报标题",
+  "summary": "本次进展概述",
+  "updates": [
+    {"title": "具体进展", "status": "实际状态", "detail": "证据范围与结果"}
+  ],
+  "next": [
+    {"title": "后续工作", "detail": "拟进行的具体事项"}
+  ],
+  "evidence": [
+    {"title": "证据名称", "url": "可公开访问的链接"}
+  ]
+}
+~~~
+
+此处字段仅为格式说明，不会生成未来进展或自动改变阶段状态。后续阶段通过验收后，再更新路线中的实际状态。
+
+## 发布
+
+GitHub Pages 仓库根目录的 mesh-platform 保存本网站源码。现有发布工作流构建该目录，并把输出同步到 public/mesh-platform，与原主站一同发布。
+
+在网站仓库根目录运行 python3 mesh-platform/build.py --publish-directory public/mesh-platform，再运行 python3 mesh-platform/checks/static.py。首次发布已同时提交源码和网页；后续修改、追加报告后提交并推送 main，GitHub Actions 会重新构建。
+
+每次只提交网格汇报区的相关变更，发布前检查差异与远端新提交。
+
+首次发布记录保存在 checks/deployment.json。凭据和部署密钥不随网站或源码提交。

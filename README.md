@@ -135,3 +135,7 @@ python3 checks/static.py
 官方说明：https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 
 账号切换、登录或授权应在 GitHub/连接设置界面完成，不要把密码或令牌写入本目录或对话。
+
+## 网格平台进度汇报
+
+网格平台另设独立汇报区：[AI 原生网格平台](https://chilazy01-blip.github.io/mesh-platform/)。首次内容是 2026 年 11 月 28 日的已有工作架构调研。源码与更新方式见 [mesh-platform/README.md](mesh-platform/README.md)。

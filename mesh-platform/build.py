@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Build the self-contained mesh-platform progress site."""
+from pathlib import Path
+import json
+import shutil
+import hashlib
+import argparse
+
+ROOT = Path(__file__).resolve().parent
+WORKSPACE = ROOT.parents[1]
+OUT = ROOT / 'dist'
+DATA = json.loads((ROOT / 'content/report.json').read_text())
+SOURCE_INDEX = WORKSPACE / '网格/开源网格项目架构对照-来源索引-20261128.json'
+REVIEW = WORKSPACE / '网格/开源网格项目架构对照-20261128.md'
+
+def build():
+    for name in ('assets', 'downloads'):
+        (OUT / name).mkdir(parents=True, exist_ok=True)
+    sources_path = ROOT / 'content/source-index.json'
+    review_path = ROOT / 'content/architecture-review.md'
+    if not sources_path.exists():
+        shutil.copyfile(SOURCE_INDEX, sources_path)
+    if not review_path.exists():
+        content = REVIEW.read_text()
+        content = content.replace('(AI原生网格生成架构.md)', '(../index.html#plan)')
+        content = content.replace('(AI原生网格平台-执行计划.md)', '(../index.html#plan)')
+        content = content.replace('(开源网格项目架构对照-来源索引-20261128.json)', '(source-index.json)')
+        review_path.write_text(content)
+    sources = json.loads(sources_path.read_text())
+    assert len(sources['files']) == 53
+    data = dict(DATA)
+    data['sources'] = sources
+    data['reportIndex'] = [{
+        'id': DATA['site']['reportId'], 'date': DATA['site']['reportDate'],
+        'title': DATA['site']['reportTitle'], 'kind': 'architecture',
+        'summary': '对照五个开源项目的模块、数据、执行与验收机制，明确九层平台构想的实现边界。'
+    }]
+    data['reportMap'] = {DATA['site']['reportId']: {'kind': 'architecture', 'title': DATA['site']['reportTitle'], 'date': DATA['site']['reportDate']}}
+    for path in sorted((ROOT / 'content/updates').glob('*.json')):
+        report = json.loads(path.read_text())
+        for key in ('id', 'date', 'title', 'summary', 'updates'):
+            assert key in report, (path, key)
+        assert report['id'] not in data['reportMap'], 'Report IDs must be unique'
+        assert report.get('kind', 'progress') == 'progress'
+        report['kind'] = 'progress'
+        data['reportIndex'].append({key: report[key] for key in ('id', 'date', 'title', 'summary', 'kind')})
+        data['reportMap'][report['id']] = report
+    data['reportIndex'].sort(key=lambda r: r['date'], reverse=True)
+    (OUT / 'assets/data.js').write_text('window.MESH_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    for name in ('index.html',):
+        shutil.copyfile(ROOT / 'src' / name, OUT / name)
+    for name in ('style.css', 'app.js', 'favicon.svg'):
+        shutil.copyfile(ROOT / 'src' / name, OUT / 'assets' / name)
+    shutil.copyfile(sources_path, OUT / 'downloads/source-index.json')
+    shutil.copyfile(review_path, OUT / 'downloads/architecture-review.md')
+    (OUT / '.nojekyll').write_text('')
+    files = [{'path': str(p.relative_to(OUT)), 'bytes': p.stat().st_size, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(OUT.rglob('*')) if p.is_file() and p.name != 'manifest.json']
+    (OUT / 'manifest.json').write_text(json.dumps({'site': DATA['site'], 'reports': data['reportIndex'], 'files': files}, ensure_ascii=False, indent=2) + '\n')
+    print(json.dumps({'output': str(OUT), 'reports': len(data['reportIndex']), 'projects': len(DATA['projects']), 'source_files': len(sources['files']), 'bytes': sum(x['bytes'] for x in files)}, ensure_ascii=False))
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Build the mesh-platform progress website')
+    parser.add_argument('--publish-directory', type=Path, help='Copy the built static site into a publication directory')
+    args = parser.parse_args()
+    build()
+    if args.publish_directory:
+        target = args.publish_directory.resolve()
+        if target == ROOT or target == OUT or ROOT.is_relative_to(target):
+            raise ValueError('Publication directory must not contain the source project')
+        shutil.copytree(OUT, target, dirs_exist_ok=True)
+        print(json.dumps({'published_directory': str(target)}, ensure_ascii=False))

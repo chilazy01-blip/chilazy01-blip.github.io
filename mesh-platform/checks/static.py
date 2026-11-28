@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Check deployable files, content provenance and offline dependencies."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+import json
+import hashlib
+import re
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'dist'
+data = json.loads((ROOT / 'content/report.json').read_text())
+sources = json.loads((OUT / 'downloads/source-index.json').read_text())
+manifest = json.loads((OUT / 'manifest.json').read_text())
+errors = []
+assert len(data['projects']) == 5
+assert len(data['layers']) == 9
+assert len(data['phases']) == 7
+assert all(x['state'] == '计划中' for x in data['phases'])
+assert len(sources['files']) == 53
+source_files = {(x['key'], x['path']): x for x in sources['files']}
+for p in data['projects']:
+    ids = [n[0] for n in p['graph']['nodes']]
+    assert len(ids) == len(set(ids)), p['id']
+    assert all(e[0] in ids and e[1] in ids for e in p['graph']['edges']), p['id']
+    for _, key, path, line in p['evidence']:
+        assert (key, path) in source_files, (p['id'], path)
+        assert line >= 1
+for record in manifest['files']:
+    path = OUT / record['path']
+    assert path.is_file(), path
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == record['sha256'], path
+class Scan(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        for name in ('href', 'src'):
+            if name not in attr:
+                continue
+            url = urlsplit(attr[name])
+            if not url.scheme and url.path:
+                assert (OUT / unquote(url.path)).is_file(), attr[name]
+            if tag in ('script', 'link') and name in ('src', 'href'):
+                assert not url.scheme, 'Site assets must work offline'
+Scan().feed((OUT / 'index.html').read_text())
+for p in OUT.rglob('*'):
+    if p.suffix in ('.html', '.css', '.js', '.json', '.md'):
+        text = p.read_text()
+        for secret in ('/data1/', '/data/wsj/', '/home/wsj/', '/tmp/', 'file://'):
+            assert secret not in text, (p.name, secret)
+        assert not re.search(r'gh[pousr]_[A-Za-z0-9_]{20,}', text), p.name
+assert '## 7 与九层架构的对应' in (OUT / 'downloads/architecture-review.md').read_text()
+result = {'passed': True, 'projects': 5, 'layers': 9, 'source_files': 53, 'public_files': sum(1 for p in OUT.rglob('*') if p.is_file()), 'checks': ['asset hashes', 'relative assets', 'offline dependencies', 'source citations', 'graph references', 'plan statuses', 'public path hygiene']}
+(ROOT / 'checks/static-results.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+print(json.dumps(result, ensure_ascii=False))

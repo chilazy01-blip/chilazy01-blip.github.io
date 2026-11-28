@@ -1,0 +1,62 @@
+{
+  "site": {
+    "title": "AI 原生网格平台",
+    "subtitle": "进度汇报",
+    "reportDate": "2026-11-28",
+    "reportTitle": "已有工作的架构调研",
+    "reportId": "2026-11-28",
+    "description": "从模块、数据、执行与验收四个维度，对照开源项目与九层平台构想。",
+    "url": "https://chilazy01-blip.github.io/mesh-platform/"
+  },
+  "reports": [
+    {
+      "id": "2026-11-28",
+      "date": "2026-11-28",
+      "title": "已有工作的架构调研",
+      "kind": "architecture",
+      "summary": "对照五个开源项目的模块、数据、执行与验收机制，明确九层平台构想的实现边界。"
+    }
+  ],
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "assets/app.js",
+      "bytes": 35167,
+      "sha256": "6d0773b172b8cc25793198c43d95cf18bbc7b5396d4dc2973879caef3bd4416f"
+    },
+    {
+      "path": "assets/data.js",
+      "bytes": 44975,
+      "sha256": "2e2fadbaafb56bf73f5da2cd4e70e49b4d86c4a350907d1b27678d9e39e0262e"
+    },
+    {
+      "path": "assets/favicon.svg",
+      "bytes": 279,
+      "sha256": "2178c04224db2c170b041988f4f3c6cbb218fd14c97c7068e70ac4392170c9f8"
+    },
+    {
+      "path": "assets/style.css",
+      "bytes": 39881,
+      "sha256": "54a808cc332c5520b4dc3d10cf95e1b971deccb421561f413ff412c0081df857"
+    },
+    {
+      "path": "downloads/architecture-review.md",
+      "bytes": 32445,
+      "sha256": "d284fcf1c8b692e14205c13b997df257053b9f3cf82ff158e756748718ca3656"
+    },
+    {
+      "path": "downloads/source-index.json",
+      "bytes": 28742,
+      "sha256": "056b089b334541989f5f39e35c4e3b9bff9b59fea5cce944d245b10fb5c36e50"
+    },
+    {
+      "path": "index.html",
+      "bytes": 4706,
+      "sha256": "e09a347a676e1cb7db2341fc62d392dcd07ca653dbad8d9c659a62eec530dc57"
+    }
+  ]
+}
