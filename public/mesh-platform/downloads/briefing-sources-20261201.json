@@ -1,0 +1,62 @@
+[
+  {
+    "id": "gmsh-model",
+    "title": "Gmsh：GModel / GEntity（固定源码）",
+    "url": "https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/src/geo/GModel.h#L48",
+    "kind": "固定提交源码"
+  },
+  {
+    "id": "gmsh-api",
+    "title": "Gmsh：生成、优化与质量 API（固定源码）",
+    "url": "https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/api/gmsh.h#L712",
+    "kind": "固定提交源码"
+  },
+  {
+    "id": "smesh-core",
+    "title": "SMESH：计算协调与子网格状态（固定源码）",
+    "url": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_Gen.cxx#L459",
+    "kind": "固定提交源码"
+  },
+  {
+    "id": "smesh-data",
+    "title": "SMESHDS：几何、分组与网格数据（固定源码）",
+    "url": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESHDS/SMESHDS_Mesh.hxx#L91",
+    "kind": "固定提交源码"
+  },
+  {
+    "id": "smesh-check",
+    "title": "SMESH Controls：质量度量（固定源码）",
+    "url": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/Controls/SMESH_ControlsDef.hxx#L131",
+    "kind": "固定提交源码"
+  },
+  {
+    "id": "prime-overview",
+    "title": "PyPrimeMesh 0.10：客户端与 Prime Server",
+    "url": "https://prime.docs.pyansys.com/version/0.10/index.html",
+    "kind": "官方公开文档"
+  },
+  {
+    "id": "prime-start",
+    "title": "PyPrimeMesh 0.10：gRPC、服务与版本匹配",
+    "url": "https://prime.docs.pyansys.com/version/0.10/getting_started/index.html",
+    "kind": "官方公开文档"
+  },
+  {
+    "id": "occt",
+    "title": "OCCT 7.9.0：点到曲面投影接口",
+    "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/GeomAPI/GeomAPI_ProjectPointOnSurf.hxx",
+    "kind": "官方版本源码"
+  },
+  {
+    "id": "predicates",
+    "title": "Shewchuk：自适应精度与鲁棒谓词",
+    "url": "https://www.cs.cmu.edu/~quake/robust.html",
+    "kind": "原作者资料"
+  },
+  {
+    "id": "tbb",
+    "title": "oneTBB：数据流与依赖图执行",
+    "url": "https://uxlfoundation.github.io/oneTBB/main/tbb_userguide/Parallelizing_Flow_Graph.html",
+    "kind": "官方文档"
+  }
+]

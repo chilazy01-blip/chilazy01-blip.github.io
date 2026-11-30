@@ -10,6 +10,13 @@
   },
   "reports": [
     {
+      "id": "2026-12-01",
+      "date": "2026-12-01",
+      "title": "架构参照与基础模块调研",
+      "kind": "briefing",
+      "summary": "两个开源参照、一个商业调用架构，说明我们的状态与验收设计，以及基础模块下一步。"
+    },
+    {
       "id": "2026-11-28",
       "date": "2026-11-28",
       "title": "已有工作的架构调研",
@@ -25,13 +32,23 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 35167,
-      "sha256": "6d0773b172b8cc25793198c43d95cf18bbc7b5396d4dc2973879caef3bd4416f"
+      "bytes": 37312,
+      "sha256": "9f28fcd1db4a3ba46a46aa48139911b93e3b89a6619e80ebd6369303d3efe5b4"
+    },
+    {
+      "path": "assets/briefing.css",
+      "bytes": 12922,
+      "sha256": "2375701d6bbc1061a743a2162ccf2434e923234b1d1b20dbd293242fc7bf7070"
+    },
+    {
+      "path": "assets/briefing.js",
+      "bytes": 11885,
+      "sha256": "b9734e2dc8f648063f76af5fa8f3d1c54ae7e47d9e5ad61666c250922847528c"
     },
     {
       "path": "assets/data.js",
-      "bytes": 44975,
-      "sha256": "2e2fadbaafb56bf73f5da2cd4e70e49b4d86c4a350907d1b27678d9e39e0262e"
+      "bytes": 84591,
+      "sha256": "20b8254c2db9f46013d8ec5f0cb7bedccbeb92148f47408c5002b67e6d736abf"
     },
     {
       "path": "assets/favicon.svg",
@@ -49,14 +66,24 @@
       "sha256": "d284fcf1c8b692e14205c13b997df257053b9f3cf82ff158e756748718ca3656"
     },
     {
+      "path": "downloads/briefing-guide-20261201.md",
+      "bytes": 21935,
+      "sha256": "e498407bac6bec746dab7b43109965b0bf36701e17eb454b5d7554b8b552d10e"
+    },
+    {
+      "path": "downloads/briefing-sources-20261201.json",
+      "bytes": 2328,
+      "sha256": "8570b69ae9d5675b1462f21c71afa260780c482144581199595db10f7fb2ab8c"
+    },
+    {
       "path": "downloads/source-index.json",
       "bytes": 28742,
       "sha256": "056b089b334541989f5f39e35c4e3b9bff9b59fea5cce944d245b10fb5c36e50"
     },
     {
       "path": "index.html",
-      "bytes": 4706,
-      "sha256": "e09a347a676e1cb7db2341fc62d392dcd07ca653dbad8d9c659a62eec530dc57"
+      "bytes": 4921,
+      "sha256": "7e3017259265d7a81ab31b0588e5de05902894ab6d3b084ed9271b0b4a07a31e"
     }
   ]
 }

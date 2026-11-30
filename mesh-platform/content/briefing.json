@@ -1,0 +1,877 @@
+{
+  "id": "2026-12-01",
+  "date": "2026-12-01",
+  "kind": "briefing",
+  "title": "架构参照与基础模块调研",
+  "summary": "两个开源参照、一个商业调用架构，说明我们的状态与验收设计，以及基础模块下一步。",
+  "presenter": "王沈杰",
+  "minutes": 13,
+  "discussionMinutes": 2,
+  "slides": [
+    {
+      "id": "overview",
+      "label": "调研结论",
+      "minutes": 1,
+      "time": "0:00–1:00",
+      "title": "先看现有软件，再确定我们的接口",
+      "subtitle": "总体架构与基础模块 · 王沈杰 · 2026.12.01",
+      "kind": "overview",
+      "summary": [
+        "成熟网格软件已经提供模型、算法、质量查询与程序化入口。",
+        "我们的调研重点是怎样复用这些能力，再补齐统一规格、候选验收与运行记录。"
+      ],
+      "notes": [
+        "开场先说职责：这次负责整体架构和基础模块，调研目标是弄清数据、算法与执行怎样连接。",
+        "样本按可比职责筛选：Gmsh 看引擎内部，SMESH 看平台集成，Prime 看商业能力的公开调用边界。",
+        "本轮完成的是源码与官方资料的静态调研，没有构建、性能测试或工程成功率结果。"
+      ],
+      "refs": []
+    },
+    {
+      "id": "gmsh",
+      "label": "Gmsh",
+      "minutes": 2,
+      "time": "1:00–3:00",
+      "title": "Gmsh：几何与网格围绕同一模型组织",
+      "subtitle": "开源引擎参照 · 重点对应 L3、L4、L5",
+      "kind": "reference",
+      "graph": {
+        "title": "Gmsh：围绕模型组织几何、网格与操作",
+        "height": 282,
+        "nodes": [
+          {
+            "id": "entry",
+            "x": 20,
+            "y": 25,
+            "label": "GUI / 脚本 / API",
+            "sub": "接收命令与参数",
+            "kind": "control",
+            "w": 190
+          },
+          {
+            "id": "kernel",
+            "x": 280,
+            "y": 25,
+            "label": "几何内核",
+            "sub": "内置 / OpenCASCADE",
+            "kind": "geometry",
+            "w": 210
+          },
+          {
+            "id": "model",
+            "x": 550,
+            "y": 25,
+            "label": "GModel / GEntity",
+            "sub": "统一模型与实体归属",
+            "kind": "data",
+            "w": 210
+          },
+          {
+            "id": "algo",
+            "x": 800,
+            "y": 25,
+            "label": "网格算法",
+            "sub": "生成 / 优化 / 细化",
+            "kind": "algorithm",
+            "w": 180
+          },
+          {
+            "id": "output",
+            "x": 20,
+            "y": 177,
+            "label": "文件输出",
+            "sub": "网格与求解器格式",
+            "kind": "neutral",
+            "w": 190
+          },
+          {
+            "id": "mesh",
+            "x": 550,
+            "y": 177,
+            "label": "节点与单元",
+            "sub": "MVertex / MElement",
+            "kind": "data",
+            "w": 210
+          },
+          {
+            "id": "quality",
+            "x": 800,
+            "y": 177,
+            "label": "质量查询",
+            "sub": "单元指标与结果",
+            "kind": "check",
+            "w": 180
+          }
+        ],
+        "edges": [
+          {
+            "path": "M210 59 H280",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M490 59 H550",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M760 59 H800",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M655 93 V177",
+            "label": "实体所属",
+            "x": 691,
+            "y": 139,
+            "feedback": false
+          },
+          {
+            "path": "M890 93 V137 H720 V177",
+            "label": "更新",
+            "x": 867,
+            "y": 130,
+            "feedback": false
+          },
+          {
+            "path": "M760 211 H800",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M550 211 H210",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          }
+        ]
+      },
+      "summary": [
+        "几何内核接入 GModel / GEntity，模型关联节点、单元和网格操作，API 对当前模型执行生成或优化。",
+        "它适合参考几何与网格的组织方式；我们的设计进一步要求候选结果经过核验，再成为已接受版本。",
+        "集成时可统一平台边界表示，后端仍保有私有模型；本轮不比较性能高低。"
+      ],
+      "lens": [
+        [
+          "数据",
+          "模型与实体所属网格"
+        ],
+        [
+          "执行",
+          "API / 脚本驱动引擎"
+        ],
+        [
+          "核验",
+          "质量查询与算法检查"
+        ]
+      ],
+      "notes": [
+        "按图从入口、几何内核讲到 GModel，再指向网格算法和节点单元。核心是模型把几何与网格联系在一起。",
+        "不要逐个讲类名。强调生成、优化等 API 作用于当前模型；synchronize 是让几何内核实体对模型其他部分可见，不代表通过质量验收。",
+        "与我们的区别放在状态协议上：我们计划统一“读已有版本—写候选—检查后接受”。这不是已经证明更可靠。",
+        "作为技术参照保留 Gmsh；按会议目录中的计划，其产品角色是独立对照进程，生成基线优先讨论 Netgen 等候选。"
+      ],
+      "refs": [
+        "gmsh-model",
+        "gmsh-api"
+      ]
+    },
+    {
+      "id": "smesh",
+      "label": "SMESH",
+      "minutes": 2,
+      "time": "3:00–5:00",
+      "title": "SMESH：插件、子网格状态与数据共同协作",
+      "subtitle": "开源平台参照 · 重点对应 L4、L5、L7",
+      "kind": "reference",
+      "graph": {
+        "title": "SMESH：计算状态连接算法插件与共享网格",
+        "height": 282,
+        "nodes": [
+          {
+            "id": "entry",
+            "x": 20,
+            "y": 25,
+            "label": "GUI / Python",
+            "sub": "任务与局部设置",
+            "kind": "control",
+            "w": 190
+          },
+          {
+            "id": "coord",
+            "x": 280,
+            "y": 25,
+            "label": "SMESH_Gen / subMesh",
+            "sub": "计算协调与依赖状态",
+            "kind": "control",
+            "w": 230
+          },
+          {
+            "id": "algo",
+            "x": 560,
+            "y": 25,
+            "label": "算法 + Hypothesis",
+            "sub": "具体操作与参数",
+            "kind": "algorithm",
+            "w": 200
+          },
+          {
+            "id": "mesh",
+            "x": 800,
+            "y": 25,
+            "label": "SMESHDS / SMDS",
+            "sub": "节点、单元与分组",
+            "kind": "data",
+            "w": 180
+          },
+          {
+            "id": "geom",
+            "x": 280,
+            "y": 177,
+            "label": "TopoDS_Shape",
+            "sub": "几何实体与关联",
+            "kind": "geometry",
+            "w": 230
+          },
+          {
+            "id": "out",
+            "x": 20,
+            "y": 177,
+            "label": "文件输出",
+            "sub": "网格结果",
+            "kind": "neutral",
+            "w": 190
+          },
+          {
+            "id": "quality",
+            "x": 800,
+            "y": 177,
+            "label": "Controls",
+            "sub": "质量度量与筛选",
+            "kind": "check",
+            "w": 180
+          }
+        ],
+        "edges": [
+          {
+            "path": "M210 59 H280",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M510 59 H560",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M760 59 H800",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M395 177 V93",
+            "label": "几何依赖",
+            "x": 446,
+            "y": 145,
+            "feedback": false
+          },
+          {
+            "path": "M510 211 H740 V108 H850 V93",
+            "label": "关联",
+            "x": 686,
+            "y": 199,
+            "feedback": false
+          },
+          {
+            "path": "M890 93 V177",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M980 59 H991 V268 H115 V245",
+            "label": "导出",
+            "x": 660,
+            "y": 263,
+            "feedback": false
+          }
+        ]
+      },
+      "summary": [
+        "SMESH 把算法和参数设置分配到几何或子网格，由计算器结合依赖与状态组织执行，并使用共享网格数据对象。",
+        "它已有 Controls 质量度量，值得借鉴的是多算法接入、参数管理和局部变化后的状态传播。",
+        "我们的目标是进一步统一任务要求、检查证据及版本接受协议；算子依赖仍需独立设计。"
+      ],
+      "lens": [
+        [
+          "数据",
+          "SMESHDS / SMDS"
+        ],
+        [
+          "执行",
+          "子网格依赖与算法插件"
+        ],
+        [
+          "核验",
+          "Controls + 计算状态"
+        ]
+      ],
+      "notes": [
+        "从 GUI/Python、计算协调、算法和参数、网格数据讲一遍；几何既参与依赖，也与网格数据有关联。图是职责示意，不是每个函数的调用栈。",
+        "这里的 Hypothesis 可以理解为算法参数配置。模块统一不意味着不同引擎的参数含义天然一致。",
+        "Controls 已有质量度量，不能把差异说成“没有质量检查”。我们的补充目标是让适用规则、证据和版本接受形成平台协议。",
+        "借鉴它的组织方式，不等于把其全部 CAD 关联或产品范围照搬进我们的首版。"
+      ],
+      "refs": [
+        "smesh-core",
+        "smesh-data",
+        "smesh-check"
+      ]
+    },
+    {
+      "id": "prime",
+      "label": "商业参照",
+      "minutes": 1,
+      "time": "5:00–6:00",
+      "title": "商业参照：通过公开接口调用网格能力",
+      "subtitle": "Ansys Prime Server + PyPrimeMesh · 官方公开调用架构",
+      "kind": "reference",
+      "graph": {
+        "title": "Prime：公开客户端与商业网格服务之间的边界",
+        "height": 250,
+        "nodes": [
+          {
+            "id": "script",
+            "x": 20,
+            "y": 45,
+            "label": "Python 工作流",
+            "sub": "编排外部调用",
+            "kind": "control",
+            "w": 205
+          },
+          {
+            "id": "client",
+            "x": 290,
+            "y": 45,
+            "label": "PyPrimeMesh",
+            "sub": "开源客户端 / API",
+            "kind": "control",
+            "w": 230
+          },
+          {
+            "id": "server",
+            "x": 650,
+            "y": 45,
+            "label": "Ansys Prime Server",
+            "sub": "商业网格能力",
+            "kind": "algorithm",
+            "w": 300
+          },
+          {
+            "id": "file",
+            "x": 650,
+            "y": 170,
+            "label": "模型与网格读写",
+            "sub": "公开 API 提供的能力",
+            "kind": "data",
+            "w": 300
+          }
+        ],
+        "edges": [
+          {
+            "path": "M225 79 H290",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M520 79 H650",
+            "label": "gRPC",
+            "x": 585,
+            "y": 59,
+            "feedback": false
+          },
+          {
+            "path": "M800 113 V170",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          }
+        ],
+        "note": "服务端内部算法、数据库与调度实现未公开，本图只表达可核对的调用边界。"
+      },
+      "summary": [
+        "PyPrimeMesh 是开源 Python 客户端，通过 gRPC 调用 Ansys Prime Server 提供的网格能力。",
+        "这说明商业网格能力可以封装在明确的服务边界之后；客户端版本和服务端版本还需要匹配。",
+        "本次只借鉴公开调用关系，不推测服务端内部的数据库、快照或验收协议。"
+      ],
+      "lens": [
+        [
+          "数据",
+          "通过公开模型 API 访问"
+        ],
+        [
+          "执行",
+          "Python 客户端调用服务"
+        ],
+        [
+          "核验",
+          "提供质量与诊断能力"
+        ]
+      ],
+      "notes": [
+        "这是一项商业引擎参照，必须说清开源的是客户端，服务端属于商业 Ansys 产品，运行需要相应安装与许可。",
+        "图上只画可核对的 Python、PyPrimeMesh、gRPC 和 Prime Server；不要把服务端画成我们猜测的九层。",
+        "启发是后端可以经适配器被程序化调用；是否采用该商业组件不在本次选型结论内。"
+      ],
+      "refs": [
+        "prime-overview",
+        "prime-start"
+      ]
+    },
+    {
+      "id": "ours",
+      "label": "我们的架构",
+      "minutes": 3,
+      "time": "6:00–9:00",
+      "title": "我们的架构：让每次修改都有接受依据",
+      "subtitle": "设计目标 · 统一规格、候选状态、独立核验与运行记录",
+      "kind": "ours",
+      "graph": {
+        "title": "我们的设计目标：计划、网格状态与结果接受相互约束",
+        "height": 270,
+        "nodes": [
+          {
+            "id": "intent",
+            "x": 20,
+            "y": 155,
+            "label": "L9 接入与交付",
+            "sub": "模型 + 需求 / 已接受结果",
+            "kind": "control",
+            "w": 210
+          },
+          {
+            "id": "plan",
+            "x": 20,
+            "y": 38,
+            "label": "L8 智能规划",
+            "sub": "MeshSpec + 操作计划",
+            "kind": "control",
+            "w": 210
+          },
+          {
+            "id": "execute",
+            "x": 290,
+            "y": 38,
+            "label": "L7 执行编排",
+            "sub": "预算 / 调度 / 记录",
+            "kind": "control",
+            "w": 210
+          },
+          {
+            "id": "op",
+            "x": 550,
+            "y": 38,
+            "label": "L5 算子",
+            "sub": "生成与修改候选",
+            "kind": "algorithm",
+            "w": 210
+          },
+          {
+            "id": "check",
+            "x": 810,
+            "y": 38,
+            "label": "L6 核验",
+            "sub": "规则 / 证据 / 结论",
+            "kind": "check",
+            "w": 170
+          },
+          {
+            "id": "geom",
+            "x": 290,
+            "y": 155,
+            "label": "L3 几何查询",
+            "sub": "投影 / 法向 / 求交",
+            "kind": "geometry",
+            "w": 210
+          },
+          {
+            "id": "state",
+            "x": 550,
+            "y": 155,
+            "label": "L4 网格状态",
+            "sub": "已接受 Vn / 候选 C",
+            "kind": "data",
+            "w": 210
+          },
+          {
+            "id": "base",
+            "x": 810,
+            "y": 155,
+            "label": "L1 / L2 基础支撑",
+            "sub": "资源 / 判断 / 索引",
+            "kind": "neutral",
+            "w": 170
+          }
+        ],
+        "edges": [
+          {
+            "path": "M125 155 V106",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M230 72 H290",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M500 72 H550",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": false
+          },
+          {
+            "path": "M760 72 H810",
+            "label": "候选",
+            "x": 786,
+            "y": 57,
+            "feedback": false
+          },
+          {
+            "path": "M655 155 V106",
+            "label": "读 Vn",
+            "x": 691,
+            "y": 139,
+            "feedback": false
+          },
+          {
+            "path": "M500 189 H522 V90 H550",
+            "label": "查询",
+            "x": 522,
+            "y": 143,
+            "feedback": false
+          },
+          {
+            "path": "M895 106 H991 V238 H730 V223",
+            "label": "通过：接受",
+            "x": 873,
+            "y": 257,
+            "feedback": false
+          },
+          {
+            "path": "M895 38 V13 H125 V38",
+            "label": "失败证据：重新规划",
+            "x": 495,
+            "y": 28,
+            "feedback": true
+          },
+          {
+            "path": "M655 223 V251 H125 V223",
+            "label": "已接受结果导出",
+            "x": 385,
+            "y": 246,
+            "feedback": false
+          },
+          {
+            "path": "M895 155 V127 H740 V106",
+            "label": "",
+            "x": 0,
+            "y": 0,
+            "feedback": true
+          }
+        ]
+      },
+      "summary": [
+        "智能体提出规格与计划，执行器按依赖和预算调用算子；算子查询几何、读取网格状态，形成候选。",
+        "核验通过后接受新版本，失败则保留已有版本并反馈诊断；初始快照和并行候选的合并规则仍待细化。"
+      ],
+      "notes": [
+        "先按一次任务讲流程，九层只是职责编号。L4 是持续存在的状态中心，不是所有任务都要串行经过的一步。",
+        "用移动节点举例：L5 从 L4 读位置 P，经 L3 查询投影 Q，写入候选，再由 L6 检查相邻单元是否有效。",
+        "L8 制定策略，L7 执行策略；L8 不能把失败报告改成通过。算子正常退出也不等于任务满足要求。",
+        "三大模块采用会议口径：基础模块提供运行时、谓词、空间索引和 I/O/查询支撑；网格模块包含数据结构与算法；智能体模块负责理解与规划。L6/L7/L9 的跨模块接口需要共同确定。",
+        "L4 的候选与接受、写时复制仍是设计目标。前期适配允许引擎保留私有数据，先约定边界语义和转换。",
+        "本页下方按数据、执行、核验、恢复比较可对应的机制。其他软件未证明同一协议，不表示它不能扩展实现。"
+      ],
+      "refs": []
+    },
+    {
+      "id": "foundation",
+      "label": "基础模块",
+      "minutes": 2.5,
+      "time": "9:00–11:30",
+      "title": "基础模块先回答三个具体问题",
+      "subtitle": "先列能力、候选和验证对象，再决定实现细节",
+      "kind": "foundation",
+      "summary": [
+        "本次聚焦几何接入与查询、谓词与空间索引、运行时三组能力。",
+        "网格存储和算法接口与网格模块共同讨论；候选组件尚未完成集成或性能验证。"
+      ],
+      "notes": [
+        "第一组是 L3 和 I/O：以 OCCT 为候选提供只读几何查询，重点验证投影、法向、求交、错误返回与批量调用。",
+        "第二组是 L2：谓词回答特定判断，空间索引缩小查询范围，两者职责不同。Shewchuk/CGAL 谓词是候选方向，BVH/AABB/KD 等索引按查询负载选择。",
+        "第三组是 L1：统一线程和临时内存等资源。oneTBB 可以作为任务并行参照，但 DAG 本身不保证并行收益，后端内部线程还需要协调。",
+        "精确谓词不自动保证几何构造、CAD 容差和整条算法都正确；索引也需要随数据版本更新。",
+        "当前只读几何边界来自会议目录中的开发计划，是否采纳以及接口细节仍需组内确认；不把 CAD 修复重新带入本次范围。"
+      ],
+      "refs": [
+        "occt",
+        "predicates",
+        "tbb"
+      ]
+    },
+    {
+      "id": "next",
+      "label": "下一步",
+      "minutes": 1.5,
+      "time": "11:30–13:00",
+      "title": "下一轮：用一个小例子验证模块交接",
+      "subtitle": "已完成静态调研 · 运行验证与具体采用结论待推进",
+      "kind": "next",
+      "summary": [
+        "建议先确定只读几何查询与网格操作的边界，再选一个小模型串起读取、投影、候选修改和核验。",
+        "本轮带回讨论的两件事：L3 的只读范围，以及基础模块与网格模块先共同确定哪些接口。"
+      ],
+      "notes": [
+        "已完成的成果是架构对照、商业公开调用关系核对、基础模块候选与验证问题整理，不是功能实现验收。",
+        "建议的小例子是干净 STEP 模型，先检查模型并调用投影，再与网格模块约定一个节点修改操作的输入输出。若不适合本轮实现，可先交接口草案。",
+        "记录所有者、复制位置、模型/网格版本、失败返回和检查证据。实际运行之后再填时间、内存等测量，不能先写收益。",
+        "只请求两项确认：L3 是否按只读边界推进；哪些网格访问/算子输入输出接口先协作定义。人员、正式时间表和 Sprint Gate 不在此处重新承诺。",
+        "留出两分钟讨论。对 MeshKit、Foam-Agent、MADA 或具体源码的追问，再打开备查区。"
+      ],
+      "refs": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "gmsh-model",
+      "title": "Gmsh：GModel / GEntity（固定源码）",
+      "url": "https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/src/geo/GModel.h#L48",
+      "kind": "固定提交源码"
+    },
+    {
+      "id": "gmsh-api",
+      "title": "Gmsh：生成、优化与质量 API（固定源码）",
+      "url": "https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/api/gmsh.h#L712",
+      "kind": "固定提交源码"
+    },
+    {
+      "id": "smesh-core",
+      "title": "SMESH：计算协调与子网格状态（固定源码）",
+      "url": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_Gen.cxx#L459",
+      "kind": "固定提交源码"
+    },
+    {
+      "id": "smesh-data",
+      "title": "SMESHDS：几何、分组与网格数据（固定源码）",
+      "url": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESHDS/SMESHDS_Mesh.hxx#L91",
+      "kind": "固定提交源码"
+    },
+    {
+      "id": "smesh-check",
+      "title": "SMESH Controls：质量度量（固定源码）",
+      "url": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/Controls/SMESH_ControlsDef.hxx#L131",
+      "kind": "固定提交源码"
+    },
+    {
+      "id": "prime-overview",
+      "title": "PyPrimeMesh 0.10：客户端与 Prime Server",
+      "url": "https://prime.docs.pyansys.com/version/0.10/index.html",
+      "kind": "官方公开文档"
+    },
+    {
+      "id": "prime-start",
+      "title": "PyPrimeMesh 0.10：gRPC、服务与版本匹配",
+      "url": "https://prime.docs.pyansys.com/version/0.10/getting_started/index.html",
+      "kind": "官方公开文档"
+    },
+    {
+      "id": "occt",
+      "title": "OCCT 7.9.0：点到曲面投影接口",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/GeomAPI/GeomAPI_ProjectPointOnSurf.hxx",
+      "kind": "官方版本源码"
+    },
+    {
+      "id": "predicates",
+      "title": "Shewchuk：自适应精度与鲁棒谓词",
+      "url": "https://www.cs.cmu.edu/~quake/robust.html",
+      "kind": "原作者资料"
+    },
+    {
+      "id": "tbb",
+      "title": "oneTBB：数据流与依赖图执行",
+      "url": "https://uxlfoundation.github.io/oneTBB/main/tbb_userguide/Parallelizing_Flow_Graph.html",
+      "kind": "官方文档"
+    }
+  ],
+  "sampleSelection": [
+    [
+      "Gmsh",
+      "主讲",
+      "几何与网格围绕模型组织，适合研究引擎边界。",
+      "gmsh"
+    ],
+    [
+      "SALOME / SMESH",
+      "主讲",
+      "多算法、子网格状态和共享数据，适合研究平台集成。",
+      "smesh"
+    ],
+    [
+      "MeshKit",
+      "历史参照",
+      "所查版本来自 2017 年，保留算子图与数据接口的设计启发。",
+      "meshkit"
+    ],
+    [
+      "Foam-Agent",
+      "智能体备查",
+      "比较规划、工具执行与修复回路，不作为完整网格引擎对照。",
+      "foam"
+    ],
+    [
+      "MADA",
+      "智能体备查",
+      "比较通用工具编排，不推断其具有完整网格数据库。",
+      "mada"
+    ]
+  ],
+  "comparison": [
+    [
+      "数据",
+      "模型与实体所属网格",
+      "SMESHDS / SMDS",
+      "公开模型 API；内部未知",
+      "统一边界表示 + 候选/已接受版本"
+    ],
+    [
+      "执行",
+      "API / 脚本驱动",
+      "子网格依赖与算法配置",
+      "客户端经 gRPC 调用服务",
+      "MeshSpec → 算子计划 → 预算调度"
+    ],
+    [
+      "核验",
+      "质量查询与算法检查",
+      "Controls + 计算状态",
+      "质量与诊断 API",
+      "适用规则 + QualityReport → 接受"
+    ],
+    [
+      "恢复",
+      "取决于调用者的保存策略",
+      "状态与保存机制；本轮未作故障测试",
+      "服务内部机制未核实",
+      "保留已接受版本、记录失败并重试"
+    ]
+  ],
+  "foundation": [
+    {
+      "name": "几何接入与查询",
+      "layer": "L3 / I/O",
+      "need": "给算子提供投影、法向、求交与实体访问。",
+      "candidate": "OCCT 只读能力",
+      "verify": "接口与单位约定、失败返回、批量查询成本。",
+      "source": "occt"
+    },
+    {
+      "name": "谓词与空间索引",
+      "layer": "L2",
+      "need": "可靠判断几何关系，并缩小邻近查询范围。",
+      "candidate": "Shewchuk / CGAL 谓词；BVH / AABB 等索引",
+      "verify": "近退化输入、索引更新及查询负载。",
+      "source": "predicates"
+    },
+    {
+      "name": "运行时基础",
+      "layer": "L1",
+      "need": "共享线程、临时内存与可重复执行条件。",
+      "candidate": "标准线程设施 / oneTBB 等候选",
+      "verify": "线程预算、内存峰值、与后端内部并行的配合。",
+      "source": "tbb"
+    }
+  ],
+  "moduleMap": [
+    [
+      "基础模块",
+      "L1 / L2 / 只读查询与 I/O 支撑"
+    ],
+    [
+      "网格模块",
+      "L4 数据结构 + L5 网格算法"
+    ],
+    [
+      "智能体模块",
+      "L8 理解、规划与诊断"
+    ]
+  ],
+  "alignment": [
+    [
+      "会议分工",
+      "基础模块 / 网格模块 / 智能体模块；跨模块协议共同讨论。"
+    ],
+    [
+      "产品边界",
+      "开发计划保留只读几何查询，排除 CAD 修复和持久模型关联；待组内对齐。"
+    ],
+    [
+      "引擎角色",
+      "开发计划以 Netgen / MMG 等为候选，Gmsh 作独立对照；不把架构参照当成采用决定。"
+    ],
+    [
+      "路线版本",
+      "11.28 的 0–6 阶段路线保留为历史；会议目录计划另列 P1–P9，节奏与范围仍有待确认项。"
+    ]
+  ],
+  "glossary": [
+    [
+      "MeshSpec",
+      "结构化任务要求：生成什么、质量要求是什么、允许哪些降级。"
+    ],
+    [
+      "算子",
+      "一项可调用的网格操作，具有输入输出、参数、版本与预算。"
+    ],
+    [
+      "候选 / 接受",
+      "修改结果先作为候选，经适用规则核验后再成为已接受版本。"
+    ],
+    [
+      "几何适配",
+      "向算法提供统一的几何查询；生成和修改网格由算子完成。"
+    ],
+    [
+      "不可变快照",
+      "已接受版本保持只读；后续修改产生新的候选。"
+    ],
+    [
+      "运行记录",
+      "关联输入、实现与规则版本、日志、产物和核验证据。"
+    ]
+  ]
+}

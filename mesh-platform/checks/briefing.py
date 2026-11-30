@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Check the new talk, presentation fit, archive, sources, offline use and print."""
+from pathlib import Path
+import asyncio
+import json
+import pymupdf
+from playwright.async_api import async_playwright
+
+ROOT=Path(__file__).resolve().parent.parent
+OUT=ROOT/'checks'/'briefing'
+OUT.mkdir(exist_ok=True)
+B=json.loads((ROOT/'content/briefing.json').read_text())
+BASE=(ROOT/'dist/index.html').as_uri()
+
+async def main():
+    report={'errors':[],'viewports':[],'fit':[],'text_overflows':[]}
+    async with async_playwright() as pw:
+        browser=await pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+        for label,width,height in [('desktop',1440,900),('projector',1366,768),('mobile',390,844)]:
+            page=await browser.new_page(viewport={'width':width,'height':height})
+            page.on('pageerror',lambda e:report['errors'].append(str(e)))
+            await page.goto(BASE,wait_until='load')
+            assert await page.locator('[data-brief-slide="overview"]').count()==1
+            assert await page.locator('.briefing-nav a').count()==7
+            assert await page.locator('.briefing-pager a[download]').get_attribute('href')=='downloads/briefing-guide-20261201.md'
+            await page.locator('#present-action').click()
+            for i,s in enumerate(B['slides']):
+                if i:
+                    await page.keyboard.press('ArrowRight')
+                    await page.wait_for_function('(id)=>document.querySelector("[data-brief-slide]").dataset.briefSlide===id',arg=s['id'])
+                assert f'{i+1} / 7' in await page.locator('#slide-position').inner_text()
+                await page.evaluate('document.fonts.ready')
+                metrics=await page.evaluate('''() => {
+                  const a=document.querySelector('.briefing-slide').getBoundingClientRect();
+                  const t=document.querySelector('#presentation-toolbar').getBoundingClientRect();
+                  const spills=[...document.querySelectorAll('.brief-node')].flatMap(n=>{
+                    const r=n.querySelector('rect');const x=+r.getAttribute('x'),w=+r.getAttribute('width');
+                    return [...n.querySelectorAll('text')].filter(z=>{const b=z.getBBox();return b.x<x+4||b.x+b.width>x+w-4}).map(z=>z.textContent)
+                  });
+                  return {viewport:innerHeight,pageWidth:document.documentElement.scrollWidth,screenWidth:innerWidth,slideBottom:Math.round(a.bottom),toolbarTop:Math.round(t.top),spills};
+                }''')
+                assert metrics['pageWidth']<=metrics['screenWidth']+1,(label,s['id'],'horizontal page overflow')
+                if label!='mobile':report['fit'].append({'viewport_label':label,'slide':s['id'],**metrics})
+                if metrics['spills']:report['text_overflows'].append({'slide':s['id'],'labels':metrics['spills']})
+                if label in ['desktop','projector'] or (label=='mobile' and s['id'] in ['gmsh','foundation']):
+                    await page.screenshot(path=str(OUT/(label+'-'+s['id']+'.png')),full_page=label=='mobile')
+                if s['refs']:
+                    await page.locator('[data-brief-evidence]').click()
+                    assert await page.locator('#evidence-dialog').is_visible()
+                    assert await page.locator('#evidence-content a').count()==len(s['refs'])
+                    await page.locator('#close-evidence').click()
+            assert await page.locator('#slide-next').is_disabled()
+            await page.keyboard.press('ArrowLeft')
+            await page.wait_for_url('**/foundation')
+            await page.keyboard.press('Escape')
+            assert not await page.locator('#presentation-toolbar').is_visible()
+            await page.evaluate('location.hash="#appendix"')
+            await page.locator('.brief-sample-list').wait_for()
+            assert await page.locator('.brief-sample-list article').count()==5
+            assert await page.locator('.brief-comparison tbody tr').count()==4
+            await page.evaluate('location.hash="#reports"')
+            await page.locator('.archive-card').first.wait_for()
+            assert await page.locator('.archive-card').count()==2
+            await page.locator('.archive-card a').last.click()
+            await page.locator('.hero').wait_for()
+            assert await page.locator('.work-card').count()==5
+            await page.evaluate('location.hash="#report/2026-11-28/matrix"')
+            await page.locator('#matrix-body').wait_for()
+            assert await page.locator('#matrix-body tr').count()==9
+            await page.evaluate('location.hash="#plan"')
+            await page.locator('.brief-legacy-plan').wait_for()
+            assert not await page.locator('.brief-legacy-plan').get_attribute('open')
+            await page.locator('.brief-legacy-plan summary').click()
+            await page.locator('[data-plan-layer="L8"]').click()
+            assert '智能规划' in await page.locator('#blueprint-detail').inner_text()
+            await page.evaluate('location.hash="#sources"')
+            await page.locator('#source-search').wait_for()
+            await page.locator('#source-search').fill('case_workspace.py')
+            assert await page.locator('.source-card').count()==1
+            if label=='desktop':
+                await page.goto(BASE+'#report/2026-12-01/overview',wait_until='load')
+                await page.pdf(path=str(OUT/'print.pdf'),print_background=True,prefer_css_page_size=True)
+                pdf=pymupdf.open(OUT/'print.pdf')
+                report['print_pages']=len(pdf)
+                assert len(pdf)==7,('Unexpected print pages',len(pdf))
+                assert all(len(p.get_text())>200 for p in pdf)
+                await page.goto(BASE+'#report/2026-11-28/overview',wait_until='load')
+                await page.pdf(path=str(OUT/'archive-print.pdf'),print_background=True,prefer_css_page_size=True)
+                assert len(pymupdf.open(OUT/'archive-print.pdf'))==8
+            report['viewports'].append(label)
+            await page.close()
+        await browser.close()
+    (OUT/'results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    print(json.dumps(report,ensure_ascii=False))
+    assert not report['errors'],report['errors']
+    assert not report['text_overflows'],report['text_overflows']
+    misses=[r for r in report['fit'] if r['slideBottom']>r['toolbarTop']-5]
+    assert not misses,('Slides overlap presentation toolbar',misses)
+
+asyncio.run(main())

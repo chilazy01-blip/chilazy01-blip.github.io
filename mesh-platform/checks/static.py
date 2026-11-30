@@ -18,6 +18,25 @@ assert len(data['layers']) == 9
 assert len(data['phases']) == 7
 assert all(x['state'] == '计划中' for x in data['phases'])
 assert len(sources['files']) == 53
+briefing = json.loads((ROOT / 'content/briefing.json').read_text())
+assert len(briefing['slides']) == 7
+assert sum(s['minutes'] for s in briefing['slides']) == 13
+assert briefing['discussionMinutes'] == 2
+assert len({s['id'] for s in briefing['slides']}) == 7
+assert [s['id'] for s in briefing['slides'] if s['kind'] == 'reference'] == ['gmsh', 'smesh', 'prime']
+reference_ids = {s['id'] for s in briefing['sources']}
+for slide in briefing['slides']:
+    assert all(r in reference_ids for r in slide['refs']), slide['id']
+    if slide['kind'] == 'reference':
+        assert 2 <= len(slide['summary']) <= 3, slide['id']
+    for node in slide.get('graph', {}).get('nodes', []):
+        assert node['x'] >= 0 and node['x'] + node['w'] <= 1000, node
+        assert node['y'] >= 0 and node['y'] + 68 <= slide['graph']['height'], node
+guide = (OUT / 'downloads/briefing-guide-20261201.md').read_text()
+assert guide == (ROOT / 'content/briefing-guide.md').read_text()
+assert guide.count('```') % 2 == 0
+assert '王沈杰' in guide and '13 分钟' in guide
+assert len(manifest['reports']) >= 2
 source_files = {(x['key'], x['path']): x for x in sources['files']}
 for p in data['projects']:
     ids = [n[0] for n in p['graph']['nodes']]

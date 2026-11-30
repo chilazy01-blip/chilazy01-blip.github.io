@@ -30,12 +30,16 @@ def build():
     assert len(sources['files']) == 53
     data = dict(DATA)
     data['sources'] = sources
+    briefing = json.loads((ROOT / 'content/briefing.json').read_text())
+    data['briefing'] = briefing
     data['reportIndex'] = [{
         'id': DATA['site']['reportId'], 'date': DATA['site']['reportDate'],
         'title': DATA['site']['reportTitle'], 'kind': 'architecture',
         'summary': '对照五个开源项目的模块、数据、执行与验收机制，明确九层平台构想的实现边界。'
     }]
     data['reportMap'] = {DATA['site']['reportId']: {'kind': 'architecture', 'title': DATA['site']['reportTitle'], 'date': DATA['site']['reportDate']}}
+    data['reportIndex'].append({key: briefing[key] for key in ('id', 'date', 'title', 'kind', 'summary')})
+    data['reportMap'][briefing['id']] = briefing
     for path in sorted((ROOT / 'content/updates').glob('*.json')):
         report = json.loads(path.read_text())
         for key in ('id', 'date', 'title', 'summary', 'updates'):
@@ -49,10 +53,12 @@ def build():
     (OUT / 'assets/data.js').write_text('window.MESH_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     for name in ('index.html',):
         shutil.copyfile(ROOT / 'src' / name, OUT / name)
-    for name in ('style.css', 'app.js', 'favicon.svg'):
+    for name in ('style.css', 'app.js', 'briefing.js', 'briefing.css', 'favicon.svg'):
         shutil.copyfile(ROOT / 'src' / name, OUT / 'assets' / name)
     shutil.copyfile(sources_path, OUT / 'downloads/source-index.json')
     shutil.copyfile(review_path, OUT / 'downloads/architecture-review.md')
+    shutil.copyfile(ROOT / 'content/briefing-guide.md', OUT / 'downloads/briefing-guide-20261201.md')
+    (OUT / 'downloads/briefing-sources-20261201.json').write_text(json.dumps(briefing['sources'], ensure_ascii=False, indent=2) + '\n')
     (OUT / '.nojekyll').write_text('')
     files = [{'path': str(p.relative_to(OUT)), 'bytes': p.stat().st_size, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(OUT.rglob('*')) if p.is_file() and p.name != 'manifest.json']
     (OUT / 'manifest.json').write_text(json.dumps({'site': DATA['site'], 'reports': data['reportIndex'], 'files': files}, ensure_ascii=False, indent=2) + '\n')

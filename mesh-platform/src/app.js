@@ -2,6 +2,7 @@
 (function () {
   var DB = window.MESH_DATA;
   var D = DB;
+  var MB = window.MeshBriefing;
   var reportBase = '#report/' + D.site.reportId + '/';
   var current = { area: 'report', page: 'overview', report: D.site.reportId };
   var filters = { family: 'all', matrix: 'all', layer: 'L4', query: '', source: 'all' };
@@ -110,13 +111,14 @@
     var i = pageKeys.indexOf(page);
     return '<nav class="pager" aria-label="汇报翻页"><button class="button" type="button" data-page-step="-1"' + (i <= 0 ? ' disabled' : '') + '>上一页</button><div class="pager-caption"><strong>' + h(pageNames[page]) + '</strong>' + (i + 1) + ' / ' + pageKeys.length + '</div><button class="button" type="button" data-page-step="1"' + (i >= pageKeys.length - 1 ? ' disabled' : '') + '>下一页</button></nav>';
   }
-  function plan() {
+  function legacyPlan() {
     var l = D.layers.find(function (x) { return x.id === filters.layer; });
     return '<section class="plan-header"><div><span class="eyebrow">项目路线 · 设计目标</span><h1>从 CAD 几何到可交付网格</h1><p>确定性数据面负责计算与检查，控制面负责规划与编排。以统一规格、算子接口、质量报告和运行记录连接整个过程。</p></div><div class="plan-badge"><span class="label">当前工作</span><strong>前期架构调研</strong><p>已整理已有工作的架构。研发阶段的实际进度，将以之后的验收与汇报更新。</p></div></section>' +
       '<section class="section-block">' + sectionHeading('九层平台构想', '点击一层，查看它要承担的职责。') + '<div class="blueprint"><div class="layer-stack">' + D.layers.map(function (item) { return '<button type="button" class="layer-card' + (item.id === filters.layer ? ' selected' : '') + '" data-plan-layer="' + item.id + '" aria-pressed="' + (item.id === filters.layer) + '"><span class="layer-id">' + item.id + '</span><span class="layer-name">' + h(item.name) + '</span><span class="layer-group">' + h(item.group) + '</span></button>'; }).join('') + '</div><aside class="blueprint-detail" id="blueprint-detail"><span class="eyebrow">' + l.id + ' · ' + h(l.group) + '</span><h3>' + h(l.name) + '</h3><p>' + h(l.purpose) + '</p><div class="detail-role"><span class="label">目标能力</span><p>' + h(l.ours) + '</p></div></aside></div></section>' +
       '<section class="section-block">' + sectionHeading('四个贯穿全程的契约', '架构中的职责通过明确的数据和接口约定连接。') + '<div class="contracts">' + D.contracts.map(function (c) { return '<article class="contract"><code>' + h(c[0]) + '</code><strong>' + h(c[1]) + '</strong><p>' + h(c[2]) + '</p></article>'; }).join('') + '</div></section>' +
       '<section class="section-block">' + sectionHeading('阶段计划与实际进度分开记录', '工期沿用执行计划中的估计，并非已经排定的实际起止日期。') + '<div class="roadmap"><article class="phase current"><div class="phase-header"><h3>前期架构调研</h3>' + tag('本轮已形成材料', 'tag-teal') + '</div><p>五个项目的架构拆解、九层映射与语义区别。尚未进行运行与性能验证。</p><a class="text-link" href="' + reportBase + 'overview">阅读首次汇报</a></article>' + D.phases.map(function (p) { return '<article class="phase"><div class="phase-id">第 ' + p.id + ' 阶段</div><div class="phase-header"><h3>' + h(p.name) + '</h3>' + tag(p.state, 'tag-muted') + '</div><p>' + h(p.text) + '</p><span class="duration">估计工期 ' + h(p.duration) + '</span></article>'; }).join('') + '</div><div class="scope-note"><strong>阶段依赖</strong><span>主线为 0、1、2、3、5、6；第 4 阶段在第 1 阶段后开始，与部分研发工作重叠。阶段进度不按卡片数量换算百分比。</span></div></section>';
   }
+  function plan() { return MB.plan(legacyPlan()); }
   function reports() {
     return heading('按日期归档', '汇报记录', '每次汇报保留当时的结论、证据与工作状态。后续更新在这里追加。') + '<div class="report-archive">' + DB.reportIndex.map(function (r, index) { return '<article class="archive-card"><div class="archive-date">' + h(r.date.replace(/-/g, '.')) + '<small>' + (r.kind === 'architecture' ? '首次汇报' : '进度汇报') + '</small></div><div>' + tag(r.kind === 'architecture' ? '架构调研' : '项目进度', 'tag-teal') + '<h2>' + h(r.title) + '</h2><p>' + h(r.summary) + '</p></div><a class="button button-dark" href="#report/' + h(r.id) + '/overview">阅读汇报</a></article>'; }).join('') + '</div><p class="archive-note">当前已归档 ' + DB.reportIndex.length + ' 份汇报。后续可继续记录实现、验证、问题与阶段验收。</p>';
   }
@@ -141,8 +143,11 @@
   function parseRoute() {
     var hash = decodeURIComponent(location.hash.slice(1) || '');
     var match = hash.match(/^report\/([^/]+)\/(.+)$/);
-    if (match && DB.reportMap[match[1]]) return { area: 'report', report: match[1], page: pageKeys.includes(match[2]) ? match[2] : 'overview' };
-    if (['plan', 'reports', 'sources'].includes(hash)) return { area: hash, report: D.site.reportId, page: 'overview' };
+    if (match && DB.reportMap[match[1]]) {
+      var allowed = DB.reportMap[match[1]].kind === 'briefing' ? MB.data.slides.map(function (s) { return s.id; }) : pageKeys;
+      return { area: 'report', report: match[1], page: allowed.includes(match[2]) ? match[2] : 'overview' };
+    }
+    if (['plan', 'reports', 'sources', 'appendix'].includes(hash)) return { area: hash, report: DB.reportIndex[0].id, page: 'overview' };
     return { area: 'report', report: DB.reportIndex[0].id, page: 'overview' };
   }
   function navMarkup(page) {
@@ -161,8 +166,11 @@
     current = parseRoute();
     var r = DB.reportMap[current.report];
     var architecture = current.area === 'report' && r.kind === 'architecture';
+    var briefing = current.area === 'report' && r.kind === 'briefing';
     if (presenting && current.area !== 'report') setPresentation(false);
     document.getElementById('workspace').classList.toggle('wide', !architecture);
+    document.getElementById('workspace').classList.toggle('briefing-workspace', briefing);
+    document.body.classList.toggle('briefing-present', presenting && briefing);
     document.getElementById('report-sidebar').hidden = !architecture;
     document.querySelectorAll('[data-nav]').forEach(function (el) { if (el.dataset.nav === current.area) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
     document.querySelector('[data-nav="report"]').href = '#report/' + DB.reportIndex[0].id + '/overview';
@@ -170,11 +178,11 @@
     document.getElementById('report-nav').innerHTML = navMarkup(current.page);
     var html;
     if (current.area === 'report') {
-      html = architecture ? viewForPage(current.page, false) + pager(current.page) : genericReport(r);
-      document.title = (architecture ? pageNames[current.page] + ' · ' + r.title : r.title) + ' | AI 原生网格平台';
+      html = briefing ? MB.nav(current.page) + MB.slide(current.page, false) + MB.pager(current.page) : architecture ? viewForPage(current.page, false) + pager(current.page) : genericReport(r);
+      document.title = (briefing ? MB.data.slides.find(function (s) { return s.id === current.page; }).label + ' · ' + r.title : architecture ? pageNames[current.page] + ' · ' + r.title : r.title) + ' | AI 原生网格平台';
     } else {
-      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : sources();
-      document.title = ({ plan: '项目路线', reports: '汇报记录', sources: '资料与来源' }[current.area]) + ' | AI 原生网格平台';
+      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : '<section class="brief-official-sources"><h2>12.01 本轮官方资料与固定源码入口</h2><p class="small">商业参照仅核对公开接口；基础模块候选尚未完成运行验证。</p><div class="evidence-links">' + MB.data.sources.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div><a class="text-link" href="downloads/briefing-sources-20261201.json" download>下载本轮来源清单</a></section>' + sources();
+      document.title = ({ plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
     }
     main.innerHTML = html;
     updatePresentation();
@@ -183,14 +191,16 @@
   }
   function stepPage(delta) {
     var r = DB.reportMap[current.report];
-    if (current.area !== 'report' || r.kind !== 'architecture') return;
-    var i = pageKeys.indexOf(current.page), next = Math.max(0, Math.min(pageKeys.length - 1, i + delta));
-    if (next !== i) location.hash = reportBase + pageKeys[next];
+    if (current.area !== 'report' || !['architecture', 'briefing'].includes(r.kind)) return;
+    var keys = r.kind === 'briefing' ? MB.data.slides.map(function (s) { return s.id; }) : pageKeys;
+    var i = keys.indexOf(current.page), next = Math.max(0, Math.min(keys.length - 1, i + delta));
+    if (next !== i) location.hash = '#report/' + current.report + '/' + keys[next];
   }
   function setPresentation(value) {
     if (value && current.area !== 'report') { location.hash = '#report/' + DB.reportIndex[0].id + '/overview'; }
     presenting = value;
     document.body.classList.toggle('presentation', value);
+    document.body.classList.toggle('briefing-present', value && DB.reportMap[current.report].kind === 'briefing' && current.area === 'report');
     var button = document.getElementById('present-action');
     button.setAttribute('aria-pressed', String(value));
     button.textContent = value ? '退出汇报' : '汇报模式';
@@ -199,8 +209,11 @@
   }
   function updatePresentation() {
     var r = DB.reportMap[current.report];
-    var i = pageKeys.indexOf(current.page), total = r && r.kind === 'architecture' ? pageKeys.length : 1;
-    document.getElementById('slide-position').textContent = (r && r.kind === 'architecture' ? pageNames[current.page] : '进度汇报') + ' · ' + (total === 1 ? 1 : i + 1) + ' / ' + total;
+    var brief = r && r.kind === 'briefing';
+    var keys = brief ? MB.data.slides.map(function (s) { return s.id; }) : pageKeys;
+    var i = keys.indexOf(current.page), total = r && ['architecture', 'briefing'].includes(r.kind) ? keys.length : 1;
+    var title = brief ? MB.data.slides[Math.max(0,i)].label : r && r.kind === 'architecture' ? pageNames[current.page] : '进度汇报';
+    document.getElementById('slide-position').textContent = title + ' · ' + (total === 1 ? 1 : i + 1) + ' / ' + total;
     document.getElementById('slide-prev').disabled = total === 1 || i <= 0;
     document.getElementById('slide-next').disabled = total === 1 || i >= total - 1;
   }
@@ -216,7 +229,7 @@
   }
   function preparePrint() {
     var r = DB.reportMap[current.report];
-    var body = r && r.kind !== 'architecture' ? '<section class="print-page">' + genericReport(r) + '</section>' : pageKeys.map(function (page) { return '<section class="print-page">' + printPage(page) + '</section>'; }).join('');
+    var body = r && r.kind === 'briefing' ? MB.data.slides.map(function (s) { return '<section class="print-page">' + MB.slide(s.id, true) + '</section>'; }).join('') : r && r.kind !== 'architecture' ? '<section class="print-page">' + genericReport(r) + '</section>' : pageKeys.map(function (page) { return '<section class="print-page">' + printPage(page) + '</section>'; }).join('');
     document.getElementById('print-deck').innerHTML = body;
   }
   function printPage(page) {
@@ -234,7 +247,7 @@
     return prefix + '<p class="print-intro">' + h(p.tagline) + '。' + h(p.description) + '</p><div class="print-project-layout"><div><div class="print-diagram">' + graphSVG(p, 'print') + '</div><div class="print-modules">' + p.modules.map(function (m) { return '<div><strong>' + h(m[0]) + '</strong><p>' + h(m[1]) + '</p></div>'; }).join('') + '</div></div><div><table class="print-table"><thead><tr><th>维度</th><th>' + h(p.name) + '</th><th>我们的设计目标</th></tr></thead><tbody>' + p.comparisons.map(function (c) { return '<tr><th>' + h(c[0]) + '</th><td>' + h(c[1]) + '</td><td class="print-ours">' + h(c[2]) + '</td></tr>'; }).join('') + '</tbody></table><div class="print-insight"><strong>对本计划的启发</strong><p>' + h(p.takeaway) + '</p></div><div class="print-insight boundary"><strong>需要区分的边界</strong><p>' + h(p.caveat) + '</p></div></div></div><p class="print-footnote">' + h(p.repo) + ' · ' + p.commit.slice(0, 12) + ' · ' + h(p.date) + '。' + h(p.versionNote) + '</p>';
   }
   document.addEventListener('click', function (event) {
-    var target = event.target.closest('[data-filter],[data-layer],[data-plan-layer],[data-evidence],[data-page-step]');
+    var target = event.target.closest('[data-filter],[data-layer],[data-plan-layer],[data-evidence],[data-page-step],[data-brief-evidence]');
     if (!target) return;
     if (target.dataset.filter) {
       var name = target.dataset.filter;
@@ -255,6 +268,10 @@
       var layer = D.layers.find(function (l) { return l.id === filters.layer; });
       document.querySelectorAll('[data-plan-layer]').forEach(function (b) { var active = b.dataset.planLayer === filters.layer; b.classList.toggle('selected', active); b.setAttribute('aria-pressed', String(active)); });
       document.getElementById('blueprint-detail').innerHTML = '<span class="eyebrow">' + layer.id + ' · ' + h(layer.group) + '</span><h3>' + h(layer.name) + '</h3><p>' + h(layer.purpose) + '</p><div class="detail-role"><span class="label">目标能力</span><p>' + h(layer.ours) + '</p></div>';
+    } else if (target.dataset.briefEvidence) {
+      document.getElementById('evidence-title').textContent = '本页架构与能力依据';
+      document.getElementById('evidence-content').innerHTML = MB.evidence(target.dataset.briefEvidence);
+      dialog.showModal();
     } else if (target.dataset.evidence) { openEvidence(target.dataset.evidence); }
     else if (target.dataset.pageStep) { stepPage(Number(target.dataset.pageStep)); }
   });

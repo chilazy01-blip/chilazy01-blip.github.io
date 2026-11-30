@@ -4,25 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102c40">
-  <meta name="description" content="AI 原生网格平台的进度汇报。首次专题：已有工作的架构调研、九层对照与实现边界。">
+  <meta name="description" content="AI 原生网格平台架构与基础模块调研：Gmsh、SMESH、Ansys Prime 与我们的架构对照，13 分钟主讲和辅助讲解稿。">
   <meta property="og:title" content="AI 原生网格平台 · 进度汇报">
   <meta property="og:description" content="查看项目路线、已有工作的架构拆解、九层对照及可追溯来源。">
   <title>AI 原生网格平台 · 进度汇报</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/briefing.css">
   <script src="assets/data.js" defer></script>
+  <script src="assets/briefing.js" defer></script>
   <script src="assets/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-view">跳到正文</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#report/2026-11-28/overview" aria-label="AI 原生网格平台首页">
+      <a class="brand" href="#report/2026-12-01/overview" aria-label="AI 原生网格平台首页">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 36 12v17L20 38 4 29V12Z M4 12l16 9 16-9M20 21v17M20 3v18M4 29l16-8 16 8"/></svg>
         <span><strong>AI 原生网格平台</strong><small>项目进度与技术汇报</small></span>
       </a>
       <nav class="global-nav" aria-label="主导航">
-        <a href="#report/2026-11-28/overview" data-nav="report">本期汇报</a>
+        <a href="#report/2026-12-01/overview" data-nav="report">本期汇报</a>
+        <a href="#appendix" data-nav="appendix">备查材料</a>
         <a href="#plan" data-nav="plan">项目路线</a>
         <a href="#reports" data-nav="reports">汇报记录</a>
         <a href="#sources" data-nav="sources">资料与来源</a>
@@ -51,10 +54,10 @@
       </div>
     </aside>
     <main id="main-view" class="main-view" tabindex="-1">
-      <div class="initial-copy"><p>AI 原生网格平台 · 首次汇报</p><h1>已有工作的架构调研</h1><p>对照 MeshKit、SALOME/SMESH、Gmsh、Foam-Agent 和 MADA 的模块、数据、执行与验收机制。</p><a href="downloads/architecture-review.md">阅读完整调研文档</a></div>
+      <div class="initial-copy"><p>AI 原生网格平台 · 2026.12.01</p><h1>架构参照与基础模块调研</h1><p>对照 Gmsh、SMESH 与 Ansys Prime 的公开架构，说明我们的任务闭环和基础模块重点。</p><a href="downloads/briefing-guide-20261201.md">下载辅助理解与讲解稿</a></div>
     </main>
   </div>
-  <footer class="site-footer"><span>AI 原生网格平台 · 进度汇报</span><span>架构调研截至 2026.11.28 · 平台架构为设计目标</span><a href="https://github.com/chilazy01-blip/chilazy01-blip.github.io/tree/main/public/mesh-platform" target="_blank" rel="noopener noreferrer">网站仓库</a></footer>
+  <footer class="site-footer"><span>AI 原生网格平台 · 进度汇报</span><span>源码对照 11.28 · 本期整理 12.01 · 平台架构为设计目标</span><a href="https://github.com/chilazy01-blip/chilazy01-blip.github.io/tree/main/mesh-platform" target="_blank" rel="noopener noreferrer">网站仓库</a></footer>
   <div class="presentation-toolbar" id="presentation-toolbar" hidden aria-label="汇报控制">
     <button type="button" class="button" id="slide-prev" aria-label="上一页">上一页</button>
     <div><strong id="slide-position"></strong><span>左右键翻页 · Esc 退出</span></div>
