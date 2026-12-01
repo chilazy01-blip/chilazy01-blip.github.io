@@ -1049,6 +1049,24 @@
       "title": "调研范围依据：会议 AI 总结与开发计划节选",
       "url": "downloads/research-scope-20261201.md",
       "kind": "本地材料节选；区分会议记录与调研建议"
+    },
+    {
+      "id": "gmsh-manual",
+      "title": "Gmsh 官方手册：几何、网格、质量接口与线程选项（查阅时 4.15.2）",
+      "url": "https://gmsh.info/doc/texinfo/",
+      "kind": "官方文档，职责对照补充"
+    },
+    {
+      "id": "smesh-api-doc",
+      "title": "SMESH 官方接口目录：算法、设置、数据读写与质量筛选",
+      "url": "https://docs.salome-platform.org/latest/gui/SMESH/modules.html",
+      "kind": "官方文档（查阅时 9.16.0）"
+    },
+    {
+      "id": "smesh-gen-doc",
+      "title": "SMESH 计算协调：计算、检查、串行与并行子网格执行",
+      "url": "https://docs.salome-platform.org/latest/tui/SMESH/classSMESH__Gen.html",
+      "kind": "官方开发文档（查阅时 9.16.0）"
     }
   ],
   "sampleSelection": [
@@ -1201,7 +1219,7 @@
       "关联输入、实现与规则版本、日志、产物和核验证据。"
     ]
   ],
-  "presentationRevision": "2026-12-01：SMESH 补出局部设置、几何关联、子网格依赖和质量度量；基础模块改为五项调研范围与证据状态；技术例子移入备查。",
+  "presentationRevision": "2026-12-01：备查区加入 Gmsh／SMESH 与九层职责对应表；第 5 页提供直达入口；主讲仍为 7 页。",
   "commercialFindings": [
     {
       "fact": "读写绑定引擎模型",
@@ -1276,5 +1294,85 @@
     ],
     "boundary": "L3 含义在会上仍有疑问；旧稿含修复，开发计划只读。暂按只读查询讨论，范围待组内对齐。",
     "deliverable": "每项交付：可复用实现 + 输入/输出/错误 + 适用边界 + 验证记录。"
+  },
+  "layerCorrespondence": {
+    "title": "九层职责对应：Gmsh、SMESH 与我们的构想",
+    "intro": "按职责进行的对照分析：一个现有模块可能跨越我们几层的职责；这不表示原软件按九层组织，也不表示可以直接替换。",
+    "rows": [
+      {
+        "id": "L1",
+        "name": "运行时基础",
+        "gmsh": "内部线程与并行计算机制",
+        "smesh": "引擎及插件的串行、并行计算机制",
+        "assessment": "有相关能力；统一资源管理和确定性还需专项核对"
+      },
+      {
+        "id": "L2",
+        "name": "谓词与空间索引",
+        "gmsh": "几何、网格算法内部的判断与检索实现",
+        "smesh": "几何内核、算法组件中的判断与检索实现",
+        "assessment": "需要继续下钻，当前不能视为已核实的独立公共层"
+      },
+      {
+        "id": "L3",
+        "name": "几何适配",
+        "gmsh": "几何实体抽象，以及不同几何内核的接入",
+        "smesh": "GEOM／OCCT 几何、子形状及相关访问接口",
+        "assessment": "职责明显相近"
+      },
+      {
+        "id": "L4",
+        "name": "网格数据库",
+        "gmsh": "模型及几何实体所属的节点、单元数据",
+        "smesh": "SMDS／SMESHDS 网格数据与几何关联",
+        "assessment": "存储职责强对应；版本管理规则还需另比较"
+      },
+      {
+        "id": "L5",
+        "name": "算子库",
+        "gmsh": "网格生成、优化、细化等算法与 API",
+        "smesh": "标准算法、算法插件及编辑操作",
+        "assessment": "对应最直接"
+      },
+      {
+        "id": "L6",
+        "name": "质量门与回归",
+        "gmsh": "网格质量查询、算法内部检查",
+        "smesh": "Controls 质量度量、筛选与计算检查",
+        "assessment": "已有检查能力；我们的统一验收协议是进一步要求"
+      },
+      {
+        "id": "L7",
+        "name": "执行编排",
+        "gmsh": "内部生成流程，以及 API／脚本组织的操作流程",
+        "smesh": "计算协调、子网格依赖、状态与失效处理",
+        "assessment": "SMESH 的对应尤其明显"
+      },
+      {
+        "id": "L8",
+        "name": "智能规划",
+        "gmsh": "本轮所查核心架构未核到直接对应模块",
+        "smesh": "本轮所查核心架构未核到直接对应模块",
+        "assessment": "已有参数设置可供规划使用，智能规划过程需另外构建"
+      },
+      {
+        "id": "L9",
+        "name": "接入与集成",
+        "gmsh": "GUI、脚本、API、文件读写",
+        "smesh": "GUI、Python 接口、文件读写",
+        "assessment": "职责强对应"
+      }
+    ],
+    "note": "L1、L2 的具体实现仍需专项核对；L8 是本轮所查核心架构中未核到直接对应。已有质量检查不等同于我们的全部任务验收要求；候选／已接受版本协议仍是待实现与验证的设计。",
+    "refs": [
+      "gmsh-model",
+      "gmsh-api",
+      "gmsh-manual",
+      "smesh-api-doc",
+      "smesh-submesh",
+      "smesh-gen-doc",
+      "smesh-data",
+      "smesh-check"
+    ]
   }
 }

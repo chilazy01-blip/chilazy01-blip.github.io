@@ -91,6 +91,21 @@ async def main():
             assert await page.locator('.brief-foundation-findings article').count()==2
             assert await page.locator('.brief-predicate-table tbody tr').count()==3
             assert await page.locator('.brief-proof-downloads a').count()==2
+            await page.evaluate('location.hash="#report/2026-12-01/ours"')
+            await page.locator('.brief-layer-map-link').click()
+            await page.locator('#architecture-layer-map').wait_for()
+            assert await page.locator('.brief-layer-table tbody tr').count()==9
+            assert 'L1 运行时基础' in await page.locator('.brief-layer-table tbody th').first.inner_text()
+            assert 'L9 接入与集成' in await page.locator('.brief-layer-table tbody th').last.inner_text()
+            assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            await page.locator('.brief-layer-map-sources summary').click()
+            assert await page.locator('.brief-layer-map-sources a').count()==len(B['layerCorrespondence']['refs'])
+            await page.locator('.brief-layer-map-sources summary').click()
+            await page.locator('.brief-layer-map').screenshot(path=str(OUT/(label+'-layer-map.png')))
+            await page.locator('.brief-layer-map-return').click()
+            await page.locator('[data-brief-slide="ours"]').wait_for()
+            await page.goto(BASE+'#appendix/layers',wait_until='load')
+            assert await page.locator('.brief-layer-table tbody tr').count()==9
             await page.evaluate('location.hash="#appendix"')
             await page.locator('.brief-sample-list').wait_for()
             assert await page.locator('.brief-sample-list article').count()==5

@@ -456,6 +456,43 @@ det = (Ax-Cx)(By-Cy) - (Ay-Cy)(Bx-Cx)
 
 **本次建议：** 几何符号判断先复用已有鲁棒谓词，建立正确、退化和反例集。L1 线程/内存专项暂列后续，当前不把未比较的候选当成选型结果。
 
+## 九层职责对应：Gmsh、SMESH 与我们的构想
+
+网页位置：备查材料中的“九层职责对应”，从主讲第 5 页“我们的架构”右下方“查看九层职责对照表”进入；这是按需展开的备查，不增加七页主讲。
+
+- [直接查看对应表](https://chilazy01-blip.github.io/mesh-platform/#appendix/layers)
+
+按职责进行的对照分析：一个现有模块可能跨越我们几层的职责；这不表示原软件按九层组织，也不表示可以直接替换。
+
+| 我们的层 | Gmsh 中的对应部分 | SMESH 中的对应部分 | 对应程度 |
+| --- | --- | --- | --- |
+| L1 运行时基础 | 内部线程与并行计算机制 | 引擎及插件的串行、并行计算机制 | 有相关能力；统一资源管理和确定性还需专项核对 |
+| L2 谓词与空间索引 | 几何、网格算法内部的判断与检索实现 | 几何内核、算法组件中的判断与检索实现 | 需要继续下钻，当前不能视为已核实的独立公共层 |
+| L3 几何适配 | 几何实体抽象，以及不同几何内核的接入 | GEOM／OCCT 几何、子形状及相关访问接口 | 职责明显相近 |
+| L4 网格数据库 | 模型及几何实体所属的节点、单元数据 | SMDS／SMESHDS 网格数据与几何关联 | 存储职责强对应；版本管理规则还需另比较 |
+| L5 算子库 | 网格生成、优化、细化等算法与 API | 标准算法、算法插件及编辑操作 | 对应最直接 |
+| L6 质量门与回归 | 网格质量查询、算法内部检查 | Controls 质量度量、筛选与计算检查 | 已有检查能力；我们的统一验收协议是进一步要求 |
+| L7 执行编排 | 内部生成流程，以及 API／脚本组织的操作流程 | 计算协调、子网格依赖、状态与失效处理 | SMESH 的对应尤其明显 |
+| L8 智能规划 | 本轮所查核心架构未核到直接对应模块 | 本轮所查核心架构未核到直接对应模块 | 已有参数设置可供规划使用，智能规划过程需另外构建 |
+| L9 接入与集成 | GUI、脚本、API、文件读写 | GUI、Python 接口、文件读写 | 职责强对应 |
+
+L1、L2 的具体实现仍需专项核对；L8 是本轮所查核心架构中未核到直接对应。已有质量检查不等同于我们的全部任务验收要求；候选／已接受版本协议仍是待实现与验证的设计。
+
+讲述时优先指出 L3–L7 与 L9 的职责联系：现有软件已经具备几何访问、网格数据、算法、检查与计算组织。我们的方案进一步约定需求怎样转成操作、候选怎样验收、失败怎样记录与处理。参数和尺寸场可对应 MeshSpec 的部分内容，智能规划还要形成和调整这些设置。
+
+这张表用于指导继续核对接口、数据、状态和适用范围；不构成采用任何库的决定，也不证明平台目标已经实现。
+
+依据：
+
+- [Gmsh：GModel / GEntity（固定源码）](https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/src/geo/GModel.h#L48)
+- [Gmsh：生成、优化与质量 API（固定源码）](https://github.com/live-clones/gmsh/blob/e9aa756b9490d0025349c97c59eaf249fcb42dd2/api/gmsh.h#L712)
+- [Gmsh 官方手册：几何、网格、质量接口与线程选项（查阅时 4.15.2）](https://gmsh.info/doc/texinfo/)
+- [SMESH 官方接口目录：算法、设置、数据读写与质量筛选](https://docs.salome-platform.org/latest/gui/SMESH/modules.html)
+- [SMESH 子网格：依赖与计算状态（固定源码）](https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_subMesh.hxx#L99)
+- [SMESH 计算协调：计算、检查、串行与并行子网格执行](https://docs.salome-platform.org/latest/tui/SMESH/classSMESH__Gen.html)
+- [SMESHDS：几何、分组与网格数据（固定源码）](https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESHDS/SMESHDS_Mesh.hxx#L91)
+- [SMESH Controls：质量度量（固定源码）](https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/Controls/SMESH_ControlsDef.hxx#L131)
+
 ## 4. 三项参照，具体带回什么设计信息
 
 | 参照 | 观察到的组织方式 | 给我们的设计建议 | 尚未得到的结论 |

@@ -124,5 +124,23 @@
     "title": "调研范围依据：会议 AI 总结与开发计划节选",
     "url": "downloads/research-scope-20261201.md",
     "kind": "本地材料节选；区分会议记录与调研建议"
+  },
+  {
+    "id": "gmsh-manual",
+    "title": "Gmsh 官方手册：几何、网格、质量接口与线程选项（查阅时 4.15.2）",
+    "url": "https://gmsh.info/doc/texinfo/",
+    "kind": "官方文档，职责对照补充"
+  },
+  {
+    "id": "smesh-api-doc",
+    "title": "SMESH 官方接口目录：算法、设置、数据读写与质量筛选",
+    "url": "https://docs.salome-platform.org/latest/gui/SMESH/modules.html",
+    "kind": "官方文档（查阅时 9.16.0）"
+  },
+  {
+    "id": "smesh-gen-doc",
+    "title": "SMESH 计算协调：计算、检查、串行与并行子网格执行",
+    "url": "https://docs.salome-platform.org/latest/tui/SMESH/classSMESH__Gen.html",
+    "kind": "官方开发文档（查阅时 9.16.0）"
   }
 ]

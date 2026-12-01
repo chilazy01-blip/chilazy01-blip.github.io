@@ -27,6 +27,8 @@ assert briefing['discussionMinutes'] == 2
 assert len({s['id'] for s in briefing['slides']}) == 7
 assert [s['id'] for s in briefing['slides'] if s['kind'] == 'reference'] == ['gmsh', 'smesh', 'prime']
 reference_ids = {s['id'] for s in briefing['sources']}
+assert [r['id'] for r in briefing['layerCorrespondence']['rows']] == ['L'+str(i) for i in range(1,10)]
+assert set(briefing['layerCorrespondence']['refs']) <= reference_ids
 for slide in briefing['slides']:
     assert slide['takeaway'] and slide['example'] and slide['implication'], slide['id']
     assert all(r in reference_ids for r in slide['refs']), slide['id']
