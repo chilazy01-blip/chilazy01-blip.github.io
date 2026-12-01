@@ -37,18 +37,18 @@
     },
     {
       "path": "assets/briefing.css",
-      "bytes": 12922,
-      "sha256": "2375701d6bbc1061a743a2162ccf2434e923234b1d1b20dbd293242fc7bf7070"
+      "bytes": 16908,
+      "sha256": "dd1f44ec1b9558497d2492475c84901840237b94e4f052b05827e502b013d5fe"
     },
     {
       "path": "assets/briefing.js",
-      "bytes": 11885,
-      "sha256": "b9734e2dc8f648063f76af5fa8f3d1c54ae7e47d9e5ad61666c250922847528c"
+      "bytes": 13866,
+      "sha256": "35468edf6fa120759ed908ca6edeb1f90afe1429a4a5416c213cf425196e9237"
     },
     {
       "path": "assets/data.js",
-      "bytes": 84591,
-      "sha256": "20b8254c2db9f46013d8ec5f0cb7bedccbeb92148f47408c5002b67e6d736abf"
+      "bytes": 96947,
+      "sha256": "cf5183d4b009f10d538b5876d89a9ab7afb2be7777b7b8d9f8dfdee4f69cc88f"
     },
     {
       "path": "assets/favicon.svg",
@@ -67,8 +67,8 @@
     },
     {
       "path": "downloads/briefing-guide-20261201.md",
-      "bytes": 21935,
-      "sha256": "e498407bac6bec746dab7b43109965b0bf36701e17eb454b5d7554b8b552d10e"
+      "bytes": 26441,
+      "sha256": "c7945522aa75240647287c61038f7c9b6334748d14d6a9c11cee21d9b47eeb14"
     },
     {
       "path": "downloads/briefing-sources-20261201.json",

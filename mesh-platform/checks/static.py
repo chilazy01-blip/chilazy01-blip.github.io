@@ -26,12 +26,21 @@ assert len({s['id'] for s in briefing['slides']}) == 7
 assert [s['id'] for s in briefing['slides'] if s['kind'] == 'reference'] == ['gmsh', 'smesh', 'prime']
 reference_ids = {s['id'] for s in briefing['sources']}
 for slide in briefing['slides']:
+    assert slide['takeaway'] and slide['example'] and slide['implication'], slide['id']
     assert all(r in reference_ids for r in slide['refs']), slide['id']
     if slide['kind'] == 'reference':
         assert 2 <= len(slide['summary']) <= 3, slide['id']
     for node in slide.get('graph', {}).get('nodes', []):
-        assert node['x'] >= 0 and node['x'] + node['w'] <= 1000, node
+        assert node['x'] >= 0 and node['x'] + node['w'] <= slide['graph'].get('width', 1000), node
         assert node['y'] >= 0 and node['y'] + 68 <= slide['graph']['height'], node
+    if 'graph' in slide:
+        g = slide['graph']
+        ids = {n['id'] for n in g['nodes']}
+        assert len(g['reading']) == 3 and g['guide'], slide['id']
+        assert all(edge['label'] for edge in g['edges']), slide['id']
+        for reading in g['reading']:
+            assert reading['text'] and set(reading['nodes']) <= ids, slide['id']
+            assert all(0 <= e < len(g['edges']) for e in reading['edges']), slide['id']
 guide = (OUT / 'downloads/briefing-guide-20261201.md').read_text()
 assert guide == (ROOT / 'content/briefing-guide.md').read_text()
 assert guide.count('```') % 2 == 0

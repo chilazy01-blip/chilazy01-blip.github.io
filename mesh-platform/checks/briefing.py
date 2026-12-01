@@ -29,6 +29,9 @@ async def main():
                     await page.keyboard.press('ArrowRight')
                     await page.wait_for_function('(id)=>document.querySelector("[data-brief-slide]").dataset.briefSlide===id',arg=s['id'])
                 assert f'{i+1} / 7' in await page.locator('#slide-position').inner_text()
+                assert s['takeaway'] in await page.locator('.brief-takeaway').inner_text()
+                main_text=await page.locator('#main-view').inner_text()
+                assert all(t not in main_text for t in ['GModel','GEntity','SMESHDS','Hypothesis']),('Technical objects in primary story',s['id'])
                 await page.evaluate('document.fonts.ready')
                 metrics=await page.evaluate('''() => {
                   const a=document.querySelector('.briefing-slide').getBoundingClientRect();
@@ -42,6 +45,17 @@ async def main():
                 assert metrics['pageWidth']<=metrics['screenWidth']+1,(label,s['id'],'horizontal page overflow')
                 if label!='mobile':report['fit'].append({'viewport_label':label,'slide':s['id'],**metrics})
                 if metrics['spills']:report['text_overflows'].append({'slide':s['id'],'labels':metrics['spills']})
+                if 'graph' in s:
+                    for j,reading in enumerate(s['graph']['reading']):
+                        await page.locator('[data-reading-step="'+str(j)+'"]').click()
+                        assert await page.locator('.brief-reading-caption').inner_text()==reading['text']
+                        assert await page.locator('.brief-node.reading-selected').count()==len(reading['nodes'])
+                        assert await page.locator('[data-reading-step="'+str(j)+'"]').get_attribute('aria-pressed')=='true'
+                        fit=await page.evaluate('''() => ({bottom:document.querySelector('.briefing-slide').getBoundingClientRect().bottom,toolbar:document.querySelector('#presentation-toolbar').getBoundingClientRect().top})''')
+                        if label!='mobile':
+                            report['fit'].append({'viewport_label':label,'slide':s['id'],'reading_step':j,'slideBottom':round(fit['bottom']),'toolbarTop':round(fit['toolbar'])})
+                    await page.locator('[data-reading-step="all"]').click()
+                    assert await page.locator('.reading-dim').count()==0
                 if label in ['desktop','projector'] or (label=='mobile' and s['id'] in ['gmsh','foundation']):
                     await page.screenshot(path=str(OUT/(label+'-'+s['id']+'.png')),full_page=label=='mobile')
                 if s['refs']:
