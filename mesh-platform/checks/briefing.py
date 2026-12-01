@@ -31,6 +31,15 @@ async def main():
                     await page.wait_for_function('(id)=>document.querySelector("[data-brief-slide]").dataset.briefSlide===id',arg=s['id'])
                 assert f'{i+1} / 7' in await page.locator('#slide-position').inner_text()
                 assert s['takeaway'] in await page.locator('.brief-takeaway').inner_text()
+                assert '分钟' not in await page.locator('.briefing-meta').inner_text()
+                assert s['time'] not in await page.locator('.briefing-meta').inner_text()
+                if s['id']=='prime':
+                    assert await page.locator('.brief-commercial-findings article').count()==3
+                    assert '执行状态' in await page.locator('.brief-adapter-contract').inner_text()
+                if s['id']=='foundation':
+                    assert await page.locator('.brief-foundation-findings article').count()==2
+                    assert await page.locator('.brief-predicate-table tbody tr').count()==3
+                    assert await page.locator('.brief-proof-downloads a').count()==2
                 main_text=await page.locator('#main-view').inner_text()
                 assert all(t not in main_text for t in ['GModel','GEntity','SMESHDS','Hypothesis']),('Technical objects in primary story',s['id'])
                 await page.evaluate('document.fonts.ready')

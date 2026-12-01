@@ -45,6 +45,17 @@ guide = (OUT / 'downloads/briefing-guide-20261201.md').read_text()
 assert guide == (ROOT / 'content/briefing-guide.md').read_text()
 assert guide.count('```') % 2 == 0
 assert '王沈杰' in guide and '13 分钟' in guide
+proof = json.loads((OUT / 'downloads/predicate-evidence-20261201.json').read_text())
+assert proof == json.loads((ROOT / 'content/predicate-evidence.json').read_text())
+assert len(proof['cases']) == 4 and proof['all_adaptive_signs_match_integer_oracle']
+for case in proof['cases']:
+    a,b,c = case['points']
+    exact = (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+    assert exact == case['exact_integer_determinant']
+    assert (exact>0)-(exact<0) == case['adaptive_sign']
+assert proof['cases'][0]['c_fast_determinant'] == 0
+assert proof['cases'][0]['exact_integer_determinant'] == proof['cases'][0]['c_adaptive_determinant'] == 1
+assert (OUT / 'downloads/predicate-counterexample.py').read_bytes() == (ROOT / 'checks/research/predicate_counterexample.py').read_bytes()
 assert len(manifest['reports']) >= 2
 source_files = {(x['key'], x['path']): x for x in sources['files']}
 for p in data['projects']:
@@ -71,7 +82,7 @@ class Scan(HTMLParser):
                 assert not url.scheme, 'Site assets must work offline'
 Scan().feed((OUT / 'index.html').read_text())
 for p in OUT.rglob('*'):
-    if p.suffix in ('.html', '.css', '.js', '.json', '.md'):
+    if p.suffix in ('.html', '.css', '.js', '.json', '.md', '.py'):
         text = p.read_text()
         for secret in ('/data1/', '/data/wsj/', '/home/wsj/', '/tmp/', 'file://'):
             assert secret not in text, (p.name, secret)

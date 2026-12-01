@@ -19,30 +19,33 @@
   function meaning(s) { return '<div class="brief-page-meaning"><div><strong>拿流道举例</strong><p>' + h(s.example) + '</p></div><div><strong>对我们的设计意味着</strong><p>' + h(s.implication) + '</p></div></div>'; }
   function overview() {
     return '<div class="brief-opening brief-plain-opening"><div class="brief-thesis"><span class="eyebrow">用同一个任务理解所有页面</span><h2>给流道生成计算网格</h2><p>输入一个流道模型，要求入口附近更细，生成网格后检查并导出。</p><div class="brief-case-steps"><span>输入模型</span><span>设置要求</span><span>生成网格</span><span>检查导出</span></div></div><div class="brief-reference-list">' +
-      [['Gmsh','算法怎样拿到几何和网格？'],['SALOME / SMESH','不同算法和局部参数怎样管理？'],['Ansys Prime','现成商业引擎怎样被程序调用？']].map(function (r) { return '<div><strong>' + r[0] + '</strong><p>' + r[1] + '</p></div>'; }).join('') + '</div></div>' +
+      [['Gmsh','算法怎样拿到几何和网格？'],['SALOME / SMESH','不同算法和局部参数怎样管理？'],['Ansys Prime','适配器怎样处理模型、结果与版本？']].map(function (r) { return '<div><strong>' + r[0] + '</strong><p>' + r[1] + '</p></div>'; }).join('') + '</div></div>' +
       '<div class="brief-questions">' + [['总体架构','需要哪些部分，各部分怎样连接'],['基础模块','哪些能力能复用，怎样交给算法'],['下一步','先核对接口，再验证小例子']].map(function (r) { return '<div><strong>' + r[0] + '</strong><p>' + r[1] + '</p></div>'; }).join('') + '</div>' +
-      '<p class="brief-scope">证据：固定源码与官方文档。尚未构建或运行基准；我们的架构与组件采用仍是设计目标。</p>';
+      '<p class="brief-scope">证据：源码与官方文档；整套引擎未做运行基准。L2 另有 4 个定向微用例，不构成工程覆盖验证。</p>';
   }
   function reference(s, key) {
+    if (s.id === 'prime') return commercial(s, key);
     return diagram(s.graph, key, s.id) + meaning(s);
+  }
+  function commercial(s, key) {
+    return diagram(s.graph,key,s.id) + '<div class="brief-commercial-findings">' + B.commercialFindings.map(function (f) { return '<article><h2>' + h(f.fact) + '</h2><p class="brief-commercial-observation">' + h(f.evidence) + '</p><p><strong>对适配器的约束</strong>' + h(f.decision) + '</p></article>'; }).join('') + '</div><div class="brief-adapter-contract"><strong>建议的首版适配边界</strong><p><span>输入</span>' + h(B.adapterProposal.input) + '<span>输出</span>' + h(B.adapterProposal.output) + '</p><small>' + h(B.adapterProposal.record) + ' · 文档分析，未运行 Prime；此处是接口建议。</small></div>';
   }
   function ours(s, key) {
     return diagram(s.graph, key, s.id) + meaning(s);
   }
   function foundation() {
-    return '<div class="brief-foundations">' + B.foundation.map(function (f) { return '<article><span class="brief-foundation-layer">' + h(f.layer) + '</span><h2>' + h(f.name) + '</h2><p>' + h(f.need) + '</p><div><span>候选方向</span><strong>' + h(f.candidate) + '</strong></div><div><span>下一步核对</span><p>' + h(f.verify) + '</p></div></article>'; }).join('') + '</div>' +
-      '<p class="brief-foundation-note">一个节点移动会同时用到这些支撑：查曲面投影、判断相邻单元、安排计算资源。</p>' +
-      '<p class="brief-scope">本轮只列候选，尚未集成或实测。几何先按只读范围讨论，网格数据与算子接口由基础、网格模块共同约定。</p>';
+    var f=B.foundationFindings, c=B.predicateEvidence.cases[0];
+    return '<div class="brief-foundation-findings"><article><span class="brief-finding-state">L3 · 源码接口分析</span><h2>' + h(f.geometry.finding) + '</h2><p>' + h(f.geometry.evidence) + ' ' + h(f.geometry.case) + '</p><div class="brief-face-demo"><svg viewBox="0 0 200 110" role="img" aria-label="带孔平面的示意：底层平面上的投影点位于孔内，仍需裁剪面域判断"><rect x="4" y="4" width="192" height="102" rx="7" fill="#e5f0f7" stroke="#aac5d7"/><circle cx="78" cy="56" r="27" fill="white" stroke="#7999ad" stroke-width="1.5"/><circle cx="78" cy="56" r="4" fill="#b84a43"/><path d="M83 56H121" stroke="#b84a43"/><text x="124" y="61">孔内点</text><text x="16" y="24">有孔的面</text></svg><div><span>建议的查询返回值</span><p>位置 + 距离<br>面内 / 面外等状态<br>失败原因</p></div></div><div class="brief-finding-decision"><strong>本次建议</strong><p>' + h(f.geometry.proposal) + '</p></div></article><article><span class="brief-finding-state verified">L2 · 4 个二维微用例已运行</span><h2>' + h(f.predicate.finding) + '</h2><p>' + h(f.predicate.case) + '</p><table class="brief-predicate-table"><tbody><tr><th>直接双精度计算</th><td>' + c.c_fast_determinant + '：判为共线</td></tr><tr><th>精确整数真值</th><td>+' + c.exact_integer_determinant + '：实际非共线</td></tr><tr class="verified"><th>现有自适应谓词</th><td>+' + c.c_adaptive_determinant + '：符号与真值一致</td></tr></tbody></table><div class="brief-finding-decision"><strong>本次建议</strong><p>' + h(f.predicate.proposal) + '</p></div><div class="brief-proof-downloads"><a href="downloads/predicate-evidence-20261201.json" download>输入与结果记录</a><a href="downloads/predicate-counterexample.py" download>复现脚本</a></div></article></div><p class="brief-foundation-scope">L3 尚未运行 OCCT；L2 只验证 4 个二维定向用例，未测性能，也不代表工程覆盖。L1 运行时选型留作后续专项。</p>';
   }
   function next() {
     return '<div class="brief-next-grid"><section><span class="eyebrow">下一步建议留下三份结果</span><h2>先用一个节点修改核对接口</h2><ol><li>几何查询结果：原位置与曲面投影。</li><li>候选网格：修改前后的位置与单元。</li><li>检查报告：是否可接受，问题在哪里。</li></ol><p>先交接口草案；小例子实现后再记录测量。</p></section><section class="brief-decisions"><span class="eyebrow">本次请团队确认</span><h2>先明确两项协作事项</h2><p><strong>几何先做哪些能力？</strong><br>按只读范围保留投影、求交等查询，CAD 修复是否排除？</p><p><strong>先共同约定哪些输入输出？</strong><br>基础模块怎样提供查询，网格模块怎样提交修改与检查？</p></section></div>' +
-      '<div class="brief-finish"><span>已做资料调研；接口实现和性能测量待推进。</span><strong>主讲 13 分钟 · 预留 2 分钟讨论</strong></div>';
+      '<div class="brief-finish"><span>已做资料调研与 L2 微例；引擎集成和性能测量待推进。</span><strong>主讲 13 分钟 · 预留 2 分钟讨论</strong></div>';
   }
   function slide(id, print) {
     var s = B.slides.find(function (x) { return x.id === id; }) || B.slides[0];
     var key = (print ? 'print-' : 'view-') + s.id;
     var content = s.kind === 'overview' ? overview() : s.kind === 'reference' ? reference(s, key) : s.kind === 'ours' ? ours(s, key) : s.kind === 'foundation' ? foundation() : next();
-    return '<article class="briefing-slide brief-kind-' + h(s.kind) + '" data-brief-slide="' + h(s.id) + '"><header class="briefing-head"><div class="briefing-meta"><span>' + h(s.subtitle) + '</span><span>' + h(s.time) + ' · ' + s.minutes + ' 分钟</span></div><div class="briefing-title"><h1>' + h(s.title) + '</h1>' + (s.refs.length ? '<button class="button button-quiet brief-source-button" type="button" data-brief-evidence="' + h(s.id) + '">依据与术语</button>' : '') + '</div><p class="brief-takeaway"><strong>本页结论</strong>' + h(s.takeaway) + '</p></header>' + content + '</article>';
+    return '<article class="briefing-slide brief-kind-' + h(s.kind) + '" data-brief-slide="' + h(s.id) + '"><header class="briefing-head"><div class="briefing-meta"><span class="briefing-context">' + h(s.subtitle) + '</span></div><div class="briefing-title"><h1>' + h(s.title) + '</h1>' + (s.refs.length ? '<button class="button button-quiet brief-source-button" type="button" data-brief-evidence="' + h(s.id) + '">依据与术语</button>' : '') + '</div><p class="brief-takeaway"><strong>本页结论</strong>' + h(s.takeaway) + '</p></header>' + content + '</article>';
   }
   function nav(id) { return '<nav class="briefing-nav" aria-label="本次汇报目录">' + B.slides.map(function (s, i) { return '<a href="' + route(s.id) + '"' + (id === s.id ? ' aria-current="page"' : '') + '><span>' + (i + 1) + '</span>' + h(s.label) + '</a>'; }).join('') + '</nav>'; }
   function pager(id) {
@@ -51,7 +54,7 @@
   }
   function evidence(id) {
     var s = B.slides.find(function (x) { return x.id === id; });
-    return '<div class="evidence-links">' + s.refs.map(function (id) { var r = B.sources.find(function (x) { return x.id === id; }); return link(r.url, r.title, 'evidence-item'); }).join('') + '</div>' + ((s.technical || []).length ? '<div class="brief-technical"><h3>中文职责对应的技术名字</h3>' + s.technical.map(function (r) { return '<p><strong>' + h(r[0]) + '</strong>' + h(r[1]) + '</p>'; }).join('') + '</div>' : '') + '<p class="evidence-note">查阅与整理：2026.12.01。开源架构沿用 11.28 固定提交；Prime 只核对官方公开调用边界。主图是与本页问题有关的职责示意，未执行构建或性能测试。</p>';
+    return '<div class="evidence-links">' + s.refs.map(function (id) { var r = B.sources.find(function (x) { return x.id === id; }); return link(r.url, r.title, 'evidence-item'); }).join('') + '</div>' + ((s.technical || []).length ? '<div class="brief-technical"><h3>中文职责对应的技术名字</h3>' + s.technical.map(function (r) { return '<p><strong>' + h(r[0]) + '</strong>' + h(r[1]) + '</p>'; }).join('') + '</div>' : '') + '<p class="evidence-note">查阅与整理：2026.12.01。' + h(s.evidenceNote || '开源架构沿用 11.28 固定提交；Prime 只核对官方 API。主图为职责示意，未做整套引擎运行或性能基准。') + '</p>';
   }
   function comparison() { return '<div class="brief-comparison-wrap" tabindex="0" role="region" aria-label="架构机制比较表，可横向滚动"><table class="brief-comparison"><thead><tr><th>维度</th><th>Gmsh</th><th>SMESH</th><th>Prime 公开接口</th><th>我们的目标</th></tr></thead><tbody>' + B.comparison.map(function (r) { return '<tr>' + r.map(function (v,i) { return '<' + (i ? 'td' : 'th') + '>' + h(v) + '</' + (i ? 'td' : 'th') + '>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
   function appendix() {

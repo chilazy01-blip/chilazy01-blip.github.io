@@ -31,6 +31,7 @@ def build():
     data = dict(DATA)
     data['sources'] = sources
     briefing = json.loads((ROOT / 'content/briefing.json').read_text())
+    briefing['predicateEvidence'] = json.loads((ROOT / 'content/predicate-evidence.json').read_text())
     data['briefing'] = briefing
     data['reportIndex'] = [{
         'id': DATA['site']['reportId'], 'date': DATA['site']['reportDate'],
@@ -58,6 +59,8 @@ def build():
     shutil.copyfile(sources_path, OUT / 'downloads/source-index.json')
     shutil.copyfile(review_path, OUT / 'downloads/architecture-review.md')
     shutil.copyfile(ROOT / 'content/briefing-guide.md', OUT / 'downloads/briefing-guide-20261201.md')
+    shutil.copyfile(ROOT / 'content/predicate-evidence.json', OUT / 'downloads/predicate-evidence-20261201.json')
+    shutil.copyfile(ROOT / 'checks/research/predicate_counterexample.py', OUT / 'downloads/predicate-counterexample.py')
     (OUT / 'downloads/briefing-sources-20261201.json').write_text(json.dumps(briefing['sources'], ensure_ascii=False, indent=2) + '\n')
     (OUT / '.nojekyll').write_text('')
     files = [{'path': str(p.relative_to(OUT)), 'bytes': p.stat().st_size, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(OUT.rglob('*')) if p.is_file() and p.name != 'manifest.json']

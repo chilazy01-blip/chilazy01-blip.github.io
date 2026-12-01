@@ -8,11 +8,14 @@
 
 主讲采用“一个问题、一句结论、同一个流道例子、对我们设计的影响”。架构图使用中文职责与带动词的箭头，支持三个步骤分别突出相关框和连线；源码类名放在“依据与术语”弹窗中。辅助讲解稿首页提供每页问题与结论总表。
 
+页头不显示预计时长。商业页依据公开 API 给出模型、操作结果与版本配对三项适配约束；基础页主讲 OCCT 曲面/裁剪面接口边界，以及已运行的四个二维定向微用例。整套网格引擎尚未做运行基准，微例也不构成工程覆盖或性能结论。
+
 ## 内容与构建
 
 - content/report.json 保存首次架构调研的结构化内容及平台路线摘要。
 - content/briefing.json 保存本次 7 页主讲、架构图、样本筛选、官方来源与讲解要点。
 - content/briefing-guide.md 是配套辅助理解与讲解稿，构建后可在网页下载。
+- content/predicate-evidence.json 记录数值微例的输入、整数真值、浮点与自适应结果、源码摘要和编译环境；checks/research/predicate_counterexample.py 可复现该检查。
 - content/source-index.json 固定 6 个仓库、53 个关键文件的来源版本。
 - content/architecture-review.md 是适合随网站分发的完整调研文档副本。
 - src 保存页面、样式和交互；dist 是可以直接部署的完整静态网站。

@@ -58,5 +58,47 @@
     "title": "oneTBB：数据流与依赖图执行",
     "url": "https://uxlfoundation.github.io/oneTBB/main/tbb_userguide/Parallelizing_Flow_Graph.html",
     "kind": "官方文档"
+  },
+  {
+    "id": "prime-client",
+    "title": "Prime Client：连接与关联模型",
+    "url": "https://prime.docs.pyansys.com/version/0.10/api/_autosummary/ansys.meshing.prime.Client.html",
+    "kind": "官方 API 文档"
+  },
+  {
+    "id": "prime-fileio",
+    "title": "Prime FileIO：操作绑定服务端 Model",
+    "url": "https://prime.docs.pyansys.com/version/0.10/api/_autosummary/ansys.meshing.prime.FileIO.html",
+    "kind": "官方 API 文档"
+  },
+  {
+    "id": "prime-result",
+    "title": "Prime AutoMeshResults：错误、警告与定位",
+    "url": "https://prime.docs.pyansys.com/version/0.10/api/_autosummary/ansys.meshing.prime.AutoMeshResults.html",
+    "kind": "官方 API 文档"
+  },
+  {
+    "id": "prime-quality",
+    "title": "Prime：单独的体网格质量统计结果",
+    "url": "https://prime.docs.pyansys.com/version/0.10/api/_autosummary/ansys.meshing.prime.VolumeQualitySummaryResults.html",
+    "kind": "官方 API 文档"
+  },
+  {
+    "id": "occt-face",
+    "title": "OCCT 7.9.0：裁剪面内外分类接口",
+    "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/BRepClass/BRepClass_FaceClassifier.hxx",
+    "kind": "官方版本源码"
+  },
+  {
+    "id": "predicate-check",
+    "title": "本轮定向微用例：输入、结果与编译环境",
+    "url": "https://chilazy01-blip.github.io/mesh-platform/downloads/predicate-evidence-20261201.json",
+    "kind": "本轮微验证记录"
+  },
+  {
+    "id": "predicate-code",
+    "title": "Shewchuk 原始 predicates.c",
+    "url": "https://www.cs.cmu.edu/afs/cs/project/quake/public/code/predicates.c",
+    "kind": "原作者代码"
   }
 ]

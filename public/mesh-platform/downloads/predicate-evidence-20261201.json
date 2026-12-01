@@ -1,0 +1,116 @@
+{
+  "title": "2D orientation: a binary64 counterexample",
+  "date": "2026-12-01",
+  "scope": "Four small orient2d fixtures; no meshing, performance or engineering reliability claim.",
+  "source_url": "https://www.cs.cmu.edu/afs/cs/project/quake/public/code/predicates.c",
+  "source_sha256": "f8662c3f407d1c1c5dcd4dd49ea8b8ddd801a71827d65734206ddc3741792029",
+  "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "compiler_flags": [
+    "-O2",
+    "-fPIC",
+    "-shared",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "link_flags": [
+    "-lm"
+  ],
+  "machine": "x86_64",
+  "python": "3.10.12",
+  "setup": "exactinit() called once before predicates; no fast-math or fused multiply-add contraction.",
+  "cases": [
+    {
+      "id": "rounding_counterexample",
+      "points": [
+        [
+          134217728,
+          134217727
+        ],
+        [
+          134217729,
+          134217728
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "exact_integer_determinant": 1,
+      "python_binary64_determinant": 0.0,
+      "c_fast_determinant": 0.0,
+      "c_adaptive_determinant": 1.0,
+      "expected_sign": 1,
+      "adaptive_sign": 1
+    },
+    {
+      "id": "swapped_orientation",
+      "points": [
+        [
+          134217729,
+          134217728
+        ],
+        [
+          134217728,
+          134217727
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "exact_integer_determinant": -1,
+      "python_binary64_determinant": 0.0,
+      "c_fast_determinant": 0.0,
+      "c_adaptive_determinant": -1.0,
+      "expected_sign": -1,
+      "adaptive_sign": -1
+    },
+    {
+      "id": "exactly_collinear",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "exact_integer_determinant": 0,
+      "python_binary64_determinant": 0.0,
+      "c_fast_determinant": 0.0,
+      "c_adaptive_determinant": 0.0,
+      "expected_sign": 0,
+      "adaptive_sign": 0
+    },
+    {
+      "id": "ordinary_triangle",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "exact_integer_determinant": 1,
+      "python_binary64_determinant": 1.0,
+      "c_fast_determinant": 1.0,
+      "c_adaptive_determinant": 1.0,
+      "expected_sign": 1,
+      "adaptive_sign": 1
+    }
+  ],
+  "all_adaptive_signs_match_integer_oracle": true
+}

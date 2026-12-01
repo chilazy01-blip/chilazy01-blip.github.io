@@ -181,7 +181,7 @@
       html = briefing ? MB.nav(current.page) + MB.slide(current.page, false) + MB.pager(current.page) : architecture ? viewForPage(current.page, false) + pager(current.page) : genericReport(r);
       document.title = (briefing ? MB.data.slides.find(function (s) { return s.id === current.page; }).label + ' · ' + r.title : architecture ? pageNames[current.page] + ' · ' + r.title : r.title) + ' | AI 原生网格平台';
     } else {
-      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : '<section class="brief-official-sources"><h2>12.01 本轮官方资料与固定源码入口</h2><p class="small">商业参照仅核对公开接口；基础模块候选尚未完成运行验证。</p><div class="evidence-links">' + MB.data.sources.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div><a class="text-link" href="downloads/briefing-sources-20261201.json" download>下载本轮来源清单</a></section>' + sources();
+      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : '<section class="brief-official-sources"><h2>12.01 本轮官方资料与固定源码入口</h2><p class="small">商业 API 与 L3 为文档/源码分析；L2 另完成 4 个二维定向微用例，整套引擎仍未做运行基准。</p><div class="evidence-links">' + MB.data.sources.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div><a class="text-link" href="downloads/briefing-sources-20261201.json" download>下载本轮来源清单</a></section>' + sources();
       document.title = ({ plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
     }
     main.innerHTML = html;

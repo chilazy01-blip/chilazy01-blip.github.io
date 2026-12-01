@@ -17,14 +17,14 @@
       "subtitle": "总体架构与基础模块调研 · 王沈杰 · 2026.12.01",
       "kind": "overview",
       "summary": [
-        "Gmsh、SMESH 已经提供很多网格能力，Prime 展示商业引擎的公开调用方式。",
+        "开源软件提供组织参照，Prime 提供引擎适配边界；L3 接口分析和 L2 微例给出两个具体基础问题。",
         "本次要带回三个结论：需要哪些部分、各部分怎样连接、哪些基础能力先研究。"
       ],
       "notes": [
         "开场直接说：我负责总体架构和基础模块。这次调查已有软件怎样组织，目的是决定我们的平台从哪里搭起。",
         "贯穿例子是同一个流道：读入模型，入口附近加密，生成并检查网格，再导出。后面每页都回到这件事。",
         "三个样本各回答一个问题：Gmsh 看算法怎样使用几何与网格；SMESH 看设置和多算法怎样管理；Prime 看现成商业能力怎样被程序调用。",
-        "目前只有源码和文档调研，没有运行或性能验证；我们的结论是设计建议。"
+        "整套网格软件尚未运行或基准测试；L2 另完成 4 个二维定向微用例，不能当作工程验证。"
       ],
       "refs": [],
       "takeaway": "先复用现成的几何与网格能力，再明确我们自己的调用、检查和失败处理方式。",
@@ -386,119 +386,98 @@
       "label": "商业参照",
       "minutes": 1,
       "time": "5:00–6:00",
-      "title": "商业软件的网格能力，能被我们的程序调用吗？",
-      "subtitle": "商业参照 · 以 Ansys Prime 的公开接口为例",
+      "title": "引擎适配器必须处理哪些实际差异？",
+      "subtitle": "商业参照 · 用 Prime 的模型、结果与版本机制确定适配边界",
       "kind": "reference",
       "graph": {
-        "title": "Prime：外部程序通过客户端调用商业网格服务",
-        "height": 260,
-        "guide": "看清程序与商业引擎之间的调用边界；服务内部的数据结构不在本图中推测。",
+        "title": "Prime 公开 API：通过关联模型发出操作，再取得不同类型的结果",
+        "width": 1400,
+        "height": 100,
+        "guide": "这是官方 API 可核对的边界：操作绑定服务端模型，生成状态与质量结果分别取得。内部存储不作推测。",
         "nodes": [
           {
             "id": "program",
-            "x": 28.0,
-            "y": 35,
-            "label": "自己的程序",
-            "sub": "组织网格处理步骤",
+            "x": 20,
+            "y": 15,
+            "label": "客户端与模型引用",
+            "sub": "平台程序持有连接",
             "kind": "control",
-            "w": 294.0
+            "w": 360
           },
           {
-            "id": "client",
-            "x": 420.0,
-            "y": 35,
-            "label": "调用接口",
-            "sub": "PyPrimeMesh 开源客户端",
-            "kind": "control",
-            "w": 350.0
-          },
-          {
-            "id": "server",
-            "x": 994.0,
-            "y": 35,
-            "label": "商业网格服务",
-            "sub": "Ansys Prime Server",
+            "id": "model",
+            "x": 520,
+            "y": 15,
+            "label": "引擎服务端模型",
+            "sub": "读入、生成、查询、导出",
             "kind": "algorithm",
-            "w": 378.0
+            "w": 360
           },
           {
             "id": "result",
-            "x": 994.0,
-            "y": 170,
-            "label": "模型操作与结果",
-            "sub": "生成、查询和网格读写",
+            "x": 1040,
+            "y": 15,
+            "label": "每次操作的返回值",
+            "sub": "状态、警告或查询结果",
             "kind": "data",
-            "w": 378.0
+            "w": 340
           }
         ],
         "edges": [
           {
-            "path": "M 322 69 H 420",
-            "label": "发出操作",
-            "x": 371.0,
-            "y": 53,
-            "feedback": false,
-            "both": false
+            "path": "M380 49 H520",
+            "label": "绑定模型调用",
+            "x": 450,
+            "y": 33
           },
           {
-            "path": "M 770 69 H 994",
-            "label": "传递调用（gRPC）",
-            "x": 882.0,
-            "y": 52,
-            "feedback": false,
-            "both": false
-          },
-          {
-            "path": "M 1183 103 V 170",
-            "label": "执行操作",
-            "x": 1262.8,
-            "y": 144,
-            "feedback": false,
-            "both": false
+            "path": "M880 49 H1040",
+            "label": "返回操作结果",
+            "x": 960,
+            "y": 33
           }
         ],
-        "readingIntro": "沿着“程序—客户端—商业服务”读一遍，重点是现成能力怎样被调用。",
+        "readingIntro": "按模型、返回值和版本三个边界说明适配器需要承担的职责。",
         "reading": [
           {
-            "label": "程序提出操作",
-            "text": "Python 程序可以组织一次网格处理需要的操作。",
+            "label": "看模型",
+            "text": "读写和生成绑定引擎的模型引用；建议平台在输入输出边界转换数据，不强制后端使用 L4。",
             "nodes": [
               "program",
-              "client"
+              "model"
             ],
             "edges": [
               0
             ]
           },
           {
-            "label": "接口传递调用",
-            "text": "开源客户端把操作传给 Prime Server；具体通信方式是 gRPC。",
+            "label": "看返回值",
+            "text": "生成状态和质量统计是不同结果；平台不能用操作无错误替代全部任务核验。",
             "nodes": [
-              "client",
-              "server"
+              "model",
+              "result"
             ],
             "edges": [
               1
             ]
           },
           {
-            "label": "服务执行操作",
-            "text": "商业服务提供生成、质量查询和读写等能力；它的内部实现仍是未知边界。",
+            "label": "看版本",
+            "text": "客户端与服务端版本需要配对；建议把两端版本写入能力档案和运行记录。",
             "nodes": [
-              "server",
-              "result"
+              "program",
+              "model"
             ],
             "edges": [
-              2
+              0
             ]
           }
-        ],
-        "width": 1400
+        ]
       },
       "summary": [
-        "PyPrimeMesh 是开源客户端，用于调用商业 Prime Server 的网格能力。",
-        "外部程序通过客户端发出操作，由服务执行生成、查询或读写。",
-        "我们可以研究怎样封装外部引擎；是否采用该商业组件是另一项决定。"
+        "Prime 的读写操作绑定服务端模型，生成操作返回错误与警告，质量统计使用独立结果对象。",
+        "客户端与服务端版本需配对，因此适配器还要记录版本并处理升级回归。",
+        "建议首版先以文件与结果报告作为适配边界，后端模型不强制改成平台 L4。"
       ],
       "lens": [
         [
@@ -515,34 +494,39 @@
         ]
       ],
       "notes": [
-        "本页只回答：自己的程序能否调用商业网格能力？Prime 的官方接口给出一个具体例子。",
-        "按程序、客户端、商业服务读图。开源的是客户端；商业参照对象是服务端能力。",
-        "启发是平台可以通过明确接口复用引擎，不必先自行实现其中的全部算法。",
-        "这不表示所有商业产品都提供相同接口，也不代表我们决定采用 Ansys。服务端数据库、快照和故障恢复仍未核实。"
+        "这一页的价值是确定引擎适配器必须管理什么。三个观察均来自官方 API，服务端内部实现没有推测，也未运行 Prime。",
+        "Client 提供关联模型；FileIO 的参数明确是 Server model。由此提出：外部引擎保留自己的模型，平台在输入输出边界转换，不假定引擎直接使用 L4 内存。",
+        "AutoMeshResults 提供错误码、警告和错误定位；VolumeQualitySummaryResults 是另一类结果。这支持把执行状态、质量证据和平台任务接受分开处理。",
+        "Getting started 明确客户端与服务端版本对应。适配器的能力与回归不能只记录算法名，还要记录两端版本。",
+        "首版建议的输入是几何文件引用、规格参数和预算；输出是网格文件、执行状态与原生诊断，随后进入平台检查。文件位置、模型生命周期和转换成本还需在集成中验证。",
+        "以上是接口层观察与我们的适配建议，不是采用 Ansys、进程性能或故障恢复能力的结论。"
       ],
       "refs": [
-        "prime-overview",
+        "prime-client",
+        "prime-fileio",
+        "prime-result",
+        "prime-quality",
         "prime-start"
       ],
-      "takeaway": "Prime 的公开调用方式说明：平台可以通过接口连接一个现成的网格引擎。",
-      "example": "Python 程序提出网格操作，经客户端交给 Prime Server 执行，再取得相应结果。",
-      "implication": "先研究已有引擎怎样被包装成平台工具；本次不作采购或采用决定，也不推测服务内部结构。",
+      "takeaway": "后端保留自己的模型；平台统一输入输出，并把执行状态与质量验收分开。",
+      "example": "同一流道交给后端时，先导入其模型，再执行操作并导出网格；平台读取结果后继续检查要求。",
+      "implication": "建议适配器统一文件引用、参数翻译、执行状态与原生诊断；记录引擎与客户端版本。",
       "technical": [
         [
-          "开源客户端",
-          "PyPrimeMesh"
+          "模型与文件操作",
+          "Client.model / FileIO(model)，文档明确绑定 Server model"
         ],
         [
-          "商业服务",
-          "Ansys Prime Server"
+          "生成操作返回",
+          "AutoMeshResults.error_code / warning_codes / error_locations"
         ],
         [
-          "通信方式",
-          "gRPC"
+          "质量统计结果",
+          "VolumeQualitySummaryResults"
         ],
         [
-          "已知限制",
-          "客户端/服务端版本需匹配，内部数据与恢复机制未核实"
+          "适配约束",
+          "客户端/服务端版本配对；服务内部存储与恢复未核实"
         ]
       ]
     },
@@ -782,28 +766,53 @@
       "label": "基础模块",
       "minutes": 2.5,
       "time": "9:00–11:30",
-      "title": "我负责的基础模块，先研究哪三类支撑？",
-      "subtitle": "基础模块 · 从算法实际需要的问题出发",
+      "title": "投影可能落进孔里，浮点计算可能误判共线",
+      "subtitle": "基础模块 · 一项接口边界分析 + 一项已运行的数值微验证",
       "kind": "foundation",
       "summary": [
-        "基础模块先围绕几何查询、几何判断与搜索、计算资源三组能力展开。",
-        "每组明确输入输出、候选组件和验证样本，尚未形成集成或性能结论。"
+        "OCCT 曲面投影与 CAD 面内外分类是不同接口，投影到曲面不等于已经确认落在指定裁剪面内。",
+        "本轮构造的定向反例中，普通双精度给 0、精确整数真值为 1，自适应谓词返回正确符号。",
+        "建议先明确 L3 查询返回值，并接入已有谓词建立反例集；运行时专项留待后续。"
       ],
       "notes": [
-        "三组都用算法的问题来说明：点怎样回到曲面？附近有哪些图元、位置判断是否可靠？大量计算怎样安排资源？",
-        "几何查询以 OCCT 为候选，先核对投影、法向、求交、单位和失败返回。当前讨论以只读几何为边界。",
-        "判断与搜索要分开验证：谓词判断关系，索引缩小查询范围。精确谓词不自动保证整个几何算法正确。",
-        "资源部分研究线程、临时空间和结果合并；具体设施仍待比较，不能先承诺性能收益。",
-        "最终应形成能力、输入输出、候选、验证样本的清单。网格存储与算法职责同网格模块共同约定。"
+        "本页只主讲两项已经有具体证据的发现：几何查询的返回边界，以及普通浮点公式的数值反例。运行时选型留作后续专项。",
+        "GeomAPI_ProjectPointOnSurf 的输入是 Geom_Surface，提供投影与距离；BRepClass_FaceClassifier 则面向 TopoDS_Face 判断点相对面的状态。",
+        "从接口推得的边界是：底层曲面投影不能单独证明点在某个裁剪面内。例如带孔平面的正交投影可能落入孔洞。这里只作接口分析，没有执行 OCCT 算例。",
+        "建议 L3 输入面引用、查询点和容差，返回位置、距离、面域状态与错误；具体面外处理方式要在接口中确定。",
+        "L2 微例取 N=2^27，A=(N,N-1)、B=(N+1,N)、C=(0,0)。行列式 N²-(N-1)(N+1) 的精确值为 1，两个浮点乘积发生舍入后差为 0。",
+        "本轮实际编译 Shewchuk 原始代码，调用 exactinit，使用明确的编译选项。反例、交换点序、共线和普通三角形共 4 个用例，自适应谓词符号均与整数真值一致。",
+        "该结果只说明一小组二维定向算术用例；不能外推到三维内核、CAD 构造、复杂工程成功率或性能。",
+        "据此建议复用已有鲁棒谓词，并建立已知正确、退化和反例集；不能把一个正确投影或一次普通计算直接当作完整几何有效性。"
       ],
       "refs": [
         "occt",
+        "occt-face",
         "predicates",
-        "tbb"
+        "predicate-code",
+        "predicate-check"
       ],
-      "takeaway": "先让算法能查询几何、可靠判断与查找、使用线程和内存；再比较具体实现。",
-      "example": "移动一个管壁节点：先查投影，再判断相邻单元，计算时使用线程与临时内存。",
-      "implication": "先整理三个接口和各自验证样本，网格数据与算子接口同网格模块协作。"
+      "takeaway": "几何查询要保留面域与失败状态；几何符号判断优先复用鲁棒谓词。",
+      "example": "带孔平面的底层投影可能落在孔内；另一个最小数值反例会让普通双精度误判三点共线。",
+      "implication": "先写几何查询返回约定；复用已有谓词并建立退化/反例集。线程与内存方案暂不作选型结论。",
+      "evidenceNote": "L3 是源码接口分析，未运行 OCCT；L2 已编译原作者代码并运行 4 个二维定向用例。它们不构成性能或工程覆盖验证。",
+      "technical": [
+        [
+          "曲面投影",
+          "GeomAPI_ProjectPointOnSurf(Geom_Surface)：NearestPoint / LowerDistance"
+        ],
+        [
+          "裁剪面内外分类",
+          "BRepClass_FaceClassifier(TopoDS_Face, point, tolerance)"
+        ],
+        [
+          "查询接口草案",
+          "面引用 + 点 + 容差 → 位置 / 距离 / 面域状态 / 错误"
+        ],
+        [
+          "本轮微验证",
+          "4 个 orient2d 用例；exactinit；未启用 fast-math 或乘加收缩；无性能结论"
+        ]
+      ]
     },
     {
       "id": "next",
@@ -818,7 +827,7 @@
         "用例记录投影结果、修改前后网格和检查报告，运行后再填写测量。"
       ],
       "notes": [
-        "已完成的是源码与文档调研、图示和接口问题梳理；还没有功能或性能验收。",
+        "已做源码/文档调研，另完成 4 个二维定向微用例；仍没有整套引擎集成、性能或工程验收。",
         "下一步建议先交一份接口草案，明确投影查询、候选修改、检查报告需要哪些字段。",
         "如调研已经足够，再做小模型验证，留下查询结果、网格差异和报告；耗时与内存在运行后记录。",
         "本次只带回两个问题：几何是否按只读范围推进；基础与网格模块最先共同约定哪些输入输出。",
@@ -890,6 +899,48 @@
       "title": "oneTBB：数据流与依赖图执行",
       "url": "https://uxlfoundation.github.io/oneTBB/main/tbb_userguide/Parallelizing_Flow_Graph.html",
       "kind": "官方文档"
+    },
+    {
+      "id": "prime-client",
+      "title": "Prime Client：连接与关联模型",
+      "url": "https://prime.docs.pyansys.com/version/0.10/api/_autosummary/ansys.meshing.prime.Client.html",
+      "kind": "官方 API 文档"
+    },
+    {
+      "id": "prime-fileio",
+      "title": "Prime FileIO：操作绑定服务端 Model",
+      "url": "https://prime.docs.pyansys.com/version/0.10/api/_autosummary/ansys.meshing.prime.FileIO.html",
+      "kind": "官方 API 文档"
+    },
+    {
+      "id": "prime-result",
+      "title": "Prime AutoMeshResults：错误、警告与定位",
+      "url": "https://prime.docs.pyansys.com/version/0.10/api/_autosummary/ansys.meshing.prime.AutoMeshResults.html",
+      "kind": "官方 API 文档"
+    },
+    {
+      "id": "prime-quality",
+      "title": "Prime：单独的体网格质量统计结果",
+      "url": "https://prime.docs.pyansys.com/version/0.10/api/_autosummary/ansys.meshing.prime.VolumeQualitySummaryResults.html",
+      "kind": "官方 API 文档"
+    },
+    {
+      "id": "occt-face",
+      "title": "OCCT 7.9.0：裁剪面内外分类接口",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/V7_9_0/src/BRepClass/BRepClass_FaceClassifier.hxx",
+      "kind": "官方版本源码"
+    },
+    {
+      "id": "predicate-check",
+      "title": "本轮定向微用例：输入、结果与编译环境",
+      "url": "https://chilazy01-blip.github.io/mesh-platform/downloads/predicate-evidence-20261201.json",
+      "kind": "本轮微验证记录"
+    },
+    {
+      "id": "predicate-code",
+      "title": "Shewchuk 原始 predicates.c",
+      "url": "https://www.cs.cmu.edu/afs/cs/project/quake/public/code/predicates.c",
+      "kind": "原作者代码"
     }
   ],
   "sampleSelection": [
@@ -1038,5 +1089,43 @@
       "关联输入、实现与规则版本、日志、产物和核验证据。"
     ]
   ],
-  "presentationRevision": "2026-12-01：改为问题、结论、流道例子和分步读图；技术名字置于备查。"
+  "presentationRevision": "2026-12-01：去掉页头时长；商业页给出模型、结果、版本的适配约束；基础页加入面域接口分析与已运行的谓词微例。",
+  "commercialFindings": [
+    {
+      "fact": "读写绑定引擎模型",
+      "evidence": "FileIO 接受服务端 Model。",
+      "decision": "L4 统一平台边界，后端保留私有模型。"
+    },
+    {
+      "fact": "状态与质量结果分开",
+      "evidence": "生成返回错误/警告，另有质量统计。",
+      "decision": "分别保留执行状态与质量证据，再做任务验收。"
+    },
+    {
+      "fact": "两端版本需要配对",
+      "evidence": "客户端与服务端有对应版本。",
+      "decision": "记录两端版本，升级时做适配回归。"
+    }
+  ],
+  "adapterProposal": {
+    "input": "几何文件引用 + 规格参数 + 预算",
+    "output": "网格文件 + 执行状态 + 原生诊断",
+    "record": "附带引擎 / 客户端版本；文件位置与转换成本待验证。"
+  },
+  "foundationFindings": {
+    "geometry": {
+      "finding": "曲面投影不等于面内点",
+      "evidence": "投影接口接收曲面；面内外分类另用面对象。",
+      "case": "带孔平面：底层平面上的投影点可能落在孔洞里。",
+      "proposal": "L3 返回位置、距离、面域状态与错误，先封装现有只读查询。",
+      "status": "源码接口分析，未运行 OCCT"
+    },
+    "predicate": {
+      "finding": "普通双精度会把非共线算成共线",
+      "case": "同一组精确可表示的整数坐标，两个大乘积在相减前发生舍入。",
+      "proposal": "L2 复用鲁棒谓词，并先建立正确 / 退化 / 反例集。",
+      "status": "已运行 4 个二维定向微用例；无性能或工程覆盖结论"
+    },
+    "deferred": "本次主讲收敛到 L3 和 L2。线程、内存与 GPU 方案留作后续专项，暂无选型结论。"
+  }
 }

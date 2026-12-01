@@ -32,23 +32,23 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 37312,
-      "sha256": "9f28fcd1db4a3ba46a46aa48139911b93e3b89a6619e80ebd6369303d3efe5b4"
+      "bytes": 37352,
+      "sha256": "d5e917c8dddafed7f9dacc13852825e58caf52549f054d9300e301e7a4fa54c7"
     },
     {
       "path": "assets/briefing.css",
-      "bytes": 17054,
-      "sha256": "60217cb86fc228d931e18f2816660424f6c55def47d5c7b6bcb92fde6592408d"
+      "bytes": 22222,
+      "sha256": "7a5c4703cec7259275cde3cf3c6c2af850a8e912af87a7f7b13636e0cbe67acc"
     },
     {
       "path": "assets/briefing.js",
-      "bytes": 13866,
-      "sha256": "35468edf6fa120759ed908ca6edeb1f90afe1429a4a5416c213cf425196e9237"
+      "bytes": 15954,
+      "sha256": "a2a8e08a9487455fe3e115d668b9d086e57aa9072cbeb6dc21dfba639cffdcf3"
     },
     {
       "path": "assets/data.js",
-      "bytes": 96947,
-      "sha256": "cf5183d4b009f10d538b5876d89a9ab7afb2be7777b7b8d9f8dfdee4f69cc88f"
+      "bytes": 110639,
+      "sha256": "532c8a71bbec3fba526ed4f2adc1d9113519f647d2b68c140efa1c6ed35d6fb1"
     },
     {
       "path": "assets/favicon.svg",
@@ -67,13 +67,23 @@
     },
     {
       "path": "downloads/briefing-guide-20261201.md",
-      "bytes": 26441,
-      "sha256": "c7945522aa75240647287c61038f7c9b6334748d14d6a9c11cee21d9b47eeb14"
+      "bytes": 34119,
+      "sha256": "8e6cd8abb54eb9c31f088940e3bd94cca61a3721cf01cfbb504ef8bd1801749b"
     },
     {
       "path": "downloads/briefing-sources-20261201.json",
-      "bytes": 2328,
-      "sha256": "8570b69ae9d5675b1462f21c71afa260780c482144581199595db10f7fb2ab8c"
+      "bytes": 3969,
+      "sha256": "2e7c1ea44279021ad35dd795ff01b182b78953a478703ad55a20f69a0f45b763"
+    },
+    {
+      "path": "downloads/predicate-counterexample.py",
+      "bytes": 3968,
+      "sha256": "3f1cd9dfbca3f91b9b6f42a68b6994e57e1c72d2d5a346157e3d9257d7fa0d6b"
+    },
+    {
+      "path": "downloads/predicate-evidence-20261201.json",
+      "bytes": 2505,
+      "sha256": "59ac0e525942cb6165104bc265ad9ace21cfc0ea5e624ac7ac589cc3c4f22e4d"
     },
     {
       "path": "downloads/source-index.json",
