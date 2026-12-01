@@ -5,6 +5,7 @@ import json
 import shutil
 import hashlib
 import argparse
+import re
 
 ROOT = Path(__file__).resolve().parent
 WORKSPACE = ROOT.parents[1]
@@ -56,6 +57,14 @@ def build():
         shutil.copyfile(ROOT / 'src' / name, OUT / name)
     for name in ('style.css', 'app.js', 'briefing.js', 'briefing.css', 'favicon.svg'):
         shutil.copyfile(ROOT / 'src' / name, OUT / 'assets' / name)
+    # Changed files get new URLs even when a browser retains older asset responses.
+    def version_asset(match):
+        path = match.group('path')
+        version = hashlib.sha256((OUT / path).read_bytes()).hexdigest()[:12]
+        return match.group('prefix') + path + '?v=' + version + '"'
+    index = (OUT / 'index.html').read_text()
+    index = re.sub(r'(?P<prefix>(?:href|src)=")(?P<path>assets/[^"?]+)"', version_asset, index)
+    (OUT / 'index.html').write_text(index)
     shutil.copyfile(sources_path, OUT / 'downloads/source-index.json')
     shutil.copyfile(review_path, OUT / 'downloads/architecture-review.md')
     shutil.copyfile(ROOT / 'content/briefing-guide.md', OUT / 'downloads/briefing-guide-20261201.md')

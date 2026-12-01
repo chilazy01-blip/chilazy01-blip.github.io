@@ -2,7 +2,7 @@
 """Check deployable files, content provenance and offline dependencies."""
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, parse_qs
 import json
 import hashlib
 import re
@@ -80,6 +80,9 @@ class Scan(HTMLParser):
                 assert (OUT / unquote(url.path)).is_file(), attr[name]
             if tag in ('script', 'link') and name in ('src', 'href'):
                 assert not url.scheme, 'Site assets must work offline'
+                if url.path.startswith('assets/'):
+                    expected = hashlib.sha256((OUT / unquote(url.path)).read_bytes()).hexdigest()[:12]
+                    assert parse_qs(url.query).get('v') == [expected], 'Asset URL must change with its content'
 Scan().feed((OUT / 'index.html').read_text())
 for p in OUT.rglob('*'):
     if p.suffix in ('.html', '.css', '.js', '.json', '.md', '.py'):
