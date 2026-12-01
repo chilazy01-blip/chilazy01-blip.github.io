@@ -33,6 +33,7 @@ def build():
     data['sources'] = sources
     briefing = json.loads((ROOT / 'content/briefing.json').read_text())
     briefing['predicateEvidence'] = json.loads((ROOT / 'content/predicate-evidence.json').read_text())
+    briefing['guideVersion'] = hashlib.sha256((ROOT / 'content/briefing-guide.md').read_bytes()).hexdigest()[:12]
     data['briefing'] = briefing
     data['reportIndex'] = [{
         'id': DATA['site']['reportId'], 'date': DATA['site']['reportDate'],
@@ -68,6 +69,7 @@ def build():
     shutil.copyfile(sources_path, OUT / 'downloads/source-index.json')
     shutil.copyfile(review_path, OUT / 'downloads/architecture-review.md')
     shutil.copyfile(ROOT / 'content/briefing-guide.md', OUT / 'downloads/briefing-guide-20261201.md')
+    shutil.copyfile(ROOT / 'content/research-scope.md', OUT / 'downloads/research-scope-20261201.md')
     shutil.copyfile(ROOT / 'content/predicate-evidence.json', OUT / 'downloads/predicate-evidence-20261201.json')
     shutil.copyfile(ROOT / 'checks/research/predicate_counterexample.py', OUT / 'downloads/predicate-counterexample.py')
     (OUT / 'downloads/briefing-sources-20261201.json').write_text(json.dumps(briefing['sources'], ensure_ascii=False, indent=2) + '\n')

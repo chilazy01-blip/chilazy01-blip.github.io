@@ -20,6 +20,8 @@ assert all(x['state'] == '计划中' for x in data['phases'])
 assert len(sources['files']) == 53
 briefing = json.loads((ROOT / 'content/briefing.json').read_text())
 assert len(briefing['slides']) == 7
+assert len(briefing['foundationResearch']['rows']) == 5
+assert len(next(s for s in briefing['slides'] if s['id']=='smesh')['graph']['nodes']) == 8
 assert sum(s['minutes'] for s in briefing['slides']) == 13
 assert briefing['discussionMinutes'] == 2
 assert len({s['id'] for s in briefing['slides']}) == 7
@@ -44,6 +46,7 @@ for slide in briefing['slides']:
 guide = (OUT / 'downloads/briefing-guide-20261201.md').read_text()
 assert guide == (ROOT / 'content/briefing-guide.md').read_text()
 assert guide.count('```') % 2 == 0
+assert (OUT / 'downloads/research-scope-20261201.md').read_bytes() == (ROOT / 'content/research-scope.md').read_bytes()
 assert '王沈杰' in guide and '13 分钟' in guide
 proof = json.loads((OUT / 'downloads/predicate-evidence-20261201.json').read_text())
 assert proof == json.loads((ROOT / 'content/predicate-evidence.json').read_text())

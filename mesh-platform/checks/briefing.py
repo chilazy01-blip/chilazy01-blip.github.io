@@ -23,7 +23,7 @@ async def main():
             assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(label,'Normal navigation overflows viewport')
             assert await page.locator('[data-brief-slide="overview"]').count()==1
             assert await page.locator('.briefing-nav a').count()==7
-            assert await page.locator('.briefing-pager a[download]').get_attribute('href')=='downloads/briefing-guide-20261201.md'
+            assert (await page.locator('.briefing-pager a[download]').get_attribute('href')).startswith('downloads/briefing-guide-20261201.md?v=')
             await page.locator('#present-action').click()
             for i,s in enumerate(B['slides']):
                 if i:
@@ -37,9 +37,14 @@ async def main():
                     assert await page.locator('.brief-commercial-findings article').count()==3
                     assert '执行状态' in await page.locator('.brief-adapter-contract').inner_text()
                 if s['id']=='foundation':
-                    assert await page.locator('.brief-foundation-findings article').count()==2
-                    assert await page.locator('.brief-predicate-table tbody tr').count()==3
-                    assert await page.locator('.brief-proof-downloads a').count()==2
+                    assert await page.locator('.brief-research-table tbody tr').count()==5
+                    assert await page.locator('.brief-foundation-findings').count()==0
+                    assert '会议' in await page.locator('.brief-research-origin').inner_text()
+                    assert '待组内对齐' in await page.locator('.brief-research-boundary').inner_text()
+                if s['id']=='smesh':
+                    assert await page.locator('.brief-node').count()==8
+                    assert '失效' in await page.locator('[data-node-id="submesh"]').text_content()
+                    assert await page.locator('[data-node-id="quality"]').count()==1
                 main_text=await page.locator('#main-view').inner_text()
                 assert all(t not in main_text for t in ['GModel','GEntity','SMESHDS','Hypothesis']),('Technical objects in primary story',s['id'])
                 await page.evaluate('document.fonts.ready')
@@ -81,6 +86,11 @@ async def main():
             await page.wait_for_url('**/foundation')
             await page.keyboard.press('Escape')
             assert not await page.locator('#presentation-toolbar').is_visible()
+            await page.locator('.brief-research-backup').click()
+            await page.locator('#foundation-examples[open]').wait_for()
+            assert await page.locator('.brief-foundation-findings article').count()==2
+            assert await page.locator('.brief-predicate-table tbody tr').count()==3
+            assert await page.locator('.brief-proof-downloads a').count()==2
             await page.evaluate('location.hash="#appendix"')
             await page.locator('.brief-sample-list').wait_for()
             assert await page.locator('.brief-sample-list article').count()==5

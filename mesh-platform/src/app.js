@@ -148,6 +148,7 @@
       return { area: 'report', report: match[1], page: allowed.includes(match[2]) ? match[2] : 'overview' };
     }
     if (['plan', 'reports', 'sources', 'appendix'].includes(hash)) return { area: hash, report: DB.reportIndex[0].id, page: 'overview' };
+    if (hash === 'appendix/foundation') return { area: 'appendix', report: DB.reportIndex[0].id, page: 'overview', focus: 'foundation' };
     return { area: 'report', report: DB.reportIndex[0].id, page: 'overview' };
   }
   function navMarkup(page) {
@@ -188,6 +189,11 @@
     updatePresentation();
     main.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (current.focus === 'foundation') {
+      var examples = document.getElementById('foundation-examples');
+      examples.open = true;
+      examples.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
   }
   function stepPage(delta) {
     var r = DB.reportMap[current.report];

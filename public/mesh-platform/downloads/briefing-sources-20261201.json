@@ -100,5 +100,29 @@
     "title": "Shewchuk 原始 predicates.c",
     "url": "https://www.cs.cmu.edu/afs/cs/project/quake/public/code/predicates.c",
     "kind": "原作者代码"
+  },
+  {
+    "id": "smesh-submesh",
+    "title": "SMESH 子网格：依赖与计算状态（固定源码）",
+    "url": "https://github.com/SalomePlatform/smesh/blob/83f8bf48211b922fb47623be7a74746a87f97d74/src/SMESH/SMESH_subMesh.hxx#L99",
+    "kind": "固定提交源码"
+  },
+  {
+    "id": "smesh-hypotheses",
+    "title": "SMESH 官方文档：参数作用域、复用与修改失效（查阅时 9.16.0）",
+    "url": "https://docs.salome-platform.org/latest/gui/SMESH/about_hypo.html",
+    "kind": "官方文档"
+  },
+  {
+    "id": "smesh-plugins",
+    "title": "SMESH 官方插件指南：算法输入与统一接口",
+    "url": "https://docs.salome-platform.org/latest/extra/SALOME_Mesh_Plugins.pdf",
+    "kind": "官方开发指南（2010，接口职责参照）"
+  },
+  {
+    "id": "research-scope",
+    "title": "调研范围依据：会议 AI 总结与开发计划节选",
+    "url": "downloads/research-scope-20261201.md",
+    "kind": "本地材料节选；区分会议记录与调研建议"
   }
 ]

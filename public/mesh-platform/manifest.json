@@ -14,7 +14,7 @@
       "date": "2026-12-01",
       "title": "架构参照与基础模块调研",
       "kind": "briefing",
-      "summary": "两个开源参照、一个商业调用架构，说明我们的状态与验收设计，以及基础模块下一步。"
+      "summary": "两个开源参照、一个商业调用架构，说明平台连接方式，以及会议要求的基础能力调研范围与证据。"
     },
     {
       "id": "2026-11-28",
@@ -32,23 +32,23 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 37352,
-      "sha256": "d5e917c8dddafed7f9dacc13852825e58caf52549f054d9300e301e7a4fa54c7"
+      "bytes": 37707,
+      "sha256": "ed7ae4bac6f1f1fa8f3db649d42be775f79dd13221ff0ad350abd0932d93886d"
     },
     {
       "path": "assets/briefing.css",
-      "bytes": 22222,
-      "sha256": "7a5c4703cec7259275cde3cf3c6c2af850a8e912af87a7f7b13636e0cbe67acc"
+      "bytes": 25287,
+      "sha256": "2d43fbfbc2ef510d35c9093f57a8deef7e66b2c45d3d67b76325019afe608062"
     },
     {
       "path": "assets/briefing.js",
-      "bytes": 15954,
-      "sha256": "a2a8e08a9487455fe3e115d668b9d086e57aa9072cbeb6dc21dfba639cffdcf3"
+      "bytes": 17182,
+      "sha256": "81f86d6fe47eca9701f2d990d1aca3f0a6045b8b3552e34e94f353ac77c08eac"
     },
     {
       "path": "assets/data.js",
-      "bytes": 110639,
-      "sha256": "532c8a71bbec3fba526ed4f2adc1d9113519f647d2b68c140efa1c6ed35d6fb1"
+      "bytes": 119414,
+      "sha256": "824719f17d9f1ec8631b7754bc32a5e6d82b58ba0721e599e2230427b74d42f6"
     },
     {
       "path": "assets/favicon.svg",
@@ -67,13 +67,13 @@
     },
     {
       "path": "downloads/briefing-guide-20261201.md",
-      "bytes": 34119,
-      "sha256": "8e6cd8abb54eb9c31f088940e3bd94cca61a3721cf01cfbb504ef8bd1801749b"
+      "bytes": 35547,
+      "sha256": "0e17f1f4cd64ac1f4ca8e098b921962a96068ca8888acac6718037f64b837214"
     },
     {
       "path": "downloads/briefing-sources-20261201.json",
-      "bytes": 3969,
-      "sha256": "2e7c1ea44279021ad35dd795ff01b182b78953a478703ad55a20f69a0f45b763"
+      "bytes": 4976,
+      "sha256": "6ab2536fac1bd075a384fa0885a1b0e74a510a81f0f91b6bf5cd1baaafbfcb2a"
     },
     {
       "path": "downloads/predicate-counterexample.py",
@@ -86,6 +86,11 @@
       "sha256": "59ac0e525942cb6165104bc265ad9ace21cfc0ea5e624ac7ac589cc3c4f22e4d"
     },
     {
+      "path": "downloads/research-scope-20261201.md",
+      "bytes": 2882,
+      "sha256": "e1f7b59acffc8286820b57cad3f145858efe8e32c47d73cc407b72d6efb4809f"
+    },
+    {
       "path": "downloads/source-index.json",
       "bytes": 28742,
       "sha256": "056b089b334541989f5f39e35c4e3b9bff9b59fea5cce944d245b10fb5c36e50"
@@ -93,7 +98,7 @@
     {
       "path": "index.html",
       "bytes": 5011,
-      "sha256": "434fe27c3105c4b95c5ec9a7e710f9a4fe6fb3ead2527e2e10274c5e575de77d"
+      "sha256": "f16a28382eaacdc78a9f251626837e186ed0f2b2204961e8d7d58d6ebd35b064"
     }
   ]
 }
