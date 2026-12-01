@@ -37,9 +37,10 @@ async def main():
                     assert await page.locator('.brief-commercial-findings article').count()==3
                     assert '执行状态' in await page.locator('.brief-adapter-contract').inner_text()
                 if s['id']=='foundation':
-                    assert await page.locator('.brief-research-table tbody tr').count()==5
+                    assert await page.locator('.brief-foundation-progress-table tbody tr').count()==3
+                    assert await page.locator('.brief-foundation-integration>div').count()==2
                     assert await page.locator('.brief-foundation-findings').count()==0
-                    assert '会议' in await page.locator('.brief-research-origin').inner_text()
+                    assert '部分初步发现' in await page.locator('.brief-research-origin').inner_text()
                     assert '待组内对齐' in await page.locator('.brief-research-boundary').inner_text()
                 if s['id']=='smesh':
                     assert await page.locator('.brief-node').count()==8

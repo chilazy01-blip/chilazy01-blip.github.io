@@ -36,7 +36,7 @@
   }
   function foundation() {
     var r = B.foundationResearch;
-    return '<p class="brief-research-origin">' + h(r.origin) + '</p><div class="brief-research-table-wrap"><table class="brief-research-table"><thead><tr><th scope="col">公共能力</th><th scope="col">需要查清什么</th><th scope="col">本轮认识与证据状态</th></tr></thead><tbody>' + r.rows.map(function (x) { return '<tr><th scope="row">' + h(x.name) + '</th><td data-label="需要查清什么">' + h(x.question) + '</td><td data-label="本轮认识与证据状态">' + h(x.finding) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="brief-research-deliverable">' + h(r.deliverable) + '</p><p class="brief-research-boundary">' + h(r.boundary) + '</p><a class="brief-research-backup" href="#appendix/foundation">查看投影与数值反例（备查）</a>';
+    return '<p class="brief-research-origin">' + h(r.origin) + '</p><div class="brief-foundation-integration" aria-label="接入方式影响自建范围，首版方案待确认">' + r.integration.map(function (x) { return '<div><strong>' + h(x.name) + ' <span>首版方式待确认</span></strong><p>' + h(x.focus) + '</p></div>'; }).join('') + '</div><div class="brief-research-table-wrap"><table class="brief-research-table brief-foundation-progress-table"><thead><tr><th scope="col">核对对象</th><th scope="col">现有证据</th><th scope="col">可提出的判断</th></tr></thead><tbody>' + r.findings.map(function (x) { return '<tr><th scope="row">' + h(x.name) + '</th><td data-label="现有证据">' + h(x.evidence) + '</td><td data-label="可提出的判断">' + h(x.judgment) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="brief-foundation-pending">' + h(r.remaining) + '</p><p class="brief-research-boundary">' + h(r.boundary) + '</p><a class="brief-research-backup" href="#appendix/foundation">查看完整调研范围与技术例子（备查）</a>';
   }
   function foundationExamples() {
     var f=B.foundationFindings, c=B.predicateEvidence.cases[0];
@@ -72,7 +72,7 @@
       '<section class="brief-appendix-block"><h2>为什么选择这些样本</h2><div class="brief-sample-list">' + B.sampleSelection.map(function (r) { return '<article><span class="tag">' + h(r[1]) + '</span><strong>' + h(r[0]) + '</strong><p>' + h(r[2]) + '</p><a class="text-link" href="#report/2026-11-28/' + r[3] + '">查看原调研</a></article>'; }).join('') + '</div></section>' +
       '<section class="brief-appendix-block"><h2>把可对应的机制放在一起看</h2><p>不同项目范围不同，未核实的机制保留未知。没有运行与故障注入测试，不据此排名性能或可靠性。</p>' + comparison() + '</section>' +
       '<section class="brief-appendix-block"><h2>当前需要对齐的口径</h2><div class="brief-alignment">' + B.alignment.map(function (r) { return '<p><strong>' + h(r[0]) + '</strong>' + h(r[1]) + '</p>'; }).join('') + '</div></section>' +
-      '<section class="brief-appendix-block"><details class="brief-foundation-backup" id="foundation-examples"><summary>基础模块技术备查：投影面域与数值反例</summary><p>两个例子分别说明查询接口与数值正确性风险；基础模块的完整调研范围见主讲第 6 页。</p>' + foundationExamples() + '</details></section>' +
+      '<section class="brief-appendix-block"><details class="brief-foundation-backup" id="foundation-examples"><summary>基础模块技术备查：投影面域与数值反例</summary><p>完整调研范围：文件 I/O、只读几何查询、几何谓词、空间索引、运行时。五项尚未完成选型；以下例子仅说明查询接口与数值正确性风险。</p>' + foundationExamples() + '</details></section>' +
       '<section class="brief-appendix-block"><h2>术语与资料</h2><div class="glossary-grid">' + B.glossary.map(function (r) { return '<article><h3>' + h(r[0]) + '</h3><p>' + h(r[1]) + '</p></article>'; }).join('') + '</div><div class="brief-downloads"><a class="button button-dark" href="' + guideURL + '" download>下载辅助理解与讲解稿</a><a class="button" href="#report/2026-11-28/matrix">历史九层矩阵</a><a class="button" href="#sources">固定版本与官方来源</a></div></section>';
   }
   function plan(legacy) {
