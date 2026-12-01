@@ -20,6 +20,7 @@ async def main():
             page=await browser.new_page(viewport={'width':width,'height':height})
             page.on('pageerror',lambda e:report['errors'].append(str(e)))
             await page.goto(BASE,wait_until='load')
+            assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(label,'Normal navigation overflows viewport')
             assert await page.locator('[data-brief-slide="overview"]').count()==1
             assert await page.locator('.briefing-nav a').count()==7
             assert await page.locator('.briefing-pager a[download]').get_attribute('href')=='downloads/briefing-guide-20261201.md'
@@ -43,6 +44,9 @@ async def main():
                   return {viewport:innerHeight,pageWidth:document.documentElement.scrollWidth,screenWidth:innerWidth,slideBottom:Math.round(a.bottom),toolbarTop:Math.round(t.top),spills};
                 }''')
                 assert metrics['pageWidth']<=metrics['screenWidth']+1,(label,s['id'],'horizontal page overflow')
+                if label=='mobile' and 'graph' in s:
+                    font=await page.evaluate('''()=>{const s=document.querySelector('.brief-graph');const t=document.querySelector('.brief-node-sub');return parseFloat(getComputedStyle(t).fontSize)*s.getScreenCTM().d}''')
+                    assert font>=14,(s['id'],'Diagram labels too small',font)
                 if label!='mobile':report['fit'].append({'viewport_label':label,'slide':s['id'],**metrics})
                 if metrics['spills']:report['text_overflows'].append({'slide':s['id'],'labels':metrics['spills']})
                 if 'graph' in s:

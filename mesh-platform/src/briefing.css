@@ -12,3 +12,5 @@
 @media print{.brief-takeaway{font-size:13px;line-height:1.6;padding:7px 10px;margin-top:9px}.brief-reading-controls{display:none}.brief-reading-caption{font-size:11px;margin:0 0 7px;min-height:0}.brief-page-meaning{margin-top:10px;padding-top:9px}.brief-page-meaning strong{font-size:12px}.brief-page-meaning p{font-size:13px;line-height:1.7}.reading-dim{opacity:1!important}.brief-graph{max-height:220px!important}.brief-kind-ours .brief-graph{max-height:220px!important}}
 
 @media screen{.brief-node .brief-node-title{font-size:22px}.brief-node .brief-node-sub{font-size:20px}.brief-edge-label{font-size:20px;stroke-width:5px}.brief-model-group text{font-size:20px}}
+@media screen and (max-width:800px){.brief-graph{min-width:1000px}}
+@media screen and (max-width:800px){.global-nav{overflow-x:auto;min-width:0}}
