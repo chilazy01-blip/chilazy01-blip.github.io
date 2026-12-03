@@ -43,6 +43,22 @@ def build():
     data['reportMap'] = {DATA['site']['reportId']: {'kind': 'architecture', 'title': DATA['site']['reportTitle'], 'date': DATA['site']['reportDate']}}
     data['reportIndex'].append({key: briefing[key] for key in ('id', 'date', 'title', 'kind', 'summary')})
     data['reportMap'][briefing['id']] = briefing
+    data['briefings'] = {briefing['id']: briefing}
+    for path in sorted((ROOT / 'content/briefings').glob('*.json')):
+        report = json.loads(path.read_text())
+        assert report['kind'] == 'briefing' and report['slides']
+        assert report['id'] not in data['reportMap'], 'Report IDs must be unique'
+        guide = ROOT / 'content/foundation-assets' / Path(report['guideURL']).name
+        assert guide.is_file(), guide
+        report['guideVersion'] = hashlib.sha256(guide.read_bytes()).hexdigest()[:12]
+        for slide in report['slides']:
+            if slide.get('diagramAsset'):
+                diagram = ROOT / 'src' / slide['diagramAsset']
+                assert diagram.is_file(), diagram
+                slide['diagramSVG'] = diagram.read_text()
+        data['briefings'][report['id']] = report
+        data['reportMap'][report['id']] = report
+        data['reportIndex'].append({key: report[key] for key in ('id', 'date', 'title', 'kind', 'summary')})
     for path in sorted((ROOT / 'content/updates').glob('*.json')):
         report = json.loads(path.read_text())
         for key in ('id', 'date', 'title', 'summary', 'updates'):
@@ -58,6 +74,10 @@ def build():
         shutil.copyfile(ROOT / 'src' / name, OUT / name)
     for name in ('style.css', 'app.js', 'briefing.js', 'briefing.css', 'favicon.svg'):
         shutil.copyfile(ROOT / 'src' / name, OUT / 'assets' / name)
+    if (ROOT / 'src/report-assets').is_dir():
+        shutil.copytree(ROOT / 'src/report-assets', OUT / 'assets/reports', dirs_exist_ok=True)
+    if (ROOT / 'content/foundation-assets').is_dir():
+        shutil.copytree(ROOT / 'content/foundation-assets', OUT / 'downloads', dirs_exist_ok=True)
     # Changed files get new URLs even when a browser retains older asset responses.
     def version_asset(match):
         path = match.group('path')

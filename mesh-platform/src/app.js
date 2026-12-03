@@ -19,6 +19,11 @@
   function permalink(key, file, line) { var r = D.sources.projects.find(function (p) { return p.key === key; }); return 'https://github.com/' + r.repo + '/blob/' + r.sha + '/' + file + (line ? '#L' + line : ''); }
   function external(url, text, cls) { return '<a class="' + (cls || '') + '" href="' + h(url) + '" target="_blank" rel="noopener noreferrer">' + h(text) + '</a>'; }
   function tag(text, cls) { return '<span class="tag ' + (cls || '') + '">' + h(text) + '</span>'; }
+  function firstPage(r) { return r && r.kind === 'briefing' ? r.slides[0].id : 'overview'; }
+  function reportURL(id) { return '#report/' + id + '/' + firstPage(DB.reportMap[id]); }
+  function reportSwitch(id) {
+    return '<nav class="report-switch" aria-label="切换汇报版本"><span>汇报版本</span>' + DB.reportIndex.map(function (r,i) { return '<a href="' + reportURL(r.id) + '"' + (r.id === id ? ' aria-current="page"' : '') + '>' + h(r.date.slice(5).replace('-','.')) + ' ' + h(r.shortTitle || (r.id === '2026-12-04' ? '基础层接口' : r.id === '2026-12-01' ? '架构参照' : '首次调研')) + (i === 0 ? '（本期）' : '') + '</a>'; }).join('') + '</nav>';
+  }
   function breadcrumb(page) { return '<div class="breadcrumb"><span>首次汇报</span><span>2026.11.28</span><span>' + h(page) + '</span></div>'; }
   function heading(eyebrow, title, text) { return '<div class="page-intro"><span class="eyebrow">' + h(eyebrow) + '</span><h1>' + h(title) + '</h1><p>' + h(text) + '</p></div>'; }
   function sectionHeading(title, text, extra) { return '<div class="section-heading"><div><h2>' + h(title) + '</h2>' + (text ? '<p>' + h(text) + '</p>' : '') + '</div>' + (extra || '') + '</div>'; }
@@ -120,7 +125,7 @@
   }
   function plan() { return MB.plan(legacyPlan()); }
   function reports() {
-    return heading('按日期归档', '汇报记录', '每次汇报保留当时的结论、证据与工作状态。后续更新在这里追加。') + '<div class="report-archive">' + DB.reportIndex.map(function (r, index) { return '<article class="archive-card"><div class="archive-date">' + h(r.date.replace(/-/g, '.')) + '<small>' + (r.kind === 'architecture' ? '首次汇报' : '进度汇报') + '</small></div><div>' + tag(r.kind === 'architecture' ? '架构调研' : '项目进度', 'tag-teal') + '<h2>' + h(r.title) + '</h2><p>' + h(r.summary) + '</p></div><a class="button button-dark" href="#report/' + h(r.id) + '/overview">阅读汇报</a></article>'; }).join('') + '</div><p class="archive-note">当前已归档 ' + DB.reportIndex.length + ' 份汇报。后续可继续记录实现、验证、问题与阶段验收。</p>';
+    return heading('按日期归档', '汇报记录', '每次汇报保留当时的结论、证据与工作状态。后续更新在这里追加。') + '<div class="report-archive">' + DB.reportIndex.map(function (r, index) { return '<article class="archive-card"><div class="archive-date">' + h(r.date.replace(/-/g, '.')) + '<small>' + (r.kind === 'architecture' ? '首次汇报' : index === 0 ? '本期汇报' : '历史汇报') + '</small></div><div>' + tag(r.kind === 'architecture' ? '架构调研' : r.kind === 'briefing' ? '架构与接口' : '项目进度', 'tag-teal') + '<h2>' + h(r.title) + '</h2><p>' + h(r.summary) + '</p></div><a class="button button-dark" href="' + reportURL(r.id) + '">阅读汇报</a></article>'; }).join('') + '</div><p class="archive-note">当前已归档 ' + DB.reportIndex.length + ' 份汇报。后续可继续记录实现、验证、问题与阶段验收。</p>';
   }
   function sourceFiles() {
     var q = filters.query.trim().toLowerCase();
@@ -132,7 +137,7 @@
     return rows.map(function (f) { return '<a class="source-card" href="' + h(permalink(f.key, f.path)) + '" target="_blank" rel="noopener noreferrer"><strong>' + h(f.repo) + '</strong><div class="source-file"><div class="file-name">' + h(f.path) + '</div><div class="file-meta">固定提交源码 · ' + Math.max(1, Math.round(f.bytes / 1024)) + ' KB</div></div><code>' + h(f.sha.slice(0, 12)) + '</code></a>'; }).join('');
   }
   function sources() {
-    return '<div class="sources-headline"><div>' + heading('可追溯依据', '资料与来源', '本次阅读覆盖 6 个公开仓库的 53 个关键源码文件。以下链接固定到具体提交，便于复核。') + '</div><a class="button" href="downloads/source-index.json" download>下载来源索引</a></div>' +
+    return '<div class="sources-headline"><div>' + heading('11.28 历史首次调研', '首次调研的固定源码', '历史阅读覆盖 6 个公开仓库的 53 个关键源码文件。以下链接固定到具体提交，便于复核。') + '</div><a class="button" href="downloads/source-index.json" download>下载历史来源索引</a></div>' +
       '<div class="source-toolbar"><label class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only" style="position:absolute;clip:rect(0,0,0,0)">搜索仓库或源码路径</span><input class="search-input" id="source-search" type="search" placeholder="搜索仓库、模块或源码路径" value="' + h(filters.query) + '" autocomplete="off"></label><select class="source-select" id="source-project" aria-label="按仓库筛选"><option value="all">全部仓库</option>' + D.sources.projects.map(function (p) { return '<option value="' + p.key + '"' + (filters.source === p.key ? ' selected' : '') + '>' + h(p.repo) + '</option>'; }).join('') + '</select></div><p class="source-results-meta" id="source-count" aria-live="polite">显示 ' + sourceFiles().length + ' / 53 个文件</p><div class="source-list" id="source-list">' + sourceRows() + '</div><div class="scope-note"><strong>使用范围</strong><span>源码静态阅读与官方材料核对，不包含软件构建、运行或性能复现。MeshKit 为历史架构参照；MADA 的公共工具范围与论文能力分开说明。</span></div>';
   }
   function genericReport(r) {
@@ -140,17 +145,26 @@
       ((r.next || []).length ? '<section class="section-block">' + sectionHeading('下一步', '') + '<div class="key-questions">' + r.next.map(function (n) { return '<article class="question"><h2>' + h(n.title) + '</h2><p>' + h(n.detail) + '</p></article>'; }).join('') + '</div></section>' : '') +
       ((r.evidence || []).length ? '<section class="section-block">' + sectionHeading('相关证据', '') + '<div class="evidence-links">' + r.evidence.map(function (e) { return external(e.url, e.title, 'evidence-item'); }).join('') + '</div></section>' : '');
   }
+  function currentSources() {
+    var b = MB.data;
+    var featured = b.featuredSources || b.sources.map(function (s) { return s.id; });
+    var selected = b.sources.filter(function (s) { return featured.includes(s.id); });
+    return '<section class="brief-official-sources"><h1>' + h(b.date.slice(5).replace('-','.')) + ' 本期资料与固定源码</h1><p>资料核查、接口草案与实现验证分开记录；各项目以本期注明的固定版本为准。</p><div class="evidence-links">' + selected.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div>' + (b.template === 'foundation' ? '<details class="foundation-all-sources"><summary>全部 ' + b.sources.length + ' 项资料与接口依据</summary><div class="evidence-links">' + b.sources.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div></details><a class="text-link" href="downloads/foundation-source-index-20261204.json" download>下载本期来源清单</a>' : '<a class="text-link" href="downloads/briefing-sources-20261201.json" download>下载本期来源清单</a>') + '</section>';
+  }
   function parseRoute() {
     var hash = decodeURIComponent(location.hash.slice(1) || '');
     var match = hash.match(/^report\/([^/]+)\/(.+)$/);
     if (match && DB.reportMap[match[1]]) {
-      var allowed = DB.reportMap[match[1]].kind === 'briefing' ? MB.data.slides.map(function (s) { return s.id; }) : pageKeys;
-      return { area: 'report', report: match[1], page: allowed.includes(match[2]) ? match[2] : 'overview' };
+      var report = DB.reportMap[match[1]];
+      var allowed = report.kind === 'briefing' ? report.slides.map(function (s) { return s.id; }) : pageKeys;
+      return { area: 'report', report: match[1], page: allowed.includes(match[2]) ? match[2] : firstPage(report) };
     }
-    if (['plan', 'reports', 'sources', 'appendix'].includes(hash)) return { area: hash, report: DB.reportIndex[0].id, page: 'overview' };
+    if (['plan', 'reports', 'sources', 'appendix'].includes(hash)) return { area: hash, report: DB.reportIndex[0].id, page: firstPage(DB.reportMap[DB.reportIndex[0].id]) };
     var appendixMatch = hash.match(/^appendix\/(foundation|layers)$/);
-    if (appendixMatch) return { area: 'appendix', report: DB.reportIndex[0].id, page: 'overview', focus: appendixMatch[1] };
-    return { area: 'report', report: DB.reportIndex[0].id, page: 'overview' };
+    if (appendixMatch) return { area: 'appendix', report: DB.briefing.id, page: 'overview', focus: appendixMatch[1] };
+    var datedAppendix = hash.match(/^appendix\/([^/]+)$/);
+    if (datedAppendix && DB.reportMap[datedAppendix[1]] && DB.reportMap[datedAppendix[1]].kind === 'briefing') return { area: 'appendix', report: datedAppendix[1], page: firstPage(DB.reportMap[datedAppendix[1]]) };
+    return { area: 'report', report: DB.reportIndex[0].id, page: firstPage(DB.reportMap[DB.reportIndex[0].id]) };
   }
   function navMarkup(page) {
     return [['overview', '调研结论'], ['meshkit', '架构拆解'], ['matrix', '九层对照'], ['next', '结论与下一步']].map(function (n) {
@@ -167,6 +181,7 @@
   function render() {
     current = parseRoute();
     var r = DB.reportMap[current.report];
+    MB.use(current.report);
     var architecture = current.area === 'report' && r.kind === 'architecture';
     var briefing = current.area === 'report' && r.kind === 'briefing';
     if (presenting && current.area !== 'report') setPresentation(false);
@@ -175,15 +190,15 @@
     document.body.classList.toggle('briefing-present', presenting && briefing);
     document.getElementById('report-sidebar').hidden = !architecture;
     document.querySelectorAll('[data-nav]').forEach(function (el) { if (el.dataset.nav === current.area) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
-    document.querySelector('[data-nav="report"]').href = '#report/' + DB.reportIndex[0].id + '/overview';
-    document.querySelector('.brand').href = '#report/' + DB.reportIndex[0].id + '/overview';
+    document.querySelector('[data-nav="report"]').href = reportURL(DB.reportIndex[0].id);
+    document.querySelector('.brand').href = reportURL(DB.reportIndex[0].id);
     document.getElementById('report-nav').innerHTML = navMarkup(current.page);
     var html;
     if (current.area === 'report') {
-      html = briefing ? MB.nav(current.page) + MB.slide(current.page, false) + MB.pager(current.page) : architecture ? viewForPage(current.page, false) + pager(current.page) : genericReport(r);
+      html = reportSwitch(current.report) + (briefing ? MB.nav(current.page) + MB.slide(current.page, false) + MB.pager(current.page) : architecture ? viewForPage(current.page, false) + pager(current.page) : genericReport(r));
       document.title = (briefing ? MB.data.slides.find(function (s) { return s.id === current.page; }).label + ' · ' + r.title : architecture ? pageNames[current.page] + ' · ' + r.title : r.title) + ' | AI 原生网格平台';
     } else {
-      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : '<section class="brief-official-sources"><h2>12.01 本轮官方资料与固定源码入口</h2><p class="small">商业 API 与 L3 为文档/源码分析；L2 另完成 4 个二维定向微用例，整套引擎仍未做运行基准。</p><div class="evidence-links">' + MB.data.sources.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div><a class="text-link" href="downloads/briefing-sources-20261201.json" download>下载本轮来源清单</a></section>' + sources();
+      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : currentSources() + sources();
       document.title = ({ plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
     }
     main.innerHTML = html;
@@ -192,8 +207,8 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (current.focus) {
       var focusTarget = document.getElementById(current.focus === 'foundation' ? 'foundation-examples' : 'architecture-layer-map');
-      if (focusTarget.tagName === 'DETAILS') focusTarget.open = true;
-      focusTarget.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (focusTarget && focusTarget.tagName === 'DETAILS') focusTarget.open = true;
+      if (focusTarget) focusTarget.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }
   function stepPage(delta) {
@@ -204,7 +219,7 @@
     if (next !== i) location.hash = '#report/' + current.report + '/' + keys[next];
   }
   function setPresentation(value) {
-    if (value && current.area !== 'report') { location.hash = '#report/' + DB.reportIndex[0].id + '/overview'; }
+    if (value && current.area !== 'report') { location.hash = reportURL(DB.reportIndex[0].id); }
     presenting = value;
     document.body.classList.toggle('presentation', value);
     document.body.classList.toggle('briefing-present', value && DB.reportMap[current.report].kind === 'briefing' && current.area === 'report');

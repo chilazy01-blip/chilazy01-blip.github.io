@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="#708296"/></marker></defs>
+<rect width="1120" height="100%" fill="white"/>
+<style>text{font-family:"Noto Sans CJK SC",sans-serif;fill:#223549} .label{font-size:18px}.title{font-size:24px;font-weight:700}.small{font-size:17px;fill:#526174}</style>
+<text x="30" y="36" class="title">CGAL：算法依赖数据结构与几何 Kernel；不等同于 CAD 内核</text>
+<rect x="30" y="70" width="1060" height="90" rx="10" fill="#e9f1ff" stroke="#255eaa" stroke-width="1.5"/>
+<text x="48" y="100" class="label" font-weight="700">算法包</text>
+<text x="48" y="128" class="label">相交 / 距离查询 / 网格处理 / 三角剖分等；按需选包</text>
+<rect x="30" y="215" width="510" height="110" rx="10" fill="#e8f5ef" stroke="#24734d" stroke-width="1.5"/>
+<text x="48" y="245" class="label" font-weight="700">数据结构与查询结构</text>
+<text x="48" y="273" class="label">Surface_mesh（表面半边）</text>
+<text x="48" y="298" class="label">AABB_tree / Kd_tree / TDS_3</text>
+<rect x="580" y="215" width="510" height="110" rx="10" fill="#fff2e1" stroke="#9b6418" stroke-width="1.5"/>
+<text x="598" y="245" class="label" font-weight="700">Kernel / Traits / Concepts</text>
+<text x="598" y="273" class="label">点、线、三角形与数值类型；算法所需操作</text>
+<text x="598" y="298" class="label">EPICK 与 EPECK 的精确性边界不同</text>
+<path d="M285 160 L285 215" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M835 160 L835 215" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="380" width="1060" height="90" rx="10" fill="#f1f4f8" stroke="#526174" stroke-width="1.5"/>
+<text x="48" y="410" class="label" font-weight="700">基础支持</text>
+<text x="48" y="438" class="label">数值支持 / 模板与属性映射 / 可选并行后端；各包的许可和线程约束分别核对</text>
+<path d="M285 325 L285 380" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M835 325 L835 380" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="30" y="520" class="small">与我们对应：L2 谓词和索引最直接；Surface_mesh 可参考 L4 表面视图；L3 仍需 CAD 后端。</text>
+<text x="30" y="551" class="small">图为本报告据官方资料重绘的模块关系；箭头表示依赖，不表示处理先后。</text>
+</svg>

@@ -19,7 +19,7 @@ async def main():
         for label,width,height in [('desktop',1440,900),('projector',1366,768),('mobile',390,844)]:
             page=await browser.new_page(viewport={'width':width,'height':height})
             page.on('pageerror',lambda e:report['errors'].append(str(e)))
-            await page.goto(BASE,wait_until='load')
+            await page.goto(BASE+'#report/2026-12-01/overview',wait_until='load')
             assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(label,'Normal navigation overflows viewport')
             assert await page.locator('[data-brief-slide="overview"]').count()==1
             assert await page.locator('.briefing-nav a').count()==7
@@ -107,13 +107,13 @@ async def main():
             await page.locator('[data-brief-slide="ours"]').wait_for()
             await page.goto(BASE+'#appendix/layers',wait_until='load')
             assert await page.locator('.brief-layer-table tbody tr').count()==9
-            await page.evaluate('location.hash="#appendix"')
+            await page.evaluate('location.hash="#appendix/2026-12-01"')
             await page.locator('.brief-sample-list').wait_for()
             assert await page.locator('.brief-sample-list article').count()==5
             assert await page.locator('.brief-comparison tbody tr').count()==4
             await page.evaluate('location.hash="#reports"')
             await page.locator('.archive-card').first.wait_for()
-            assert await page.locator('.archive-card').count()==2
+            assert await page.locator('.archive-card').count()==3
             await page.locator('.archive-card a').last.click()
             await page.locator('.hero').wait_for()
             assert await page.locator('.work-card').count()==5

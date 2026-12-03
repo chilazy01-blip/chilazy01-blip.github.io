@@ -61,7 +61,23 @@ for case in proof['cases']:
 assert proof['cases'][0]['c_fast_determinant'] == 0
 assert proof['cases'][0]['exact_integer_determinant'] == proof['cases'][0]['c_adaptive_determinant'] == 1
 assert (OUT / 'downloads/predicate-counterexample.py').read_bytes() == (ROOT / 'checks/research/predicate_counterexample.py').read_bytes()
-assert len(manifest['reports']) >= 2
+assert len(manifest['reports']) == 3
+current = json.loads((ROOT / 'content/briefings/2026-12-04.json').read_text())
+assert manifest['reports'][0]['id'] == current['id']
+assert [s['id'] for s in current['slides']] == ['cgal', 'geogram', 'occt', 'smlib', 'integration', 'geometry-interfaces', 'mesh-interfaces', 'validation']
+current_refs = {s['id'] for s in current['sources']}
+assert len(current_refs) == len(current['sources']) == 68
+assert all(set(s['refs']) <= current_refs for s in current['slides'])
+assert all(s['notes'] and s['evidenceNote'] and s['implication'] for s in current['slides'])
+assert [len(s['rows']) for s in current['slides'] if 'rows' in s] == [5, 5]
+for s in current['sources']:
+    assert set(s) == {'id', 'title', 'url'}, 'Only public citation metadata is distributed'
+    url = urlsplit(s['url'])
+    if not url.scheme:
+        assert (OUT / unquote(url.path)).is_file(), s
+for d in current['downloads']:
+    assert (OUT / d['url']).is_file(), d
+assert (OUT / 'downloads/foundation-guide-20261204.md').read_bytes() == (ROOT / 'content/foundation-assets/foundation-guide-20261204.md').read_bytes()
 source_files = {(x['key'], x['path']): x for x in sources['files']}
 for p in data['projects']:
     ids = [n[0] for n in p['graph']['nodes']]

@@ -2,6 +2,11 @@
 (function () {
   var B = window.MESH_DATA.briefing;
   var guideURL = 'downloads/briefing-guide-20261201.md?v=' + B.guideVersion;
+  function use(id) {
+    B = (window.MESH_DATA.briefings || {})[id] || window.MESH_DATA.briefing;
+    guideURL = (B.guideURL || 'downloads/briefing-guide-20261201.md') + '?v=' + B.guideVersion;
+    window.MeshBriefing.data = B;
+  }
   function h(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   function route(id) { return '#report/' + B.id + '/' + id; }
   function link(url, title, cls) { return '<a class="' + (cls || '') + '" href="' + h(url) + '" target="_blank" rel="noopener noreferrer">' + h(title) + '</a>'; }
@@ -49,17 +54,17 @@
   function slide(id, print) {
     var s = B.slides.find(function (x) { return x.id === id; }) || B.slides[0];
     var key = (print ? 'print-' : 'view-') + s.id;
-    var content = s.kind === 'overview' ? overview() : s.kind === 'reference' ? reference(s, key) : s.kind === 'ours' ? ours(s, key) : s.kind === 'foundation' ? foundation() : next();
-    return '<article class="briefing-slide brief-kind-' + h(s.kind) + '" data-brief-slide="' + h(s.id) + '"><header class="briefing-head"><div class="briefing-meta"><span class="briefing-context">' + h(s.subtitle) + '</span></div><div class="briefing-title"><h1>' + h(s.title) + '</h1>' + (s.refs.length ? '<button class="button button-quiet brief-source-button" type="button" data-brief-evidence="' + h(s.id) + '">依据与术语</button>' : '') + '</div><p class="brief-takeaway"><strong>本页结论</strong>' + h(s.takeaway) + '</p></header>' + content + '</article>';
+    var content = B.template === 'foundation' ? foundationPage(s) : s.kind === 'overview' ? overview() : s.kind === 'reference' ? reference(s, key) : s.kind === 'ours' ? ours(s, key) : s.kind === 'foundation' ? foundation() : next();
+    return '<article class="briefing-slide brief-kind-' + h(s.kind) + (B.template === 'foundation' ? ' foundation-slide' : '') + '" data-brief-slide="' + h(s.id) + '"><header class="briefing-head"><div class="briefing-meta"><span class="briefing-context">' + h(s.subtitle) + '</span></div><div class="briefing-title"><h1>' + h(s.title) + '</h1>' + (s.refs.length ? '<button class="button button-quiet brief-source-button" type="button" data-brief-evidence="' + h(s.id) + '">依据与术语</button>' : '') + '</div><p class="brief-takeaway"><strong>本页结论</strong>' + h(s.takeaway) + '</p></header>' + content + '</article>';
   }
   function nav(id) { return '<nav class="briefing-nav" aria-label="本次汇报目录">' + B.slides.map(function (s, i) { return '<a href="' + route(s.id) + '"' + (id === s.id ? ' aria-current="page"' : '') + '><span>' + (i + 1) + '</span>' + h(s.label) + '</a>'; }).join('') + '</nav>'; }
   function pager(id) {
     var i = B.slides.findIndex(function (s) { return s.id === id; });
-    return '<nav class="briefing-pager" aria-label="汇报翻页"><button class="button" type="button" data-page-step="-1"' + (i <= 0 ? ' disabled' : '') + '>上一页</button><a href="' + guideURL + '" download>下载辅助讲解稿 · MD</a><a href="#appendix">查看备查材料</a><span>' + (i + 1) + ' / ' + B.slides.length + '</span><button class="button button-dark" type="button" data-page-step="1"' + (i === B.slides.length - 1 ? ' disabled' : '') + '>下一页</button></nav>';
+    return '<nav class="briefing-pager" aria-label="汇报翻页"><button class="button" type="button" data-page-step="-1"' + (i <= 0 ? ' disabled' : '') + '>上一页</button><a href="' + guideURL + '" download>下载辅助讲解稿 · MD</a><a href="#appendix/' + B.id + '">查看本期备查</a><span>' + (i + 1) + ' / ' + B.slides.length + '</span><button class="button button-dark" type="button" data-page-step="1"' + (i === B.slides.length - 1 ? ' disabled' : '') + '>下一页</button></nav>' + (B.template === 'foundation' ? downloadBar() : '');
   }
   function evidence(id) {
     var s = B.slides.find(function (x) { return x.id === id; });
-    return '<div class="evidence-links">' + s.refs.map(function (id) { var r = B.sources.find(function (x) { return x.id === id; }); return link(r.url, r.title, 'evidence-item'); }).join('') + '</div>' + ((s.technical || []).length ? '<div class="brief-technical"><h3>中文职责对应的技术名字</h3>' + s.technical.map(function (r) { return '<p><strong>' + h(r[0]) + '</strong>' + h(r[1]) + '</p>'; }).join('') + '</div>' : '') + '<p class="evidence-note">查阅与整理：2026.12.01。' + h(s.evidenceNote || '开源架构沿用 11.28 固定提交；Prime 只核对官方 API。主图为职责示意，未做整套引擎运行或性能基准。') + '</p>';
+    return '<div class="evidence-links">' + s.refs.map(function (id) { var r = B.sources.find(function (x) { return x.id === id; }); return link(r.url, r.title, 'evidence-item'); }).join('') + '</div>' + ((s.technical || []).length ? '<div class="brief-technical"><h3>中文职责对应的技术名字</h3>' + s.technical.map(function (r) { return '<p><strong>' + h(r[0]) + '</strong>' + h(r[1]) + '</p>'; }).join('') + '</div>' : '') + '<p class="evidence-note">' + h(B.template === 'foundation' ? '资料核查基线：2026.12.01；网页整理：2026.12.04。' : '查阅与整理：2026.12.01。') + h(s.evidenceNote || '开源架构沿用 11.28 固定提交；Prime 只核对官方 API。主图为职责示意，未做整套引擎运行或性能基准。') + '</p>';
   }
   function comparison() { return '<div class="brief-comparison-wrap" tabindex="0" role="region" aria-label="架构机制比较表，可横向滚动"><table class="brief-comparison"><thead><tr><th>维度</th><th>Gmsh</th><th>SMESH</th><th>Prime 公开接口</th><th>我们的目标</th></tr></thead><tbody>' + B.comparison.map(function (r) { return '<tr>' + r.map(function (v,i) { return '<' + (i ? 'td' : 'th') + '>' + h(v) + '</' + (i ? 'td' : 'th') + '>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
   function layerCorrespondence() {
@@ -67,6 +72,7 @@
     return '<section class="brief-appendix-block brief-layer-map" id="architecture-layer-map" aria-labelledby="layer-map-title"><h2 id="layer-map-title">' + h(m.title) + '</h2><p>' + h(m.intro) + '</p><div class="brief-layer-table-wrap"><table class="brief-layer-table"><thead><tr><th scope="col">我们的层</th><th scope="col">Gmsh 中的对应部分</th><th scope="col">SMESH 中的对应部分</th><th scope="col">对应程度</th></tr></thead><tbody>' + m.rows.map(function (r) { return '<tr><th scope="row">' + h(r.id) + ' ' + h(r.name) + '</th><td data-label="Gmsh 中的对应部分">' + h(r.gmsh) + '</td><td data-label="SMESH 中的对应部分">' + h(r.smesh) + '</td><td data-label="对应程度">' + h(r.assessment) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="brief-layer-map-note">' + h(m.note) + '</p><details class="brief-layer-map-sources"><summary>查看对应分析的来源</summary>' + m.refs.map(function (id) { var r=B.sources.find(function (x) { return x.id===id; }); return link(r.url,r.title,'text-link'); }).join('') + '</details><a class="text-link brief-layer-map-return" href="' + route('ours') + '">返回我们的架构页</a></section>';
   }
   function appendix() {
+    if (B.template === 'foundation') return foundationAppendix();
     return '<div class="page-intro"><span class="eyebrow">主讲以外 · 按问题查阅</span><h1>备查材料</h1><p>保留完整来源、历史样本与九层细节；主讲选择两项开源参照及一个商业调用架构。</p></div>' +
       layerCorrespondence() +
       '<section class="brief-appendix-block"><h2>为什么选择这些样本</h2><div class="brief-sample-list">' + B.sampleSelection.map(function (r) { return '<article><span class="tag">' + h(r[1]) + '</span><strong>' + h(r[0]) + '</strong><p>' + h(r[2]) + '</p><a class="text-link" href="#report/2026-11-28/' + r[3] + '">查看原调研</a></article>'; }).join('') + '</div></section>' +
@@ -76,12 +82,41 @@
       '<section class="brief-appendix-block"><h2>术语与资料</h2><div class="glossary-grid">' + B.glossary.map(function (r) { return '<article><h3>' + h(r[0]) + '</h3><p>' + h(r[1]) + '</p></article>'; }).join('') + '</div><div class="brief-downloads"><a class="button button-dark" href="' + guideURL + '" download>下载辅助理解与讲解稿</a><a class="button" href="#report/2026-11-28/matrix">历史九层矩阵</a><a class="button" href="#sources">固定版本与官方来源</a></div></section>';
   }
   function plan(legacy) {
+    if (B.template === 'foundation') return foundationPlan(legacy);
     return '<div class="page-intro"><span class="eyebrow">当前讨论口径 · 2026.12.01</span><h1>从任务与模块接口理解平台</h1><p>九层是设计职责，三大模块是会议分工；以下均为架构目标，运行与阶段验收尚未完成。</p></div>' +
       '<section class="brief-plan-diagram">' + diagram(B.slides[4].graph, 'plan') + '</section><div class="brief-module-map">' + B.moduleMap.map(function (r) { return '<div><strong>' + h(r[0]) + '</strong><span>' + h(r[1]) + '</span></div>'; }).join('') + '</div>' +
       '<section class="brief-appendix-block"><h2>计划版本与责任边界</h2><div class="brief-alignment">' + B.alignment.map(function (r) { return '<p><strong>' + h(r[0]) + '</strong>' + h(r[1]) + '</p>'; }).join('') + '</div><p>会议目录计划包含 P1–P9；启动日、节奏、产品边界等仍列为需确认事项，本页不据此承诺实际日历。</p></section>' +
       '<details class="brief-legacy-plan"><summary>查看 11.28 历史九层说明与 0–6 阶段路线</summary>' + legacy + '</details>';
   }
-  window.MeshBriefing = { data:B, graph:graph, slide:slide, nav:nav, pager:pager, evidence:evidence, appendix:appendix, plan:plan, comparison:comparison };
+  function downloadBar() {
+    return '<section class="foundation-downloads" aria-label="本期材料下载"><strong>本期材料</strong>' + B.downloads.map(function (d) { return '<a href="' + h(d.url) + '" download>' + h(d.label) + '</a>'; }).join('') + '</section>';
+  }
+  function foundationTable(s) {
+    return '<div class="foundation-table-wrap" tabindex="0" role="region" aria-label="' + h(s.tableLabel || s.title) + '"><table class="foundation-interface-table"><thead><tr>' + s.columns.map(function (c) { return '<th scope="col">' + h(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + s.rows.map(function (r) {
+      return '<tr><th scope="row"><strong>' + h(r.name) + '</strong><code>' + h(r.api) + '</code></th><td data-label="' + h(s.columns[1]) + '">' + r.input.map(h).join('<br>') + '</td><td data-label="' + h(s.columns[2]) + '">' + r.output.map(h).join('<br>') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+  function foundationPage(s) {
+    var body = '';
+    if (s.diagramSVG) {
+      body += '<div class="foundation-diagram-layout' + (s.finding ? '' : ' full-width') + '"><figure class="foundation-figure"><figcaption>' + h(s.diagramGuide) + '</figcaption><div class="foundation-svg-scroll" tabindex="0" role="region" aria-label="' + h(s.title) + '，小屏可横向查看">' + s.diagramSVG + '</div></figure>';
+      if (s.finding) body += '<aside class="foundation-finding"><h2>' + h(s.finding.title) + '</h2>' + s.finding.items.map(function (f) { return '<div><h3>' + h(f.label) + '</h3><p>' + h(f.text) + '</p></div>'; }).join('') + '</aside>';
+      body += '</div>';
+    }
+    if (s.rows) body += foundationTable(s);
+    if (s.pipeline) body += '<section class="foundation-pipeline"><h2>' + h(s.pipelineTitle) + '</h2><ol>' + s.pipeline.map(function (p) { return '<li><strong>' + h(p[0]) + '</strong><span>' + h(p[1]) + '</span></li>'; }).join('') + '</ol></section><div class="foundation-next-columns"><section><h2>先验证四类问题</h2><ul>' + s.validation.map(function (v) { return '<li><strong>' + h(v[0]) + '</strong>' + h(v[1]) + '</li>'; }).join('') + '</ul></section><section><h2>近期交付与待对齐</h2><ul>' + s.deliverables.map(function (v) { return '<li><strong>' + h(v[0]) + '</strong>' + h(v[1]) + '</li>'; }).join('') + '</ul></section></div>';
+    body += '<div class="foundation-impact"><strong>' + h(s.impactLabel || '接口影响') + '</strong><p>' + h(s.implication) + '</p></div>';
+    body += '<details class="foundation-speaker-notes"><summary>讲解备注与详细约定</summary>' + s.notes.map(function (p) { return '<p>' + h(p) + '</p>'; }).join('') + '</details>';
+    return body;
+  }
+  function foundationAppendix() {
+    return '<div class="page-intro"><span class="eyebrow">12.04 本期备查</span><h1>基础层接口与调研资料</h1><p>与本期 8 页主讲配套；架构和 API 已核对，接口与组合方案仍为待验证草案。</p></div>' + downloadBar() + '<section class="brief-appendix-block"><h2>会议要求内容复核</h2><p>已覆盖本人应说明的数据结构、公共计算、几何适配、接口草案及近期交付。接口定稿、四库集成、性能和工程规模验证仍属后续工作。</p><div class="foundation-appendix-grid">' + B.review.map(function (r) { return '<article><h3>' + h(r[0]) + '</h3><p>' + h(r[1]) + '</p></article>'; }).join('') + '</div></section><section class="brief-appendix-block"><h2>当前需要共同确定</h2><ul class="foundation-questions">' + B.openQuestions.map(function (q) { return '<li>' + h(q) + '</li>'; }).join('') + '</ul></section><section class="brief-appendix-block"><h2>版本与证据范围</h2><p>' + h(B.evidenceScope) + '</p><div class="foundation-version-grid">' + B.versions.map(function (v) { return '<div><strong>' + h(v[0]) + '</strong><span>' + h(v[1]) + '</span><code>' + h(v[2]) + '</code></div>'; }).join('') + '</div></section><section class="brief-appendix-block"><h2>历史汇报</h2><p>保留各期当时的结论与边界，查阅时以对应日期为准。</p><div class="brief-downloads"><a class="button" href="#report/2026-12-01/overview">12.01 架构参照</a><a class="button" href="#appendix/2026-12-01">12.01 备查材料</a><a class="button" href="#report/2026-11-28/overview">11.28 首次调研</a></div></section>';
+  }
+  function foundationPlan(legacy) {
+    var s = B.slides[B.slides.length-1];
+    return '<div class="page-intro"><span class="eyebrow">依据 12.01 新纪要 · 12.04 整理</span><h1>基础层近期设计与验证</h1><p>先复用现有 CAD 内核，统一几何和网格数据接口，再通过小模型验证交接。以下为计划与设计建议。</p></div>' + foundationPage(s) + '<section class="brief-appendix-block"><h2>本轮范围</h2><p>覆盖 CAD 访问、调用内核完成有限修复、网格与半边/体数据、公共计算、索引与八叉树基础结构。完整动态 AMR 等按会议安排暂缓。</p></section><details class="brief-legacy-plan"><summary>查看 11.28 历史九层构想与阶段路线</summary>' + legacy + '</details>';
+  }
+  window.MeshBriefing = { data:B, use:use, graph:graph, slide:slide, nav:nav, pager:pager, evidence:evidence, appendix:appendix, plan:plan, comparison:comparison };
   document.addEventListener('click', function (event) {
     var button=event.target.closest('[data-reading-step]');
     if (!button) return;

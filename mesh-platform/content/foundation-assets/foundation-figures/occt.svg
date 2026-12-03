@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="#708296"/></marker></defs>
+<rect width="1120" height="100%" fill="white"/>
+<style>text{font-family:"Noto Sans CJK SC",sans-serif;fill:#223549} .label{font-size:18px}.title{font-size:24px;font-weight:700}.small{font-size:17px;fill:#526174}</style>
+<text x="30" y="36" class="title">OCCT：用几何 + 拓扑表达 CAD，再提供读入、修复和表面离散</text>
+<rect x="30" y="70" width="1060" height="85" rx="10" fill="#e9f1ff" stroke="#255eaa" stroke-width="1.5"/>
+<text x="48" y="100" class="label" font-weight="700">Data Exchange / 应用入口</text>
+<text x="48" y="128" class="label">STEPControl / STEPCAFControl；XDE 可承载装配、名称、颜色等资料</text>
+<rect x="30" y="205" width="1060" height="100" rx="10" fill="#e8f5ef" stroke="#24734d" stroke-width="1.5"/>
+<text x="48" y="235" class="label" font-weight="700">Modeling Algorithms</text>
+<text x="48" y="263" class="label">ShapeFix / BRepCheck；投影、距离和裁剪域分类；BRepMesh 表面三角化</text>
+<text x="48" y="288" class="label">这些算法共同操作下方的 CAD 表示</text>
+<path d="M555 155 L555 205" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="355" width="510" height="105" rx="10" fill="#fff2e1" stroke="#9b6418" stroke-width="1.5"/>
+<text x="48" y="385" class="label" font-weight="700">Modeling Data：几何</text>
+<text x="48" y="413" class="label">Geom / Geom2d：曲线、曲面、UV 曲线</text>
+<text x="48" y="438" class="label">参数表达与数值容差</text>
+<rect x="580" y="355" width="510" height="105" rx="10" fill="#f1ebff" stroke="#7050a3" stroke-width="1.5"/>
+<text x="598" y="385" class="label" font-weight="700">Modeling Data：拓扑与关联</text>
+<text x="598" y="413" class="label">TopoDS：体 / 壳 / 面 / 线框 / 边 / 顶点</text>
+<text x="598" y="438" class="label">BRep：拓扑对象关联几何与三角化</text>
+<path d="M285 305 L285 355" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M835 305 L835 355" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="510" width="1060" height="70" rx="10" fill="#f1f4f8" stroke="#526174" stroke-width="1.5"/>
+<text x="48" y="540" class="label" font-weight="700">Foundation Classes</text>
+<text x="48" y="568" class="label">句柄、容器、分配器、并行工具等运行支撑</text>
+<path d="M285 460 L285 510" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M835 460 L835 510" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="30" y="622" class="small">与我们对应：L3 主后端候选；CAD 原生对象留在适配器内，L4 保存离散网格和 CAD 关联。</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="#708296"/></marker></defs>
+<rect width="1120" height="100%" fill="white"/>
+<style>text{font-family:"Noto Sans CJK SC",sans-serif;fill:#223549} .label{font-size:18px}.title{font-size:24px;font-weight:700}.small{font-size:17px;fill:#526174}</style>
+<text x="30" y="36" class="title">Geogram：围绕可修改 Mesh 和属性数组组织几何处理</text>
+<rect x="30" y="70" width="1060" height="90" rx="10" fill="#e9f1ff" stroke="#255eaa" stroke-width="1.5"/>
+<text x="48" y="100" class="label" font-weight="700">几何处理算法与文件读写</text>
+<text x="48" y="128" class="label">网格修复 / 重排 / 几何计算；算法通过 Mesh 访问与修改数据</text>
+<rect x="30" y="215" width="650" height="120" rx="10" fill="#e8f5ef" stroke="#24734d" stroke-width="1.5"/>
+<text x="48" y="245" class="label" font-weight="700">GEO::Mesh</text>
+<text x="48" y="273" class="label">vertices / edges / facets / facet_corners</text>
+<text x="48" y="298" class="label">cells / cell_corners / cell_facets</text>
+<rect x="720" y="215" width="370" height="120" rx="10" fill="#f1ebff" stroke="#7050a3" stroke-width="1.5"/>
+<text x="738" y="245" class="label" font-weight="700">AttributesManager / Attribute&lt;T&gt;</text>
+<text x="738" y="273" class="label">按顶点、面、单元、角点挂属性</text>
+<text x="738" y="298" class="label">属性须与重排、删点同步</text>
+<path d="M355 160 L355 215" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M680 275 L720 275" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="390" width="1060" height="90" rx="10" fill="#fff2e1" stroke="#9b6418" stroke-width="1.5"/>
+<text x="48" y="420" class="label" font-weight="700">basic / numerics / spatial queries</text>
+<text x="48" y="448" class="label">Process / ThreadManager；PCK 鲁棒谓词与 SOS；MeshFacetsAABB 等空间查询</text>
+<path d="M355 335 L355 390" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="30" y="526" class="small">与我们对应：L4 共用网格结构和属性系统的重点候选；L2 与 L1 也有可复用机制。</text>
+<text x="30" y="555" class="small">需要平台另外补齐：稳定 ID、版本、候选结果提交、CAD 关联与后端隔离。</text>
+</svg>

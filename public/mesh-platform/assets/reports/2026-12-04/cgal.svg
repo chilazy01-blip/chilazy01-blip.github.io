@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 164 800 404" role="img" aria-label="cgal 架构关系图" font-family="Microsoft YaHei, Arial" font-size="24"><defs><marker id="foundation-cgal-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon points="0,0 10,5 0,10" fill="#526174" /></marker></defs>
+  <g id="foundation-cgal-p01-architecture" fill="#203044">
+    <g stroke="#526174" stroke-width="2" fill="none">
+      <line x1="245" y1="254" x2="245" y2="314" marker-end="url(#foundation-cgal-arrow)" />
+      <line x1="645" y1="254" x2="645" y2="314" marker-end="url(#foundation-cgal-arrow)" />
+      <line x1="245" y1="440" x2="245" y2="493" marker-end="url(#foundation-cgal-arrow)" />
+      <line x1="645" y1="440" x2="645" y2="493" marker-end="url(#foundation-cgal-arrow)" />
+    </g>
+    <rect x="70" y="180" width="750" height="74" rx="4" fill="#EAF0F7" stroke="#173F6B" stroke-width="1.5" />
+    <text x="94" y="211" font-weight="bold" fill="#173F6B">几何算法包</text>
+    <text x="94" y="240" font-size="20">求交、距离、网格处理、三角剖分等</text>
+    <text x="113" y="291" font-size="20" fill="#526174">使用数据结构</text>
+    <text x="510" y="291" font-size="20" fill="#526174">调用几何操作</text>
+    <rect x="70" y="314" width="350" height="126" rx="4" fill="#F3F6FA" stroke="#C8D3DF" stroke-width="1.5" />
+    <text x="94" y="348" font-weight="bold" fill="#173F6B">数据结构与查询组织</text>
+    <text x="94" y="383" font-size="20"><tspan x="94" dy="0">Surface_mesh：表面半边</tspan><tspan x="94" dy="30">AABB_tree / Kd_tree 等</tspan></text>
+    <rect x="470" y="314" width="350" height="126" rx="4" fill="#EAF5F4" stroke="#137C83" stroke-width="1.5" />
+    <text x="494" y="348" font-weight="bold" fill="#137C83">Kernel / Traits</text>
+    <text x="494" y="383" font-size="20"><tspan x="494" dy="0">几何类型、数值表示</tspan><tspan x="494" dy="30">谓词与几何构造</tspan></text>
+    <rect x="70" y="493" width="750" height="62" rx="4" fill="#F3F6FA" />
+    <text x="94" y="532">数值类型、容器与非几何支持</text>
+  </g>
+  </svg>

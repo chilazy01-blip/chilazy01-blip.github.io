@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 164 800 404" role="img" aria-label="geogram 架构关系图" font-family="Microsoft YaHei, Arial" font-size="24"><defs><marker id="foundation-geogram-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon points="0,0 10,5 0,10" fill="#526174" /></marker></defs>
+  <g id="foundation-geogram-p02-architecture" fill="#203044">
+    <line x1="445" y1="245" x2="445" y2="300" stroke="#526174" stroke-width="2" marker-end="url(#foundation-geogram-arrow)" />
+    <rect x="70" y="180" width="750" height="65" rx="4" fill="#EAF0F7" stroke="#173F6B" stroke-width="1.5" />
+    <text x="94" y="220" font-weight="bold" fill="#173F6B">几何处理算法、网格读写与编辑</text>
+    <text x="475" y="282" font-size="20" fill="#526174">读取并修改</text>
+    <rect x="70" y="300" width="750" height="221" rx="4" fill="#EAF5F4" stroke="#137C83" stroke-width="1.5" />
+    <text x="94" y="337" font-weight="bold" fill="#137C83">GEO::Mesh</text>
+    <g fill="#FFFFFF">
+      <rect x="94" y="358" width="338" height="48" />
+      <rect x="458" y="358" width="338" height="48" />
+      <rect x="94" y="422" width="338" height="48" />
+      <rect x="458" y="422" width="338" height="48" />
+    </g>
+    <text x="110" y="390">顶点 / 边</text>
+    <text x="474" y="390">面 / 面角点</text>
+    <text x="110" y="454">体单元 / 单元局部数据</text>
+    <text x="474" y="454">AttributesManager</text>
+    <text x="94" y="504" font-size="20">属性按顶点、面、单元与角点等实体域挂接</text>
+    <text x="70" y="558" font-size="20" fill="#526174">公共支持：PCK 谓词、Process 运行机制、Mesh AABB 查询</text>
+  </g>
+  </svg>

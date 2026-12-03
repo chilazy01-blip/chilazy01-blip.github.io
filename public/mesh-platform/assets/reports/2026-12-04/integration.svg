@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 164 1184 404" role="img" aria-label="integration 架构关系图" font-family="Microsoft YaHei, Arial" font-size="24"><defs><marker id="foundation-integration-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon points="0,0 10,5 0,10" fill="#526174" /></marker></defs>
+  <g id="foundation-integration-p05-service-boundaries" fill="#203044">
+    <g stroke="#526174" stroke-width="2" fill="none">
+      <line x1="390" y1="235" x2="302" y2="304" marker-end="url(#foundation-integration-arrow)" />
+      <line x1="890" y1="235" x2="976" y2="304" marker-end="url(#foundation-integration-arrow)" />
+      <line x1="558" y1="368" x2="720" y2="368" marker-end="url(#foundation-integration-arrow)" />
+      <line x1="302" y1="438" x2="302" y2="497" marker-end="url(#foundation-integration-arrow)" />
+      <line x1="976" y1="438" x2="976" y2="497" marker-end="url(#foundation-integration-arrow)" />
+    </g>
+    <rect x="210" y="176" width="860" height="59" rx="4" fill="#EAF0F7" stroke="#173F6B" stroke-width="1.5" />
+    <text x="236" y="214" font-weight="bold" fill="#173F6B">调用方：查询几何、读取网格视图、提交修改</text>
+    <text x="113" y="276" font-size="20" fill="#526174">几何查询与操作</text>
+    <text x="981" y="276" font-size="20" fill="#526174">网格读写</text>
+    <rect x="48" y="304" width="510" height="134" rx="4" fill="#EAF5F4" stroke="#137C83" stroke-width="1.5" />
+    <text x="72" y="340" font-weight="bold" fill="#137C83">几何适配服务</text>
+    <text x="72" y="378"><tspan x="72" dy="0">OCCT 主试验 / SMLib 对照</tspan><tspan x="72" dy="34">GeometryRef：模型、版本与实体</tspan></text>
+    <text x="580" y="351" font-size="20" fill="#526174">CAD 关联</text>
+    <rect x="720" y="304" width="512" height="134" rx="4" fill="#EAF0F7" stroke="#173F6B" stroke-width="1.5" />
+    <text x="744" y="340" font-weight="bold" fill="#173F6B">共享网格与基础结构</text>
+    <text x="744" y="378"><tspan x="744" dy="0">Geogram 存储候选；表面 / 体视图</tspan><tspan x="744" dy="34">坐标、连接、属性；八叉树另建结构</tspan></text>
+    <text x="72" y="475" font-size="20" fill="#526174">按操作复用计算与查询</text>
+    <text x="744" y="475" font-size="20" fill="#526174">索引绑定源版本与布局</text>
+    <rect x="48" y="497" width="1184" height="62" rx="4" fill="#F3F6FA" />
+    <text x="72" y="536">公共计算：CGAL / Geogram 的谓词、三角形求交、索引与最近点</text>
+  </g>
+  </svg>

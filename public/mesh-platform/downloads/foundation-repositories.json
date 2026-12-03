@@ -1,0 +1,22 @@
+[
+  {
+    "repo": "CGAL/cgal",
+    "selected_tag": "v6.2.1",
+    "selected_sha": "28811b671a12b5caa9e3688569dadbc6b3728fe6"
+  },
+  {
+    "repo": "BrunoLevy/geogram",
+    "selected_tag": "v1.10.2",
+    "selected_sha": "4a80bf36d5c0662931c95c69b787868d5c419138"
+  },
+  {
+    "repo": "Open-Cascade-SAS/OCCT",
+    "selected_tag": "V8_0_2",
+    "selected_sha": "83f9abe9477af36e4ca218e1468068aed052779f"
+  },
+  {
+    "repo": "NVIDIA-Omniverse/usd-brep",
+    "selected_tag": "v1.0.2",
+    "selected_sha": "9701dd0cf4b8f4fe379290b3032e9407deb220df"
+  }
+]

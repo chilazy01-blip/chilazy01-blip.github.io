@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="780" viewBox="0 0 1120 780">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="#708296"/></marker></defs>
+<rect width="1120" height="100%" fill="white"/>
+<style>text{font-family:"Noto Sans CJK SC",sans-serif;fill:#223549} .label{font-size:18px}.title{font-size:24px;font-weight:700}.small{font-size:17px;fill:#526174}</style>
+<text x="30" y="36" class="title">建议的基础层：共享契约把算法、CAD 后端与网格状态连接起来</text>
+<rect x="30" y="65" width="1060" height="95" rx="10" fill="#e9f1ff" stroke="#255eaa" stroke-width="1.5"/>
+<text x="48" y="95" class="label" font-weight="700">后续服务（消费者）</text>
+<text x="48" y="123" class="label">P1 / P2 / P3 / P6 算法：批量 C++ 数据和查询；执行器：任务、预算、候选结果</text>
+<text x="48" y="148" class="label">质量模块：检查视图与报告；智能体：粗粒度工具、结果引用、诊断</text>
+<rect x="30" y="220" width="510" height="130" rx="10" fill="#e8f5ef" stroke="#24734d" stroke-width="1.5"/>
+<text x="48" y="250" class="label" font-weight="700">L3 几何适配</text>
+<text x="48" y="278" class="label">读入 / 检查 / 有限修复 / 曲面查询</text>
+<text x="48" y="303" class="label">OCCT 主试验后端；SMLib 对照</text>
+<text x="48" y="328" class="label">返回 GeometryRef 与带 CAD 关联的边界网格</text>
+<rect x="580" y="220" width="510" height="130" rx="10" fill="#f1ebff" stroke="#7050a3" stroke-width="1.5"/>
+<text x="598" y="250" class="label" font-weight="700">L4 网格状态与共享数据结构</text>
+<text x="598" y="278" class="label">表面 / 四面体 / 属性 / 半边视图</text>
+<text x="598" y="303" class="label">八叉树数据；版本、候选结果与发布</text>
+<text x="598" y="328" class="label">内部后端索引与对外稳定 ID 分开</text>
+<path d="M285 160 L285 220" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M835 160 L835 220" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M540 285 L580 285" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="410" width="1060" height="95" rx="10" fill="#fff2e1" stroke="#9b6418" stroke-width="1.5"/>
+<text x="48" y="440" class="label" font-weight="700">L2 几何计算与空间查询</text>
+<text x="48" y="468" class="label">谓词 / 三角形求交 / BVH-AABB / 最近点 / 点分类</text>
+<text x="48" y="493" class="label">索引绑定几何、网格与布局版本；数值判断和容差策略显式区分</text>
+<path d="M285 350 L285 410" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M835 350 L835 410" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="560" width="1060" height="95" rx="10" fill="#f1f4f8" stroke="#526174" stroke-width="1.5"/>
+<text x="48" y="590" class="label" font-weight="700">L1 运行与资源管理（支撑 L2–L7）</text>
+<text x="48" y="618" class="label">JobContext / 线程预算 / 内存与所有权 / 取消与进度 / 后端能力 / 错误记录</text>
+<text x="48" y="643" class="label">共享对象访问策略由后端声明；高频查询不逐点经过智能体或网络</text>
+<path d="M555 505 L555 560" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="30" y="703" class="small">横跨四层的共同契约：单位与坐标系、容差、稳定 ID、版本、错误、所有权和能力声明。</text>
+<text x="30" y="737" class="small">图为设计建议。箭头表示调用或依赖；L4 是共享状态，不是所有操作必须依次经过的步骤。</text>
+</svg>

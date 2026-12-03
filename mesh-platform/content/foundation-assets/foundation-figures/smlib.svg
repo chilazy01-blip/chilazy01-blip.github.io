@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="#708296"/></marker></defs>
+<rect width="1120" height="100%" fill="white"/>
+<style>text{font-family:"Noto Sans CJK SC",sans-serif;fill:#223549} .label{font-size:18px}.title{font-size:24px;font-weight:700}.small{font-size:17px;fill:#526174}</style>
+<text x="30" y="36" class="title">SMLib / USD BRep：建模内核与高层 API；USD 是另一条集成入口</text>
+<rect x="30" y="70" width="510" height="95" rx="10" fill="#e9f1ff" stroke="#255eaa" stroke-width="1.5"/>
+<text x="48" y="100" class="label" font-weight="700">平台可接入的高层 C++ API：SM_API</text>
+<text x="48" y="128" class="label">SmApiRead... / HealBrep / FaceClosestPoint</text>
+<text x="48" y="153" class="label">通用调用按每个任务一个 worker 进程</text>
+<rect x="580" y="70" width="510" height="95" rx="10" fill="#f1f4f8" stroke="#526174" stroke-width="1.5"/>
+<text x="598" y="100" class="label" font-weight="700">可选 USD 集成</text>
+<text x="598" y="128" class="label">SM_API_USD / Python / 转换与查看工具</text>
+<text x="598" y="153" class="label">第一阶段无须引入完整 USD 工作流</text>
+<rect x="30" y="220" width="1060" height="95" rx="10" fill="#e8f5ef" stroke="#24734d" stroke-width="1.5"/>
+<text x="48" y="250" class="label" font-weight="700">SMLib 建模与几何算法</text>
+<text x="48" y="278" class="label">修复 / 有效性检查 / 投影 / 表面三角化 / 建模运算；不承担体网格生成</text>
+<path d="M285 165 L285 220" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M835 165 L835 220" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="365" width="510" height="110" rx="10" fill="#fff2e1" stroke="#9b6418" stroke-width="1.5"/>
+<text x="48" y="395" class="label" font-weight="700">参数几何</text>
+<text x="48" y="423" class="label">SmCurve / SmSurface 等</text>
+<text x="48" y="448" class="label">曲线、曲面与参数域</text>
+<rect x="580" y="365" width="510" height="110" rx="10" fill="#f1ebff" stroke="#7050a3" stroke-width="1.5"/>
+<text x="598" y="395" class="label" font-weight="700">BRep 拓扑</text>
+<text x="598" y="423" class="label">Region / Shell / Face / Loop / Edge / Vertex</text>
+<text x="598" y="448" class="label">Faceuse / Loopuse / Edgeuse 表示使用关系</text>
+<path d="M285 315 L285 365" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M835 315 L835 365" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="525" width="1060" height="65" rx="10" fill="#f1f4f8" stroke="#526174" stroke-width="1.5"/>
+<text x="48" y="555" class="label" font-weight="700">运行支撑与数学工具</text>
+<text x="48" y="583" class="label">SmContext / 分配与对象生命周期 / 数学支持</text>
+<path d="M285 475 L285 525" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M835 475 L835 525" stroke="#708296" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="30" y="627" class="small">与我们对应：L3 备选后端；其上下文、并发和修复后验检查要求会影响 L1 接口。</text>
+</svg>

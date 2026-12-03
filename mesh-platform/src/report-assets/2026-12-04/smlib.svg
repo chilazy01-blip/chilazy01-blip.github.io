@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 164 800 410" role="img" aria-label="smlib 架构关系图" font-family="Microsoft YaHei, Arial" font-size="24"><defs><marker id="foundation-smlib-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon points="0,0 10,5 0,10" fill="#526174" /></marker></defs>
+  <g id="foundation-smlib-p04-architecture" fill="#203044">
+    <g stroke="#526174" stroke-width="2" fill="none">
+      <line x1="445" y1="240" x2="445" y2="288" marker-end="url(#foundation-smlib-arrow)" />
+      <line x1="245" y1="363" x2="245" y2="414" marker-end="url(#foundation-smlib-arrow)" />
+      <line x1="645" y1="363" x2="645" y2="414" marker-end="url(#foundation-smlib-arrow)" />
+      <line x1="245" y1="502" x2="245" y2="535" marker-end="url(#foundation-smlib-arrow)" />
+      <line x1="645" y1="502" x2="645" y2="535" marker-end="url(#foundation-smlib-arrow)" />
+    </g>
+    <rect x="70" y="180" width="750" height="60" rx="4" fill="#EAF0F7" stroke="#173F6B" stroke-width="1.5" />
+    <text x="94" y="218" font-weight="bold" fill="#173F6B">SM_API：高层 C++ 函数接口</text>
+    <text x="475" y="272" font-size="20" fill="#526174">调用内核操作</text>
+    <rect x="70" y="288" width="750" height="75" rx="4" fill="#EAF5F4" stroke="#137C83" stroke-width="1.5" />
+    <text x="94" y="319" font-weight="bold" fill="#137C83">几何查询、修复、检查与表面离散</text>
+    <text x="94" y="348" font-size="20">SmApiFaceClosestPoint / HealBrep / Tessellate 等</text>
+    <text x="105" y="397" font-size="20" fill="#526174">使用参数几何</text>
+    <text x="510" y="397" font-size="20" fill="#526174">解释拓扑及使用关系</text>
+    <rect x="70" y="414" width="350" height="88" rx="4" fill="#F3F6FA" stroke="#C8D3DF" stroke-width="1.5" />
+    <text x="94" y="450" font-weight="bold" fill="#173F6B">SmCurve / SmSurface</text>
+    <text x="94" y="482" font-size="20">曲线、曲面与参数域</text>
+    <rect x="470" y="414" width="350" height="88" rx="4" fill="#F3F6FA" stroke="#C8D3DF" stroke-width="1.5" />
+    <text x="494" y="450" font-weight="bold" fill="#173F6B">SmBrep 与 use 关系</text>
+    <text x="494" y="482" font-size="20">体域、壳、面、环、边与方向</text>
+    <rect x="70" y="535" width="750" height="38" fill="#F3F6FA" />
+    <text x="94" y="561" font-size="20">SmContext、分配器、对象生命周期与数学支持</text>
+  </g>
+  </svg>
