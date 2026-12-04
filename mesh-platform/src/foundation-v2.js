@@ -32,12 +32,15 @@
   }
   function page(b,s) {
     var out = '';
-    if (s.catalogLinks) out += links(b,s.catalogLinks);
+    if (s.catalogLinks && !s.catalogLinksAfter) out += links(b,s.catalogLinks);
     if (s.diagramSVG) {
       out += '<figure class="foundation-figure foundation-v2-diagram"><figcaption>' + h(s.diagramGuide) + '</figcaption><div class="foundation-svg-scroll" tabindex="0" role="region" aria-label="' + h(s.title) + '，小屏可横向查看">' + s.diagramSVG + '</div></figure>';
     }
     if (s.meanings) out += '<div class="foundation-meaning-grid">' + s.meanings.map(function (r) { return '<section><h2>' + h(r[0]) + '</h2><p>' + h(r[1]) + '</p></section>'; }).join('') + '</div>';
     if (s.rows) out += table(s);
+    if (s.apiSummary) out += '<div class="foundation-table-wrap"><table class="foundation-interface-table foundation-api-summary"><thead><tr><th scope="col">接口分组</th><th scope="col">具体包含什么</th></tr></thead><tbody>' +
+      s.apiSummary.map(function (r) { return '<tr><th scope="row">' + h(r.name) + '<span class="foundation-summary-count">' + h(r.count) + ' 项</span></th><td data-label="具体包含什么">' + h(r.detail) + '</td></tr>'; }).join('') +
+      '</tbody></table></div>';
     if (s.apiExample) {
       var ex=s.apiExample;
       out += '<nav class="foundation-api-groups" aria-label="完整接口按模块查阅">' + s.apiGroups.map(function (g) {
@@ -46,6 +49,7 @@
         ex.steps.map(function (step) { return '<section><h2>' + h(step[0]) + '</h2><p>' + h(step[1]) + '</p></section>'; }).join('') +
         '</div><p class="foundation-api-case">' + h(ex.case) + '</p></section>';
     }
+    if (s.catalogLinks && s.catalogLinksAfter) out += links(b,s.catalogLinks);
     out += '<div class="foundation-impact"><strong>' + h(s.impactLabel || '我们的交付') + '</strong><p>' + h(s.implication) + '</p></div>';
     out += details(b,s);
     out += '<details class="foundation-speaker-notes"><summary>讲解备注与详细约定</summary>' + s.notes.map(function (p) { return '<p>' + h(p) + '</p>'; }).join('') + '</details>';
@@ -95,7 +99,7 @@
     var groups=isData ? [['common','跨层共同约定'],['L2','L2 计算与索引'],['L3','L3 几何与结果'],['L4','L4 网格与修改'],['OCT','共享八叉树']] : [['L1','L1 运行支持'],['L2','L2 计算与索引'],['L3','L3 CAD 访问'],['L4','L4 共享网格'],['OCT','共享八叉树']];
     return '<div class="foundation-catalog" data-catalog-type="' + type + '"><div class="page-intro"><span class="eyebrow">本轮 P1 / P2 / P3 / P6 基础层 · v0.1 草案</span><h1>' + (isData ? '27 组公共数据：字段与含义' : '58 个公共接口：输入、输出与实现') + '</h1><p>' +
       (isData ? '逐项说明保存什么、谁产生、谁使用、修改后怎样保持有效。一个编号可包含一组紧密关联的记录。' : '逐项给出语义签名、调用者、后端入口、修改与失败规则、验收例。A 为主线优先定稿，B 为近期协作，C 为后续扩展。') +
-      '</p></div><nav class="catalog-tabs" aria-label="完整清单"><a href="' + route(b,'data') + '"' + (isData ? ' aria-current="page"' : '') + '>公共数据 · 27</a><a href="' + route(b,'interfaces') + '"' + (!isData ? ' aria-current="page"' : '') + '>公共接口 · 58</a><a href="#report/' + b.id + '/' + (isData ? 'data-delivery' : 'interfaces') + '">返回对应主讲页</a><a href="downloads/foundation-research-20261204.pdf" target="_blank" rel="noopener noreferrer">完整报告 PDF</a></nav>' +
+      '</p></div><nav class="catalog-tabs" aria-label="完整清单"><a href="' + route(b,'data') + '"' + (isData ? ' aria-current="page"' : '') + '>公共数据 · 27</a><a href="' + route(b,'interfaces') + '"' + (!isData ? ' aria-current="page"' : '') + '>公共接口 · 58</a><a href="#report/' + b.id + '/' + (isData ? 'data-delivery' : 'interface-summary') + '">' + (isData ? '返回数据交付页' : '返回五组接口总览') + '</a><a href="downloads/foundation-research-20261204.pdf" target="_blank" rel="noopener noreferrer">完整报告 PDF</a></nav>' +
       '<div class="catalog-filter-bar"><label><span>搜索编号、名称或说明</span><input type="search" data-catalog-search value="' + h(f.query) + '" placeholder="' + (isData ? '例如 D17、半边、CAD 关联' : '例如 L2-05、project_on_face、取消') + '" autocomplete="off"></label>' +
       '<label><span>模块分组</span><select data-catalog-group><option value="all">全部模块</option>' + groups.map(function (g) { return '<option value="' + g[0] + '"' + (f.group===g[0] ? ' selected' : '') + '>' + g[1] + '</option>'; }).join('') + '</select></label>' +
       '<label><span>优先级</span><select data-catalog-priority>' + [['all','全部优先级'],['A','A 主线优先'],['B','B 近期协作'],['C','C 后续扩展']].map(function (g) { return '<option value="' + g[0] + '"' + (f.priority===g[0] ? ' selected' : '') + '>' + g[1] + '</option>'; }).join('') + '</select></label></div>' +
@@ -103,7 +107,7 @@
       '<div id="catalog-records">' + records(b,type) + '</div>' + (isData ? '' : options(b)) + '</div>';
   }
   function appendix(b) {
-    return '<div class="page-intro"><span class="eyebrow">与新版完整报告同一目录 · v0.1 草案</span><h1>完整清单与讲解材料</h1><p>主讲给出组织方式和交付判断；这里逐项查字段、函数和解释。数据与接口可直接在网页搜索、筛选和展开。</p></div>' +
+    return '<div class="page-intro"><span class="eyebrow">与新版完整报告同一目录 · v0.1 草案</span><h1>完整清单与讲解材料</h1><p>主讲先按五组说明公共能力；这里的逐字段、逐函数定义用于具体开发对接。可搜索、筛选和展开。</p><a class="text-link" href="#report/' + b.id + '/interface-summary">先看五组公共接口总览</a></div>' +
       '<div class="foundation-catalog-entry-grid"><a href="' + route(b,'data') + '"><strong>27 组公共数据</strong><span>字段、类型、含义、规则与使用者</span></a><a href="' + route(b,'interfaces') + '"><strong>58 个公共接口</strong><span>输入输出、实现、生命周期与验收例</span></a></div>' +
       '<section class="brief-appendix-block"><h2>新版报告与清单下载</h2><div class="brief-downloads">' + b.downloads.map(function (d) { return '<a class="button" href="' + h(d.url) + '" download>' + h(d.label) + '</a>'; }).join('') + '</div></section>' +
       '<section class="brief-appendix-block"><h2>这次明确回答的四件事</h2><div class="foundation-appendix-grid">' + b.review.map(function (r) { return '<article><h3>' + h(r[0]) + '</h3><p>' + h(r[1]) + '</p></article>'; }).join('') + '</div></section>' +

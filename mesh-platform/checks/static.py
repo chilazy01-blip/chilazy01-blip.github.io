@@ -64,7 +64,7 @@ assert (OUT / 'downloads/predicate-counterexample.py').read_bytes() == (ROOT / '
 assert len(manifest['reports']) == 3
 current = json.loads((ROOT / 'content/briefings/2026-12-04.json').read_text())
 assert manifest['reports'][0]['id'] == current['id']
-assert [s['id'] for s in current['slides']] == ['overview', 'cgal', 'geogram', 'occt', 'smlib', 'integration', 'data-delivery', 'interfaces', 'validation']
+assert [s['id'] for s in current['slides']] == ['overview', 'cgal', 'geogram', 'occt', 'smlib', 'integration', 'data-delivery', 'interface-summary', 'interfaces', 'validation']
 current_refs = {s['id'] for s in current['sources']}
 assert len(current_refs) == len(current['sources']) == 68
 assert all(set(s['refs']) <= current_refs for s in current['slides'])
@@ -77,6 +77,11 @@ example = next(s for s in current['slides'] if s['id']=='interfaces')['apiExampl
 assert [r[0] for r in example['steps']] == ['输入','后端调用','输出','谁来使用']
 assert example['id']=='L3-09' and 'project_on_face' in example['call']
 catalog = json.loads((ROOT / 'content/foundation-assets' / current['catalogFile']).read_text())
+summary = next(s for s in current['slides'] if s['id']=='interface-summary')['apiSummary']
+assert [r['group'] for r in summary] == ['L1','L2','L3','L4','OCT']
+assert all(r['count']==sum(a['group']==r['group'] for a in catalog['interfaces']) for r in summary)
+assert sum(r['count'] for r in summary)==58
+assert all(r['detail'] for r in summary)
 assert len(catalog['data']) == 27 and len(catalog['interfaces']) == 58 and len(catalog['options']) == 16
 assert len({a['id'] for a in catalog['interfaces']}) == 58
 assert len({a['name'] for a in catalog['interfaces']}) == 58

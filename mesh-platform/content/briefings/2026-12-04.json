@@ -4,10 +4,10 @@
   "kind": "briefing",
   "template": "foundation",
   "title": "基础层数据组织与完整接口交付",
-  "summary": "先给复用结论，再拆解四库的数据与功能组织；明确 L1–L4 模块落点，完整列出 27 组数据与 58 个接口。",
+  "summary": "四库的数据与功能组织、L1–L4 落点、数据交付，以及五组公共接口总览；完整 27 组数据和 58 个接口可作备查。",
   "presenter": "王沈杰",
-  "minutes": 13.5,
-  "discussionMinutes": 1.5,
+  "minutes": 14,
+  "discussionMinutes": 1,
   "guideURL": "downloads/foundation-guide-v2-20261204.md",
   "slides": [
     {
@@ -694,12 +694,79 @@
       ]
     },
     {
+      "kind": "foundation-v2",
+      "subtitle": "2026.12.04 · 王沈杰 · 数据组织、分层落点与交付清单 v0.1",
+      "refs": [
+        "platform-report",
+        "meeting-scope",
+        "C8",
+        "G9",
+        "O5",
+        "S11",
+        "O13",
+        "O14"
+      ],
+      "evidenceNote": "上游能力按固定版本资料核对；平台数据和函数为 v0.1 草案。尚未完成四库集成及工程规模验证。",
+      "technical": [],
+      "id": "interface-summary",
+      "label": "接口总览",
+      "title": "公共接口总览：五组能力分别提供什么",
+      "takeaway": "先按运行、计算、CAD、网格和共享八叉树五组说明接口范围，再看具体调用例子。",
+      "implication": "这些是拟提供的公共能力；主讲先说明分工和用途，58 项逐函数定义用于开发对接与备查。",
+      "impactLabel": "如何使用这份总览",
+      "catalogLinks": [
+        [
+          "interfaces",
+          "查看 58 项逐函数定义（备查）"
+        ]
+      ],
+      "catalogLinksAfter": true,
+      "apiSummary": [
+        {
+          "group": "L1",
+          "name": "L1 运行支持",
+          "count": 7,
+          "detail": "后端能力查询、任务创建与状态、取消、诊断、资源释放。"
+        },
+        {
+          "group": "L2",
+          "name": "L2 公共计算",
+          "count": 10,
+          "detail": "几何谓词、三角形求交、空间索引、候选查询、最近点及分类。"
+        },
+        {
+          "group": "L3",
+          "name": "L3 CAD 访问",
+          "count": 13,
+          "detail": "模型读入、检查与修复、拓扑遍历、曲线曲面求值、投影、离散及保存。"
+        },
+        {
+          "group": "L4",
+          "name": "L4 网格服务",
+          "count": 20,
+          "detail": "网格读写、拓扑视图、属性与边界组、CAD 关联、候选编辑、验收与发布。"
+        },
+        {
+          "group": "OCT",
+          "name": "共享八叉树",
+          "count": 8,
+          "detail": "创建、细分、定位、邻居查询、三角形关联与数据读取；粗化和增量更新留作后续。"
+        }
+      ],
+      "notes": [
+        "这一页回答公共接口具体分成哪几组、每组负责什么。现场按五行说明范围，无需逐条念 58 个函数。",
+        "运行支持让任务可控，公共计算提供判断与查询，CAD 访问负责连续几何，网格服务负责共同数据和修改，八叉树为笛卡尔方向提供共享结构。",
+        "八叉树共 8 个草案接口，其中粗化和增量更新两项为 C 类扩展。总数不代表首期已实现全部能力。",
+        "下一页用一次面投影连接输入、后端调用、输出与使用者；遇到具体对接问题再查逐函数目录。"
+      ]
+    },
+    {
       "id": "interfaces",
-      "label": "公共接口",
+      "label": "接口例子",
       "kind": "foundation-v2",
       "title": "公共接口：一次面投影怎样交付结果",
       "subtitle": "2026.12.04 · 王沈杰 · 数据组织、分层落点与交付清单 v0.1",
-      "takeaway": "用一条接口说明输入、后端调用、输出和使用者；其他接口也按同一方式逐项定义。",
+      "takeaway": "在五组能力总览之后，用一次面投影讲清输入、后端调用、输出和使用者。",
       "implication": "这是平台 v0.1 调用草案；完整 58 项逐条列出输入输出、实现落点、修改/错误规则和验收例。",
       "refs": [
         "platform-report",
@@ -1339,5 +1406,5 @@
       "视图带有效租约；修改在候选工作区，检查后才登记新版本。"
     ]
   ],
-  "clarityRevision": "visible-explanations-and-interface-example"
+  "clarityRevision": "five-group-summary-before-interface-example"
 }

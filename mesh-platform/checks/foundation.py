@@ -24,7 +24,7 @@ async def main():
             page.on('pageerror', lambda e: result['errors'].append(str(e)))
             await page.goto(BASE, wait_until='load')
             await page.locator('[data-brief-slide="overview"]').wait_for()
-            assert await page.locator('.briefing-nav a').count() == 9
+            assert await page.locator('.briefing-nav a').count() == 10
             assert await page.locator('.report-switch a').count() == 3
             assert '27 组公共数据' in await page.locator('.foundation-catalog-links').inner_text()
             assert await page.evaluate('''() => [...document.querySelectorAll('.foundation-catalog-links a')].every(a=>a.getBoundingClientRect().bottom<=innerHeight)'''), (label,'Full catalog links are below first screen')
@@ -40,13 +40,19 @@ async def main():
                 if i:
                     await page.keyboard.press('ArrowRight')
                     await page.wait_for_function('(id)=>document.querySelector("[data-brief-slide]").dataset.briefSlide===id', arg=s['id'])
-                assert f'{i+1} / 9' in await page.locator('#slide-position').inner_text()
+                assert f'{i+1} / 10' in await page.locator('#slide-position').inner_text()
                 assert s['takeaway'] in await page.locator('.brief-takeaway').inner_text()
                 assert '分钟' not in await page.locator('.briefing-meta').inner_text()
                 assert not await page.locator('.report-switch').is_visible()
                 assert not await page.locator('.foundation-speaker-notes').is_visible()
                 if s.get('rows'):
                     assert await page.locator('.foundation-interface-table tbody tr').count() == len(s['rows'])
+                if s.get('apiSummary'):
+                    assert await page.locator('.foundation-api-summary').is_visible()
+                    assert await page.locator('.foundation-api-summary tbody tr').count()==5
+                    summary_text=await page.locator('.foundation-api-summary').inner_text()
+                    assert all(r['detail'] in summary_text for r in s['apiSummary'])
+                    assert await page.locator('.foundation-api-example').count()==0
                 if s.get('organization'):
                     assert not await page.locator('.foundation-extra').is_visible()
                 if s['id'] in ['cgal','geogram','occt','smlib']:
@@ -111,6 +117,7 @@ async def main():
             await page.goto(BASE+'#catalog/2026-12-04/interfaces')
             await page.locator('.foundation-catalog-card').first.wait_for()
             assert await page.locator('.foundation-catalog-card').count() == 58
+            assert await page.locator('.catalog-tabs a[href$="/interface-summary"]').count()==1
             await page.locator('[data-catalog-search]').fill('project_on_face')
             assert await page.locator('.foundation-catalog-card').count() == 1
             await page.locator('.foundation-catalog-card summary').click()
@@ -141,7 +148,7 @@ async def main():
             await page.locator('.hero').wait_for()
             assert await page.locator('.work-card').count() == 5
             if label == 'desktop':
-                for report_id, first, count in [('2026-12-04', 'overview', 9), ('2026-12-01', 'overview', 7), ('2026-11-28', 'overview', 8)]:
+                for report_id, first, count in [('2026-12-04', 'overview', 10), ('2026-12-01', 'overview', 7), ('2026-11-28', 'overview', 8)]:
                     await page.goto(BASE + f'#report/{report_id}/{first}')
                     await page.wait_for_function('(id)=>window.MeshBriefing.data.id===id', arg=report_id if report_id != '2026-11-28' else '2026-12-01')
                     path = OUT / f'print-{report_id}.pdf'

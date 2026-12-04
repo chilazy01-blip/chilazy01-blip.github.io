@@ -9,6 +9,14 @@
 .foundation-v2-slide .foundation-interface-table th:nth-child(2){width:38%}
 .foundation-v2-slide .foundation-interface-table th:nth-child(3){width:37%}
 .foundation-v2-slide .foundation-interface-table td{font-size:17px}
+.foundation-v2-slide .foundation-api-summary th:first-child{width:24%}
+.foundation-v2-slide .foundation-api-summary th:nth-child(2){width:76%}
+.foundation-api-summary tbody th{font-weight:650;color:#234f64}
+.foundation-summary-count{display:inline-block;margin-left:10px;font-size:14px;font-weight:500;color:#637586;white-space:nowrap}
+@media screen and (min-width:901px){
+  .briefing-present .foundation-v2-slide .foundation-interface-table.foundation-api-summary th,
+  .briefing-present .foundation-v2-slide .foundation-interface-table.foundation-api-summary td{font-size:18px;line-height:1.7;padding:12px 14px}
+}
 .foundation-catalog-links{display:flex;gap:8px 13px;flex-wrap:wrap;margin-top:13px}
 .foundation-catalog-links a{font-size:15px;font-weight:650;color:#006b64;background:#edf5f3;border:1px solid #c7ded7;border-radius:7px;padding:6px 11px}
 .foundation-catalog-links a:hover{background:#dceee8}

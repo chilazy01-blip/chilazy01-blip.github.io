@@ -4,11 +4,11 @@
 
 独立的网格平台汇报区，发布到 chilazy01-blip/chilazy01-blip.github.io 仓库的 public/mesh-platform。原有主站内容保持原来的路径和入口。
 
-当前默认入口为 2026 年 12 月 4 日的「基础层数据组织与完整接口交付」，与新版完整调研报告对齐。9 页依次为结论总表、CGAL、Geogram、OCCT、SMLib、L1–L4 落点、数据交付、公共接口、交接与验证。聚焦王沈杰的基础层工作，首页直接说明复用与交付结论。
+当前默认入口为 2026 年 12 月 4 日的「基础层数据组织与完整接口交付」，与新版完整调研报告对齐。10 页依次为结论总表、CGAL、Geogram、OCCT、SMLib、L1–L4 落点、数据交付、五组接口总览、接口例子、交接与验证。聚焦王沈杰的基础层工作，首页直接说明复用与交付结论。
 
 每项软件研究解释数据对象、功能怎样访问、对应哪一层及需交付的对象。正常阅读可展开内部组织表与术语解释；官方来源在「依据与术语」中。页头不显示时长。主讲以外提供 27 组公共数据、58 个接口和 16 组参数对象的完整可检索目录。配套新版 PDF 为 81 页，旧版 8 页 PPT 单独标为历史材料。
 
-主讲直接显示 Kernel/Traits、角点、UV/pcurve、BRep/use/Context 等必要解释，并用中文名称写出具体交付。接口页用 project_on_face 演示输入、后端调用、输出和使用者，五组入口仍可查完整接口。首页完整清单入口位于总表之前，普通阅读首屏即可看到。
+主讲直接显示 Kernel/Traits、角点、UV/pcurve、BRep/use/Context 等必要解释，并用中文名称写出具体交付。第 8 页以五行总览概括每组公共接口的具体内容；第 9 页用 project_on_face 演示输入、后端调用、输出和使用者。58 项逐函数定义保留为开发对接与备查。首页完整清单入口位于总表之前，普通阅读首屏即可看到。
 
 12 月 1 日的 7 页架构参照及 11 月 28 日的首次详细调研均按原日期保留，可从「汇报版本」或「汇报记录」进入。历史结论按各期证据理解。
 
@@ -16,7 +16,7 @@
 
 - content/report.json 保存首次架构调研的结构化内容及平台路线摘要。
 - content/briefing.json 保存 12.01 历史 7 页主讲。
-- content/briefings/2026-12-04.json 保存本期 9 页内容、固定来源、分层落点、接口表与讲解备注。
+- content/briefings/2026-12-04.json 保存本期 10 页内容、固定来源、分层落点、接口表与讲解备注。
 - content/foundation-assets/foundation-catalog-20261204.json 是本期网页与新版报告共同使用的完整数据和接口目录。
 - src/foundation-v2.js 和 src/foundation-v2.css 实现新版主讲与可搜索、筛选和展开的完整目录。
 - src/report-assets/2026-12-04-v2 保存适配投屏的内部数据与功能组织图。
@@ -45,7 +45,7 @@
 
 12.01 备查保留 Gmsh、SMESH 与 L1–L9 对应表，支持 `#appendix/layers` 深链接及返回历史主讲。
 
-运行 `checks/foundation.py` 可检查本期 9 页翻页、投屏、图表、下载、完整目录搜索/筛选/交叉定位、离线和打印；`checks/briefing.py` 检查 12.01 历史主讲。需要已有的 Playwright Chromium 与 PyMuPDF 环境。
+运行 `checks/foundation.py` 可检查本期 10 页翻页、投屏、图表、下载、完整目录搜索/筛选/交叉定位、离线和打印；`checks/briefing.py` 检查 12.01 历史主讲。需要已有的 Playwright Chromium 与 PyMuPDF 环境。
 
 保持 dist 的目录结构，打开 index.html 即可离线阅读。外部源码链接仍需网络。
 
