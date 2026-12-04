@@ -525,7 +525,7 @@
     }
   ],
   "literature_date": "2026-09-24",
-  "updated_date": "2026-10-14",
+  "updated_date": "2026-12-04",
   "plan_update": {
     "date": "2026-10-14",
     "title": "机器人已经能走、能抓，为什么还不能稳定生产数据？",
@@ -1081,19 +1081,19 @@
     {
       "id": "current-report",
       "label": "本期汇报",
-      "entry": "weekly-20261027",
+      "entry": "asset-physics-20261204",
       "pages": [
         [
-          "weekly-20261027",
-          "结论与演示"
+          "asset-physics-20261204",
+          "处理规模与成果"
         ],
         [
-          "current-progress",
-          "四项进展"
+          "asset-physics-failures",
+          "未完成原因"
         ],
         [
-          "current-next",
-          "问题与下一步"
+          "asset-physics-repairs",
+          "修复记录与待办"
         ]
       ]
     },
@@ -1167,6 +1167,18 @@
         [
           "history",
           "归档目录"
+        ],
+        [
+          "weekly-20261027",
+          "10-27 结论与演示"
+        ],
+        [
+          "current-progress",
+          "10-27 四项进展"
+        ],
+        [
+          "current-next",
+          "10-27 问题与下一步"
         ],
         [
           "weekly-20261021",
@@ -1378,6 +1390,176 @@
       {
         "label": "Depth Anything V2 · 相对深度与米制深度",
         "url": "https://github.com/DepthAnything/Depth-Anything-V2"
+      }
+    ]
+  },
+  "asset_experience_update": {
+    "date": "2026-12-04",
+    "title": "物性和网格有了阶段成果，稳定自动处理还没完成。",
+    "summary": "本轮围绕资产物性赋予与必要的四面体化展开开发，积累了可复用的物性包并修复部分通用问题。当前结果属于工程物性与适用网格检查，整件仿真和连续批量交付仍待验证。",
+    "metrics": [
+      {
+        "label": "纳入开发输入",
+        "value": "540 件",
+        "description": "固定三批：200＋200＋140；包括失败、未进入数值处理和继承成果。"
+      },
+      {
+        "label": "进入数值处理",
+        "value": "265 件",
+        "description": "按不同资产计，共272个结果版本；包含失败及有具体改动的复验。"
+      },
+      {
+        "label": "本轮阶段合格物性包",
+        "value": "192 件",
+        "description": "所有收到组件均纳入质量、重心和完整惯量计算，并通过适用网格检查。"
+      },
+      {
+        "label": "其中含必需软体网格",
+        "value": "41 件",
+        "description": "属于192件的一部分；刚体按需处理，不强制生成四面体。"
+      }
+    ],
+    "counts": {
+      "received": 540,
+      "numeric_assets": 265,
+      "numeric_result_versions": 272,
+      "current_complete_property_overlays": 192,
+      "current_whole_soft_property_tetra": 41,
+      "historical_reference_only_within_received": 9,
+      "incomplete_received": 339,
+      "distinct_current_and_all_historical_references": 218,
+      "curated_reference200": 200,
+      "curated_current": 176,
+      "curated_historical": 24,
+      "curated_categories": 24,
+      "curated_required_soft_tetra": 39,
+      "curated_rigid_tetra_NA": 161,
+      "old_fixed50_native_observed_passes": 4,
+      "old_fixed50_denominator": 50,
+      "new_native_trials": 0,
+      "code_regressions_passed": 363
+    },
+    "cohorts": [
+      [
+        "首批开发",
+        "200",
+        "9 → 69",
+        "61"
+      ],
+      [
+        "补充开发",
+        "200",
+        "1 → 79",
+        "78"
+      ],
+      [
+        "追加开发",
+        "140",
+        "0 → 53",
+        "53"
+      ]
+    ],
+    "failures": [
+      {
+        "count": 187,
+        "reason": "物理字段或处理方式未确定",
+        "explanation": "材质、密度、内部结构或软体表示仍未补齐；包括源中未写明，以及当前提取与agent上下文不充分的情况。影响范围待复验。"
+      },
+      {
+        "count": 72,
+        "reason": "几何或实体计算失败",
+        "explanation": "开口表面、面朝向矛盾、非正体积或无效实体等。多数发生在四面体生成之前，不能都归为TetGen失败。"
+      },
+      {
+        "count": 29,
+        "reason": "超过当前复杂度配置",
+        "explanation": "超过128组件或32关节上限。例如一个键盘有291组件、67关节；属于当前配置限制。"
+      },
+      {
+        "count": 31,
+        "reason": "缺少可接续的完整字段记录",
+        "explanation": "保留了旧流程终态和修复历史，但没有可直接使用的完整字段记录，未通过清空历史强行重跑。"
+      },
+      {
+        "count": 20,
+        "reason": "其他待处理项",
+        "explanation": "结构或壁厚处理未定5件；来源或字段接续问题13件；修复额度耗尽1件；其他复核1件。"
+      }
+    ],
+    "repairs": [
+      {
+        "problem": "导出处理破坏原本闭合的网格",
+        "method": "保留原网格索引，只做精确坐标合并和严格零面积清理；真正的开口继续留待处理。",
+        "status": "通用修复已回归验证"
+      },
+      {
+        "problem": "各部件单独通过，整件质量分布仍可能错误",
+        "method": "按共同材料域处理全部组件，联合计算质量、重心和惯量；用硬部件几何与软体单元一起复核。",
+        "status": "31件既有软体父资产复核通过"
+      },
+      {
+        "problem": "有效闭合小块接触后，合在一起难以生成网格",
+        "method": "将原有正闭合实体分别四面体化，再还原到各自坐标；保留原孔洞和材料分区。",
+        "status": "1件原失败冰箱因果复验通过"
+      },
+      {
+        "problem": "曲面离散误差被错误地要求完全为零",
+        "method": "分片守恒与同一原导出边界比较，解析几何与离散边界仍分别受原误差门约束。",
+        "status": "1件原失败风扇因果复验通过"
+      },
+      {
+        "problem": "同一个失败换名字重跑，或中断后重复计算",
+        "method": "失败必须有具体查因和改动才可复验；核对原进程和回执，恢复已完成结果；分段派发并收齐在途作业。",
+        "status": "44件重入检查无新增物理调用"
+      },
+      {
+        "problem": "逐件补参经验难以复用",
+        "method": "把经核对的经验整理为程序规则和明确的工程材料模板，同时保留作者材质、软要求及未知项。",
+        "status": "已用于本轮物性包；不声称实物测量"
+      }
+    ],
+    "deferred_issue": {
+      "status": "已记录，按用户要求下次修改",
+      "title": "模型信息读取与补参agent上下文之间存在缺口",
+      "description": "底层已加载SDK模型，但补参agent只收到少量组件摘要，缺少源码全文、作者惯量、完整装配上下文及网格内容。因此，部分未补齐字段不能直接归因于原始模型缺信息。",
+      "next": "下次先逐字段核对“源模型 → 提取记录 → 实际agent请求”，补足必要证据，再用固定旧失败资产做对照复验，报告合格数和成本变化。",
+      "implemented": false
+    },
+    "cost": {
+      "foreground_hours": 4.9,
+      "source_load_attempts": 431,
+      "CAD_asset_attempts": 320,
+      "tetra_generation_attempts": 46,
+      "genuine_provider_calls": 11,
+      "new_native_trials": 0,
+      "code_regressions_passed": 363,
+      "definition": "CAD/Tet次数包括失败、复验、通用试件和审计；不与资产数相加。程序回归数不计作合格资产数。金额未测量。"
+    },
+    "qualification": "明确未测量的工程物性及适用网格参考；尚未证明整件仿真稳定、连续自动生产或机器人训练资格。",
+    "evidence": [
+      {
+        "file": "ALL_RECEIVED_540_STATUS.json",
+        "sha256": "85485a1379b9de6864aa82e13b2c2915743631668d28360a3d71de3a67ee748b"
+      },
+      {
+        "file": "DATASET_INDEX.json",
+        "sha256": "a31b846466d591a32ecfb122c9cce810de738f6794626076eb41399809a04f8a"
+      },
+      {
+        "file": "CURATED_PROPERTY_TETRA_200_INDEX.json",
+        "sha256": "0dc9305e0afe99a8bd2ddbdec557f4193c98d7bf2719a61f9da94876d9eeacd6"
+      },
+      {
+        "file": "CASEBOOK_STAGE_CLOSEOUT.json",
+        "sha256": "5a5482ff23db9853ad0eebb81a3c22978de922ff858c5381206d3ac01e915061"
+      },
+      {
+        "file": "AUTOMATION_EXPERIENCE_AND_CHANGES.json",
+        "sha256": "5dc5264c049a42dbae9a8d68016b8a16fa4db16377800be95b64427734baacd9"
+      },
+      {
+        "file": "DEFERRED_MODEL_INFORMATION_PIPELINE_ISSUE.json",
+        "sha256": "ecc67d8a1a33cb1151548f12dd61f7932bf7bd59a1f58e25c678950cafd8b935"
       }
     ]
   }

@@ -163,6 +163,15 @@ def generate():
         'date','title','summary','bottleneck_title','bottleneck_summary','bottleneck_verdict',
         'decision','value_answer','boundary','conclusion'
     ]})
+    asset = DATA['asset_experience_update']
+    replacements.update({'asset_date':e(asset['date']), 'asset_title':e(asset['title']), 'asset_summary':e(asset['summary'])})
+    replacements['asset_metrics'] = ''.join(f'<article><span>{e(v["label"])}</span><strong>{e(v["value"])}</strong><p>{e(v["description"])}</p></article>' for v in asset['metrics'])
+    replacements['asset_cohort_rows'] = ''.join('<tr>'+''.join('<td>'+e(v)+'</td>' for v in row)+'</tr>' for row in asset['cohorts'])
+    replacements['asset_failure_rows'] = ''.join(f'<tr><td><strong>{e(v["count"])}</strong></td><th scope="row">{e(v["reason"])}</th><td>{e(v["explanation"])}</td></tr>' for v in asset['failures'])
+    replacements['asset_repair_rows'] = ''.join(f'<tr><th scope="row">{e(v["problem"])}</th><td>{e(v["method"])}</td><td>{e(v["status"])}</td></tr>' for v in asset['repairs'])
+    replacements['asset_deferred_description'] = e(asset['deferred_issue']['description'])
+    replacements['asset_deferred_next'] = e(asset['deferred_issue']['next'])
+    replacements['asset_cost'] = '前台活跃工程约4.90小时；431次来源/SDK加载、320次CAD资产作业、46次新Tet生成、11次真实补参agent调用；新增原生仿真测试0次。失败、试件、复验和审计均计入。'
     replacements.update(weekly_replacements())
     replacements.update(weekly_replacements('current_update', 'current'))
     replacements.update(related_work_replacements())
@@ -186,6 +195,7 @@ def generate():
         raise ValueError('Unresolved template token')
     (OUT/'index.html').write_text(template)
     (OUT/'evidence/snapshot.json').write_text(json.dumps(DATA, ensure_ascii=False, indent=2)+'\n')
+    (OUT/'evidence/asset-physics-20261204-summary.json').write_text(json.dumps(DATA['asset_experience_update'], ensure_ascii=False, indent=2)+'\n')
     (OUT/'.nojekyll').write_text('')
 
 def prepare_assets():
