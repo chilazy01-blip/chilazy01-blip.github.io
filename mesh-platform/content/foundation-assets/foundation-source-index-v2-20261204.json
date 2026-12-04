@@ -1,0 +1,330 @@
+{
+  "date": "2026-12-04",
+  "sources": [
+    {
+      "id": "C1",
+      "title": "CGAL 总体设计与线程约束",
+      "url": "https://doc.cgal.org/latest/Manual/preliminaries.html"
+    },
+    {
+      "id": "C2",
+      "title": "CGAL 几何 Kernel",
+      "url": "https://doc.cgal.org/latest/Kernel_23/index.html"
+    },
+    {
+      "id": "C3",
+      "title": "CGAL EPICK",
+      "url": "https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Exact__predicates__inexact__constructions__kernel.html"
+    },
+    {
+      "id": "C4",
+      "title": "CGAL EPECK",
+      "url": "https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Exact__predicates__exact__constructions__kernel.html"
+    },
+    {
+      "id": "C5",
+      "title": "CGAL Surface_mesh",
+      "url": "https://doc.cgal.org/latest/Surface_mesh/index.html"
+    },
+    {
+      "id": "C6",
+      "title": "CGAL AABB tree",
+      "url": "https://doc.cgal.org/latest/AABB_tree/index.html"
+    },
+    {
+      "id": "C7",
+      "title": "CGAL Spatial searching",
+      "url": "https://doc.cgal.org/latest/Spatial_searching/index.html"
+    },
+    {
+      "id": "C8",
+      "title": "CGAL intersection 返回类型",
+      "url": "https://doc.cgal.org/latest/Kernel_23/group__intersection__linear__grp.html"
+    },
+    {
+      "id": "C9",
+      "title": "CGAL 三维三角剖分数据结构",
+      "url": "https://doc.cgal.org/latest/TDS_3/index.html"
+    },
+    {
+      "id": "C10",
+      "title": "CGAL 逐包许可说明",
+      "url": "https://www.cgal.org/license.html"
+    },
+    {
+      "id": "C11",
+      "title": "CGAL Surface_mesh 固定头文件",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Surface_mesh/include/CGAL/Surface_mesh/Surface_mesh.h"
+    },
+    {
+      "id": "C12",
+      "title": "CGAL EPICK 固定头文件",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Kernel_23/include/CGAL/Exact_predicates_inexact_constructions_kernel.h"
+    },
+    {
+      "id": "C13",
+      "title": "CGAL AABB_tree 固定头文件",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/AABB_tree/include/CGAL/AABB_tree.h"
+    },
+    {
+      "id": "C14",
+      "title": "CGAL Spatial_searching 固定头文件",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Spatial_searching/include/CGAL/Kd_tree.h"
+    },
+    {
+      "id": "G1",
+      "title": "Geogram 架构与模块",
+      "url": "https://brunolevy.github.io/geogram/index.html"
+    },
+    {
+      "id": "G2",
+      "title": "Geogram Mesh 数据结构说明",
+      "url": "https://github.com/BrunoLevy/geogram/wiki/Mesh"
+    },
+    {
+      "id": "G3",
+      "title": "Geogram Mesh 结构",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/mesh/mesh.h"
+    },
+    {
+      "id": "G4",
+      "title": "Geogram 属性系统",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/attributes.h"
+    },
+    {
+      "id": "G5",
+      "title": "Geogram 鲁棒谓词与 SOS",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/numerics/predicates.h"
+    },
+    {
+      "id": "G6",
+      "title": "Geogram 运行时与 parallel_for",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/process.h"
+    },
+    {
+      "id": "G7",
+      "title": "Geogram AABB 数据与重排策略",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/mesh/mesh_AABB.h"
+    },
+    {
+      "id": "G8",
+      "title": "Geogram 网格修复接口",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/mesh/mesh_repair.h"
+    },
+    {
+      "id": "G9",
+      "title": "Geogram 文件接口",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/mesh/mesh_io.h"
+    },
+    {
+      "id": "G10",
+      "title": "Geogram 固定版本许可",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/LICENSE"
+    },
+    {
+      "id": "O1",
+      "title": "OCCT 8.0.2 模块总览",
+      "url": "https://occt3d.com/dev/doc/overview/html/index.html"
+    },
+    {
+      "id": "O2",
+      "title": "OCCT Modeling Data",
+      "url": "https://occt3d.com/dev/doc/overview/html/occt_user_guides__modeling_data.html"
+    },
+    {
+      "id": "O3",
+      "title": "OCCT Shape Healing",
+      "url": "https://occt3d.com/dev/doc/overview/html/occt_user_guides__shape_healing.html"
+    },
+    {
+      "id": "O4",
+      "title": "OCCT 表面三角化说明",
+      "url": "https://occt3d.com/dev/doc/overview/html/occt_user_guides__mesh.html"
+    },
+    {
+      "id": "O5",
+      "title": "OCCT STEP 读入",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/DataExchange/TKDESTEP/STEPControl/STEPControl_Reader.hxx"
+    },
+    {
+      "id": "O6",
+      "title": "OCCT XDE 语义读入",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/DataExchange/TKDESTEP/STEPCAFControl/STEPCAFControl_Reader.hxx"
+    },
+    {
+      "id": "O7",
+      "title": "OCCT BRepMesh 表面三角化",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKMesh/BRepMesh/BRepMesh_IncrementalMesh.hxx"
+    },
+    {
+      "id": "O8",
+      "title": "OCCT BRepMesh 参数",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKMesh/IMeshTools/IMeshTools_Parameters.hxx"
+    },
+    {
+      "id": "O9",
+      "title": "OCCT 三角化存储",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKMath/Poly/Poly_Triangulation.hxx"
+    },
+    {
+      "id": "O10",
+      "title": "OCCT 几何与网格关联访问",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingData/TKBRep/BRep/BRep_Tool.hxx"
+    },
+    {
+      "id": "O11",
+      "title": "OCCT CAD 修复",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKShHealing/ShapeFix/ShapeFix_Shape.hxx"
+    },
+    {
+      "id": "O12",
+      "title": "OCCT CAD 有效性检查",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepCheck/BRepCheck_Analyzer.hxx"
+    },
+    {
+      "id": "O13",
+      "title": "OCCT 裁剪面分类",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepClass/BRepClass_FaceClassifier.hxx"
+    },
+    {
+      "id": "O14",
+      "title": "OCCT 面到形状最近距离",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.hxx"
+    },
+    {
+      "id": "O15",
+      "title": "OCCT 曲面投影",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKGeomAlgo/GeomAPI/GeomAPI_ProjectPointOnSurf.hxx"
+    },
+    {
+      "id": "O16",
+      "title": "OCCT TopoDS 对象共享与朝向",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingData/TKBRep/TopoDS/TopoDS_Shape.hxx"
+    },
+    {
+      "id": "O17",
+      "title": "OCCT 并行执行",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKernel/OSD/OSD_Parallel.hxx"
+    },
+    {
+      "id": "O18",
+      "title": "OCCT 内存分配",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKernel/NCollection/NCollection_BaseAllocator.hxx"
+    },
+    {
+      "id": "O19",
+      "title": "OCCT 修复重替换映射",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKShHealing/ShapeBuild/ShapeBuild_ReShape.hxx"
+    },
+    {
+      "id": "O20",
+      "title": "OCCT LGPL 文本",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/LICENSE_LGPL_21.txt"
+    },
+    {
+      "id": "O21",
+      "title": "OCCT 附加例外",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/OCCT_LGPL_EXCEPTION.txt"
+    },
+    {
+      "id": "S1",
+      "title": "SMLib USD BRep 1.0.2 功能与示例",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/README.md"
+    },
+    {
+      "id": "S2",
+      "title": "SMLib USD BRep 1.0.2 许可证",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/LICENSE"
+    },
+    {
+      "id": "S3",
+      "title": "SMLib USD BRep 已知问题",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/KNOWN_ISSUES.md"
+    },
+    {
+      "id": "S4",
+      "title": "SMLib SMLib Context",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/inc/SmContext.h"
+    },
+    {
+      "id": "S5",
+      "title": "SMLib SMLib 内存管理",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/inc/SmMemory.h"
+    },
+    {
+      "id": "S6",
+      "title": "SMLib SMLib BRep",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/inc/SmBrep.h"
+    },
+    {
+      "id": "S7",
+      "title": "SMLib SMLib Face",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/inc/SmFace.h"
+    },
+    {
+      "id": "S8",
+      "title": "SMLib SMLib Edgeuse",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/inc/SmEdgeuse.h"
+    },
+    {
+      "id": "S9",
+      "title": "SMLib 高层公共类型",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiTypes.h"
+    },
+    {
+      "id": "S10",
+      "title": "SMLib 高层 C++ 函数接口 通用入口",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiGeneral.h"
+    },
+    {
+      "id": "S11",
+      "title": "SMLib 高层 C++ 函数接口 几何查询",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiQueries.h"
+    },
+    {
+      "id": "S12",
+      "title": "SMLib 高层 C++ 函数接口 修复",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiHeal.h"
+    },
+    {
+      "id": "S13",
+      "title": "SMLib 高层 C++ 函数接口 导入导出",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiImportExport.h"
+    },
+    {
+      "id": "S14",
+      "title": "SMLib 高层 C++ 函数接口 Tessellation 参数",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiTessellationParams.h"
+    },
+    {
+      "id": "S15",
+      "title": "SMLib SMLib 线程局部存储",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/inc/SmThreadLocalStorage.h"
+    },
+    {
+      "id": "S16",
+      "title": "SMLib USD BRep 构建要求",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/BUILDING.md"
+    },
+    {
+      "id": "G11",
+      "title": "Geogram AABB 初始化实现",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/mesh/mesh_AABB.cpp"
+    },
+    {
+      "id": "S17",
+      "title": "SMLib 高层 BRep 与三角化接口",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiBrep.h"
+    },
+    {
+      "id": "S19",
+      "title": "USD BRep OCCT BRep 格式转换说明",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/tools/occt_to_usd/README.md"
+    },
+    {
+      "id": "S18",
+      "title": "SMLib 官方并发约束说明",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/.agents/operations/concurrency.md"
+    }
+  ]
+}

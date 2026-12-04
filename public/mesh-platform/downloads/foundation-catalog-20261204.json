@@ -1,0 +1,2490 @@
+{
+  "schema_version": "0.1-draft",
+  "date": "2026-12-04",
+  "scope": "P1/P2/P3/P6 基础层公共合同",
+  "data": [
+    {
+      "id": "D01",
+      "name": "引用 标识与视图租约",
+      "layer": "跨层",
+      "priority": "A",
+      "meaning": "用可检查的身份引用对象，避免把数组下标或后端指针当作长期身份。",
+      "fields": [
+        {
+          "name": "GeometryRef",
+          "type": "record",
+          "meaning": "model_id、geometry_revision、backend_id"
+        },
+        {
+          "name": "GeometryEntityRef",
+          "type": "record",
+          "meaning": "GeometryRef、entity_id、kind；公共 kind 为 vertex/edge/loop/face/shell/solid/assembly/unknown，保留 backend_kind"
+        },
+        {
+          "name": "MeshRef / CandidateRef",
+          "type": "record",
+          "meaning": "mesh_id、mesh_revision；候选另有 candidate_id、base_revision、state"
+        },
+        {
+          "name": "EntityId",
+          "type": "typed integer or UUID",
+          "meaning": "实体域和稳定标识；编码待定，删除后不静默复用"
+        },
+        {
+          "name": "IndexRef / OctreeRef",
+          "type": "record",
+          "meaning": "对象 ID、版本、输入对象版本；索引另带 layout_revision"
+        },
+        {
+          "name": "ViewToken",
+          "type": "record",
+          "meaning": "owner_ref、layout_revision、lease_id、access_mode、有效期或释放状态"
+        }
+      ],
+      "rules": [
+        "实体 ID 在模型和版本范围内解释；修复后的对应关系另用 D13 表达。",
+        "视图引用保持有效期间，拥有者不得重排或释放底层数组；编辑从独立候选工作区开始。",
+        "版本保留到持有者释放及留存政策允许回收为止；仍被活动引用或视图占用的版本不能清除。"
+      ],
+      "producers": "各层资源注册与存储服务",
+      "consumers": "所有接口",
+      "sources": [
+        "O16",
+        "G3",
+        "C5"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D02",
+      "name": "单位 坐标系与数值政策",
+      "layer": "跨层",
+      "priority": "A",
+      "meaning": "规定数字的物理含义与各类误差，防止毫米和米或 UV 与长度混用。",
+      "fields": [
+        {
+          "name": "UnitFrame",
+          "type": "record",
+          "meaning": "length_unit、source_unit、source_to_world[4,4]、handedness"
+        },
+        {
+          "name": "TolerancePolicy",
+          "type": "record",
+          "meaning": "CAD 原生容差引用、repair_max_displacement、linear_deflection、angular_deflection、projection_residual；每项附单位"
+        },
+        {
+          "name": "PrecisionPolicy",
+          "type": "record",
+          "meaning": "predicate_mode、construction_mode、degenerate_policy、SOS_policy、坐标标量类型"
+        }
+      ],
+      "rules": [
+        "不明单位要求显式输入；建议统一内部长度单位，具体单位由团队定稿。",
+        "精确谓词针对传入数值，不能恢复导入前丢失的信息；容差接近与精确零分别表示。"
+      ],
+      "producers": "导入配置与任务配置",
+      "consumers": "L2、L3、L4、各方向算法",
+      "sources": [
+        "C2",
+        "C3",
+        "C4",
+        "O8"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D03",
+      "name": "后端能力说明",
+      "layer": "L1",
+      "priority": "A",
+      "meaning": "让调用者知道某个具体后端和操作能接受什么，不能只用库名推断能力。",
+      "fields": [
+        {
+          "name": "identity",
+          "type": "record",
+          "meaning": "backend_id、库版本、编译配置或摘要"
+        },
+        {
+          "name": "capabilities",
+          "type": "list",
+          "meaning": "支持格式、操作、单元类型、退化策略、精度模式"
+        },
+        {
+          "name": "concurrency",
+          "type": "per-operation enum",
+          "meaning": "process_serial / separate_objects_parallel / shared_read_parallel / internal_parallel，可组合"
+        },
+        {
+          "name": "execution_limits",
+          "type": "record",
+          "meaning": "取消方式、内存软硬限制、超时机制、已验证规模范围"
+        }
+      ],
+      "rules": [
+        "支持声明按操作和构建配置记录，并附验证状态；没有证据时标为未验证。",
+        "默认值不代表所有后端相同，SMLib 通用 API 的并发单位按进程处理。"
+      ],
+      "producers": "后端适配器",
+      "consumers": "L1 执行支持与接口调用者",
+      "sources": [
+        "C1",
+        "G6",
+        "S18"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D04",
+      "name": "任务上下文与运行记录",
+      "layer": "L1",
+      "priority": "A",
+      "meaning": "把一次操作的预算、停止请求和诊断放在同一上下文中。",
+      "fields": [
+        {
+          "name": "JobContext",
+          "type": "record",
+          "meaning": "job_id、线程预算、内存目标及 soft/hard、deadline、seed、NumericPolicy 引用"
+        },
+        {
+          "name": "JobStatus",
+          "type": "record",
+          "meaning": "queued/running/succeeded/partial/failed/cancelled；阶段、可选进度"
+        },
+        {
+          "name": "RunMetrics",
+          "type": "record",
+          "meaning": "开始结束时间、wall_time、峰值内存统计方法、后端版本、输入摘要、取消原因"
+        }
+      ],
+      "rules": [
+        "不知道总工作量时返回未知进度；记录种子不构成逐位确定性承诺。",
+        "L1 提供执行机制和预算；跨算法 DAG、失败后换算法等策略由上层决定。"
+      ],
+      "producers": "L1，由上层创建任务",
+      "consumers": "L2–L4 与调用者",
+      "sources": [
+        "G6",
+        "O17",
+        "O18",
+        "S18"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D05",
+      "name": "统一返回与诊断",
+      "layer": "跨层",
+      "priority": "A",
+      "meaning": "让结果同时说明成功到什么程度、哪些输出有效、问题发生在哪里。",
+      "fields": [
+        {
+          "name": "Result<T>",
+          "type": "record",
+          "meaning": "status、value 或有效输出掩码、diagnostics、input_refs、run_metrics"
+        },
+        {
+          "name": "Diagnostic",
+          "type": "record",
+          "meaning": "平台错误码、severity、message、问题实体、后端原始码、可选建议"
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "meaning": "success / partial / failed / cancelled；无交集或合法的零结果可为 success"
+        }
+      ],
+      "rules": [
+        "平台错误码至少含 InvalidInput、UnsupportedCapability、DegenerateInput、StaleReference、InvalidTopology、NoSolution、ResourceLimit、Cancelled、BackendFailure、ValidationFailed。",
+        "几何内外分类中的 Unknown 属于该查询的结果状态，不能和整个函数的调用失败混为一谈。"
+      ],
+      "producers": "所有服务",
+      "consumers": "所有调用者",
+      "sources": [],
+      "status": "设计草案"
+    },
+    {
+      "id": "D06",
+      "name": "几何模型元数据",
+      "layer": "L3",
+      "priority": "A",
+      "meaning": "标记一个 CAD 模型的来源和尺度，让几何实体能够被追溯。",
+      "fields": [
+        {
+          "name": "identity",
+          "type": "record",
+          "meaning": "GeometryRef、文件摘要、格式、来源名称、后端版本"
+        },
+        {
+          "name": "frame",
+          "type": "D02",
+          "meaning": "单位、变换、包围盒"
+        },
+        {
+          "name": "inventory",
+          "type": "record",
+          "meaning": "体/壳/面/边/顶点数量、支持的几何类型、诊断摘要"
+        }
+      ],
+      "rules": [
+        "原生 CAD 对象留在后端；元数据只暴露稳定引用和可交换字段。",
+        "装配名、颜色和用户边界条件分开保存，不能自动把颜色认作入口出口。"
+      ],
+      "producers": "load_geometry、get_geometry_metadata",
+      "consumers": "各方向算法和用户界面",
+      "sources": [
+        "O5",
+        "O6",
+        "S13"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D07",
+      "name": "CAD 拓扑与使用关系视图",
+      "layer": "L3",
+      "priority": "A",
+      "meaning": "说明哪些实体围成模型，以及同一实体在不同位置怎样被使用。",
+      "fields": [
+        {
+          "name": "entities",
+          "type": "tables",
+          "meaning": "实体 ID、kind、父子或关联关系、原生容差"
+        },
+        {
+          "name": "face_loops",
+          "type": "offset arrays",
+          "meaning": "每个面的有序环；环是外环/内环/未定，附分类状态"
+        },
+        {
+          "name": "edge_uses",
+          "type": "table",
+          "meaning": "use_id、edge_id、face_id、loop_id、顺序、方向、pcurve 引用与参数范围"
+        },
+        {
+          "name": "face_uses",
+          "type": "table",
+          "meaning": "face_id、壳或体使用关系、方向、位置变换；模型无实体时允许为空"
+        }
+      ],
+      "rules": [
+        "保存使用关系，允许同一边在不同面甚至同一面的接缝处多次出现。",
+        "拓扑图允许共享实体，不能把遍历层级误当成每个对象只属于一个父节点的树。"
+      ],
+      "producers": "get_topology",
+      "consumers": "曲线离散、表面和四边形算法",
+      "sources": [
+        "O2",
+        "O10",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D08",
+      "name": "几何求值批次",
+      "layer": "L3",
+      "priority": "A",
+      "meaning": "把曲线参数或曲面 UV 变成位置及需要的导数。",
+      "fields": [
+        {
+          "name": "values",
+          "type": "arrays",
+          "meaning": "xyz[N,3]；曲线 tangent 或曲面 du/dv、normal 按请求返回"
+        },
+        {
+          "name": "per_item_state",
+          "type": "array",
+          "meaning": "参数有效性、裁剪域分类、收敛状态、normal_valid"
+        },
+        {
+          "name": "interpretation",
+          "type": "record",
+          "meaning": "输入实体或使用关系引用、参数、朝向和变换是否已应用"
+        }
+      ],
+      "rules": [
+        "UV 是曲面上的二维地址，不应按米解释。",
+        "奇异点、接缝或退化处法向可无效；返回状态，避免填零冒充有效法向。"
+      ],
+      "producers": "evaluate_face、evaluate_edge",
+      "consumers": "P1、P2、几何约束与后续优化",
+      "sources": [
+        "O2",
+        "O10",
+        "S11"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D09",
+      "name": "最近点与投影结果",
+      "layer": "L2/L3",
+      "priority": "A",
+      "meaning": "明确点落在哪里、距离多少，以及结果在什么对象上有效。",
+      "fields": [
+        {
+          "name": "hit",
+          "type": "arrays",
+          "meaning": "xyz、distance 或 distance_squared 并声明单位、hit_entity"
+        },
+        {
+          "name": "parameters",
+          "type": "arrays",
+          "meaning": "CAD UV/t 或三角形重心坐标；均带有效标志"
+        },
+        {
+          "name": "state",
+          "type": "arrays",
+          "meaning": "收敛/无解/边界/多解策略、残差、输入点索引"
+        }
+      ],
+      "rules": [
+        "CAD 裁剪面、无限或扩展支撑面、有限边段、三角表面、离散顶点是不同目标。",
+        "默认返回一个按政策选取的解；请求所有候选时仅在后端有能力时接受。"
+      ],
+      "producers": "project_on_face、closest_on_edge、nearest_on_surface",
+      "consumers": "曲面约束、优化、距离查询",
+      "sources": [
+        "O13",
+        "O14",
+        "O15",
+        "S11",
+        "C6"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D10",
+      "name": "分类结果",
+      "layer": "L2/L3",
+      "priority": "A",
+      "meaning": "把点相对有效边界的位置和判定条件传给算法。",
+      "fields": [
+        {
+          "name": "classification",
+          "type": "enum array",
+          "meaning": "Inside / Boundary / Outside / Unknown"
+        },
+        {
+          "name": "basis",
+          "type": "record",
+          "meaning": "输入模型版本、二维裁剪域或三维体、闭合性等前提"
+        },
+        {
+          "name": "evidence",
+          "type": "record",
+          "meaning": "原始后端状态、问题实体与不确定原因"
+        }
+      ],
+      "rules": [
+        "开放三角壳不能直接提供可靠体内外判断；先验证前提。",
+        "具体后端枚举按函数语义映射，不能只按枚举名字翻译。"
+      ],
+      "producers": "classify_uv、classify_solid、classify_points",
+      "consumers": "P1/P2/P6",
+      "sources": [
+        "O13",
+        "S11"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D11",
+      "name": "导入报告",
+      "layer": "L3/L4",
+      "priority": "A",
+      "meaning": "说明 CAD 或网格读入是否完整，单位和信息怎样转换。",
+      "fields": [
+        {
+          "name": "steps",
+          "type": "list",
+          "meaning": "读文件、传输、组装等各步状态"
+        },
+        {
+          "name": "conversions",
+          "type": "record",
+          "meaning": "源单位、变换、实体数、单元/属性映射、丢失或不支持的信息"
+        },
+        {
+          "name": "provenance",
+          "type": "record",
+          "meaning": "文件摘要、配置、后端、失败实体或根对象"
+        }
+      ],
+      "rules": [
+        "文件可打开不等于已成功转换出有效模型；报告逐步状态。"
+      ],
+      "producers": "load_geometry、load_mesh",
+      "consumers": "模型提交者和后续检查",
+      "sources": [
+        "O5",
+        "O6",
+        "S13",
+        "G9"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D12",
+      "name": "CAD 检查报告",
+      "layer": "L3",
+      "priority": "A",
+      "meaning": "描述 CAD 的有效性问题，给有限修复和下游输入判断提供依据。",
+      "fields": [
+        {
+          "name": "checks",
+          "type": "list",
+          "meaning": "检查项、执行状态、通过/未通过/未运行"
+        },
+        {
+          "name": "issues",
+          "type": "list",
+          "meaning": "开放边界、无效拓扑、退化、容差等问题及实体 ID"
+        },
+        {
+          "name": "summary",
+          "type": "record",
+          "meaning": "GeometryRef、检查配置、可进入哪条后续路径"
+        }
+      ],
+      "rules": [
+        "这份报告检查 CAD；最终网格质量验收另有条件，不能互相代替。"
+      ],
+      "producers": "inspect_geometry",
+      "consumers": "修复与表面离散调用者",
+      "sources": [
+        "O12",
+        "S1"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D13",
+      "name": "修复报告与实体变更映射",
+      "layer": "L3",
+      "priority": "A",
+      "meaning": "修复后交出新模型，并说明具体改动及旧标签如何追踪。",
+      "fields": [
+        {
+          "name": "before_after",
+          "type": "record",
+          "meaning": "输入和输出 GeometryRef、前后 D12、实际启用修复项"
+        },
+        {
+          "name": "entity_map",
+          "type": "relation table",
+          "meaning": "old_entity → new_entities；支持一对多、多对一、删除、未知"
+        },
+        {
+          "name": "effect",
+          "type": "record",
+          "meaning": "实际变化统计、可验证的位移量或未测得、未修复问题、调用原始状态"
+        }
+      ],
+      "rules": [
+        "原模型保持可用，先深复制或隔离后修复。",
+        "API 返回成功后仍独立检查后置条件；无法证明的变更量不填成零。"
+      ],
+      "producers": "heal_geometry",
+      "consumers": "边界标签迁移与后续离散",
+      "sources": [
+        "O11",
+        "O19",
+        "S3",
+        "S12",
+        "S11"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D14",
+      "name": "CAD 离散报告",
+      "layer": "L3→L4",
+      "priority": "A",
+      "meaning": "说明表面网格由什么参数生成，以及有没有遗漏面。",
+      "fields": [
+        {
+          "name": "inputs",
+          "type": "record",
+          "meaning": "源 GeometryRef、线性与角度误差、相对/绝对误差模式"
+        },
+        {
+          "name": "output",
+          "type": "record",
+          "meaning": "MeshRef、完整/部分状态、失败面列表、CAD 关联覆盖率"
+        },
+        {
+          "name": "checks",
+          "type": "record",
+          "meaning": "接缝、朝向、重复点合并和结构检查结果；几何误差测量方法"
+        }
+      ],
+      "rules": [
+        "CAD 自带三角化是边界离散能力，不能自动等价为满足所有生成算法要求的输入。",
+        "离散参数是控制项，实际误差保证应根据算法契约或测量说明。"
+      ],
+      "producers": "tessellate_boundary",
+      "consumers": "P1/P3 边界准备和可视化",
+      "sources": [
+        "O7",
+        "O8",
+        "O9",
+        "O10",
+        "S14",
+        "S17"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D15",
+      "name": "网格头与顶点坐标",
+      "layer": "L4",
+      "priority": "A",
+      "meaning": "为一份网格保存共同身份、坐标及解释规则。",
+      "fields": [
+        {
+          "name": "MeshHeader",
+          "type": "record",
+          "meaning": "MeshRef、源 GeometryRef、D02、schema_version、维度、索引/标量类型、validation_state 和验收引用"
+        },
+        {
+          "name": "vertices",
+          "type": "arrays",
+          "meaning": "positions[N,3]、vertex_ids[N]；XYZ 分列或交错由视图声明"
+        },
+        {
+          "name": "domains",
+          "type": "record",
+          "meaning": "现有实体域、计数、layout_revision、可用属性列表"
+        }
+      ],
+      "rules": [
+        "公共 ID 与内部位置分开；第一版建议 float64 三维坐标和显式索引类型，最终由规模测试确认。",
+        "登记为只读版本不代表通过所有阶段质量验收；validation_state 标出 imported_unverified、structure_valid 或某阶段 accepted。",
+        "几何变换和坐标修改后，依赖空间位置的索引失效。"
+      ],
+      "producers": "create_mesh、CAD 离散转换",
+      "consumers": "所有网格方向",
+      "sources": [
+        "G3",
+        "C5"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D16",
+      "name": "表面网格视图",
+      "layer": "L4",
+      "priority": "A",
+      "meaning": "用顶点表和面的连接表表达三角形、四边形或允许的多边形。",
+      "fields": [
+        {
+          "name": "face_connectivity",
+          "type": "arrays",
+          "meaning": "face_offsets[F+1]、face_vertices[K]、face_ids[F]、face_kind[F]"
+        },
+        {
+          "name": "edges",
+          "type": "optional arrays",
+          "meaning": "edge_vertices[E,2]、edge_ids；边未物化时声明可推导"
+        },
+        {
+          "name": "lease",
+          "type": "D01",
+          "meaning": "ViewToken、字段范围、只读标志、布局和标量类型"
+        }
+      ],
+      "rules": [
+        "offsets[0]=0、末项=K；face_vertices 是局部顶点数组下标，并非公共 EntityId。",
+        "允许哪些面型与流形条件按能力声明；遇到不支持输入明确诊断。"
+      ],
+      "producers": "read_surface_view",
+      "consumers": "P1/P2/P3/P6、结构检查",
+      "sources": [
+        "G3",
+        "C5"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D17",
+      "name": "半边与边界环视图",
+      "layer": "L4",
+      "priority": "B",
+      "meaning": "让算法直接走到相邻面、同一面的下一条边和边界环。",
+      "fields": [
+        {
+          "name": "halfedges",
+          "type": "arrays",
+          "meaning": "origin、next、prev、twin/opposite、face、edge；缺失值规则明确"
+        },
+        {
+          "name": "entry_points",
+          "type": "arrays",
+          "meaning": "vertex_to_halfedge、face_to_halfedge、boundary_loops"
+        },
+        {
+          "name": "constraints",
+          "type": "record",
+          "meaning": "支持的流形和朝向条件、边界标志、来源版本和租约"
+        }
+      ],
+      "rules": [
+        "按本文例子，每条流形边对应两个方向；边界有专门半边或明确空面规则。",
+        "非流形边可超出简单 twin 表达；第一版拒绝或另提供径向邻接视图，不能丢弃多余面。"
+      ],
+      "producers": "build_halfedge_view",
+      "consumers": "P2、表面局部编辑",
+      "sources": [
+        "C5",
+        "C11"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D18",
+      "name": "四面体体网格视图",
+      "layer": "L4",
+      "priority": "A",
+      "meaning": "保存体单元内部连接，供四面体算法交换与后续质量检查使用。",
+      "fields": [
+        {
+          "name": "cells",
+          "type": "arrays",
+          "meaning": "tet_vertices[T,4]、cell_ids[T]、region_id[T]"
+        },
+        {
+          "name": "adjacency",
+          "type": "arrays or derivation",
+          "meaning": "neighbors[T,4]；局部面 i 对顶点 i，边界用显式无邻居标记"
+        },
+        {
+          "name": "boundary",
+          "type": "mapping",
+          "meaning": "局部面到边界面/区域交界的映射、来源版本及租约"
+        }
+      ],
+      "rules": [
+        "规定顶点顺序和有向体积符号约定；邻居共享面的顶点及朝向必须一致。",
+        "结构支持四面体的读写，并不表示基础层负责四面体生成算法。"
+      ],
+      "producers": "create_mesh、read_tet_view",
+      "consumers": "P3 与检查模块",
+      "sources": [
+        "C9",
+        "G3"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D19",
+      "name": "一般多面体交换视图",
+      "layer": "L4",
+      "priority": "B",
+      "meaning": "供 P6 切割后交换具有任意面数的单元。",
+      "fields": [
+        {
+          "name": "faces",
+          "type": "offset arrays",
+          "meaning": "face_offsets、face_vertices，有序顶点环"
+        },
+        {
+          "name": "cells",
+          "type": "offset arrays",
+          "meaning": "cell_offsets、cell_faces；每项为 face_id 与 orientation"
+        },
+        {
+          "name": "labels",
+          "type": "arrays",
+          "meaning": "cell_ids、region_id、boundary_sets；坐标引用 D15"
+        },
+        {
+          "name": "support_conditions",
+          "type": "record",
+          "meaning": "首版约定平面面、每面单个简单顶点环；孔面、曲面及复杂壳另明确拆分或拒绝政策"
+        }
+      ],
+      "rules": [
+        "共享面按方向被不同单元使用；用独立方向字段避免把编号 0 的正负混淆。",
+        "这是拟议交换格式；主存储支持与转换成本需和 P6 最小样例验证，不能由“任意面数”推断支持所有非凸或带洞拓扑。"
+      ],
+      "producers": "P6 转换输出、L4 适配",
+      "consumers": "P6 与网格导出",
+      "sources": [
+        "G3"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D20",
+      "name": "属性定义与属性值",
+      "layer": "L4",
+      "priority": "A",
+      "meaning": "把标签、物理量和临时字段挂到明确的实体域。",
+      "fields": [
+        {
+          "name": "AttributeSchema",
+          "type": "record",
+          "meaning": "name、domain、dtype、components、default、unit、missing_policy"
+        },
+        {
+          "name": "values",
+          "type": "typed arrays",
+          "meaning": "长度与实体域匹配；稀疏/稠密形式和 ID 或下标解释明确"
+        },
+        {
+          "name": "propagation",
+          "type": "policy",
+          "meaning": "新增、删除、拆分、合并和重排时的继承或重建规则"
+        }
+      ],
+      "rules": [
+        "corner 是某个面上的局部顶点使用，可保存同一几何点在两侧不同的 UV。",
+        "临时算法字段与最终应保留属性分别标记；丢失属性必须进入报告。"
+      ],
+      "producers": "define_attribute、set_attribute、编辑流程",
+      "consumers": "各方向算法和导出",
+      "sources": [
+        "G4",
+        "C5"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D21",
+      "name": "边界组与区域实体集",
+      "layer": "L4",
+      "priority": "A",
+      "meaning": "表达哪些面属于入口、哪些单元属于某个区域。",
+      "fields": [
+        {
+          "name": "EntitySet",
+          "type": "record",
+          "meaning": "set_id、name、domain、成员 EntityId、语义类型"
+        },
+        {
+          "name": "boundary_region",
+          "type": "record",
+          "meaning": "region_id、边界或材料标签、来源及是否由用户确认"
+        }
+      ],
+      "rules": [
+        "标签以稳定 ID 挂接；修改后无法追踪时标为未解析。",
+        "CAD 名称/颜色可保留为来源属性，业务边界语义另经映射确认。"
+      ],
+      "producers": "create_entity_set、导入映射",
+      "consumers": "各方向算法和求解器导出",
+      "sources": [
+        "G4",
+        "O6"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D22",
+      "name": "网格与 CAD 关联",
+      "layer": "L3/L4",
+      "priority": "A",
+      "meaning": "记录离散点、边、面来自哪个 CAD 实体，使约束和回投影有据可查。",
+      "fields": [
+        {
+          "name": "association",
+          "type": "table",
+          "meaning": "mesh_entity_id/domain → GeometryEntityRef，支持关联为空或多值"
+        },
+        {
+          "name": "parameters",
+          "type": "optional arrays",
+          "meaning": "面 corner/use 上的 UV、边参数 t、投影残差"
+        },
+        {
+          "name": "validity",
+          "type": "record",
+          "meaning": "source_geometry_revision、关联状态、来源与重建需求"
+        }
+      ],
+      "rules": [
+        "接缝允许一个空间顶点有多个面局部 UV；不强行压成一个全局 UV。",
+        "修复改变 CAD 或拓扑编辑新增实体时，必须迁移或重新建立关联。"
+      ],
+      "producers": "CAD 离散转换、set_geometry_association",
+      "consumers": "P1/P2、优化和边界跟踪",
+      "sources": [
+        "O10",
+        "S14",
+        "G4"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D23",
+      "name": "编辑补丁与变更集",
+      "layer": "L4",
+      "priority": "A",
+      "meaning": "让网格修改可检查、可追踪，并定位需要重建的派生结构。",
+      "fields": [
+        {
+          "name": "EditPatch",
+          "type": "record",
+          "meaning": "新增/删除实体、坐标和连接变化、属性与实体集更新"
+        },
+        {
+          "name": "ChangeSet",
+          "type": "record",
+          "meaning": "输入和候选版本、ID 分配/映射、改动实体、未解析关联"
+        },
+        {
+          "name": "invalidation",
+          "type": "list",
+          "meaning": "失效的半边、邻接、包围盒、空间索引、八叉树关联与视图"
+        }
+      ],
+      "rules": [
+        "已发布版本只读；初版可复制整个候选，后续再评估分块写时复制。",
+        "修改某属性是否影响空间索引由其依赖决定；坐标和连接变化必检查相关索引。"
+      ],
+      "producers": "apply_patch、set_attribute 等候选操作",
+      "consumers": "结构检查、发布和后续算法",
+      "sources": [],
+      "status": "设计草案"
+    },
+    {
+      "id": "D24",
+      "name": "空间索引与命中列表",
+      "layer": "L2",
+      "priority": "A",
+      "meaning": "快速筛出附近对象或计算最近点，同时知道索引是否过期。",
+      "fields": [
+        {
+          "name": "IndexDescriptor",
+          "type": "record",
+          "meaning": "IndexRef、source_ref/revision、layout_revision、primitive_kind、build_policy"
+        },
+        {
+          "name": "QueryHits",
+          "type": "arrays",
+          "meaning": "图元 EntityId、可选距离/最近点/重心坐标、输入查询分组 offsets"
+        },
+        {
+          "name": "validity",
+          "type": "record",
+          "meaning": "坐标/连接依赖、支持查询类型、空输入与退化策略"
+        }
+      ],
+      "rules": [
+        "AABB 盒命中是候选；需要真实几何相交时再调用窄阶段判断。",
+        "KD 点搜索与三角表面最近点分别提供；第一版源数据变化后重建索引。"
+      ],
+      "producers": "build_spatial_index 与查询",
+      "consumers": "P1/P2/P6、距离和求交",
+      "sources": [
+        "C6",
+        "C7",
+        "G7",
+        "G11"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D25",
+      "name": "共享八叉树与三角形关联",
+      "layer": "L4，查询可复用 L2",
+      "priority": "B",
+      "meaning": "为 P6 保存空间分层、邻居和叶子相关的三角形，细分策略由调用者决定。",
+      "fields": [
+        {
+          "name": "tree",
+          "type": "record",
+          "meaning": "OctreeRef、根包围盒、单位、最大深度、最小尺度、编码策略"
+        },
+        {
+          "name": "nodes",
+          "type": "tables",
+          "meaning": "node_id、parent、children[8] 或可推导关系、level、cell_coordinates、leaf 标志"
+        },
+        {
+          "name": "neighbors",
+          "type": "policy/result",
+          "meaning": "face/edge/corner 邻居、同层/跨层关系、是否执行平衡"
+        },
+        {
+          "name": "leaf_triangles",
+          "type": "offset arrays",
+          "meaning": "leaf_id → triangle EntityId 列表；含源表面版本、候选或精确盒交标志"
+        }
+      ],
+      "rules": [
+        "根域外查询明确返回 Outside；边界归属采用统一半开或显式边界规则。",
+        "完整动态更新、粗化和平衡策略另分优先级；三角形关联不等于生成切割多面体。"
+      ],
+      "producers": "树结构操作、attach_triangles",
+      "consumers": "P6 转换算法",
+      "sources": [
+        "M1"
+      ],
+      "status": "设计草案"
+    },
+    {
+      "id": "D26",
+      "name": "结构验收 发布凭据与导出报告",
+      "layer": "L4",
+      "priority": "A",
+      "meaning": "说明候选满足哪些条件，以及导出保留或丢失了什么。",
+      "fields": [
+        {
+          "name": "StructureReport",
+          "type": "record",
+          "meaning": "索引范围、有限坐标、连接、邻接、属性、关联等逐项结果"
+        },
+        {
+          "name": "AcceptanceRecord",
+          "type": "record",
+          "meaning": "准确候选引用、检查器版本、配置、结果、输入摘要、时间"
+        },
+        {
+          "name": "ExportReport",
+          "type": "record",
+          "meaning": "格式版本、路径/字节摘要、实体数、单位变换、属性/单元损失"
+        }
+      ],
+      "rules": [
+        "基础层结构检查和上层几何误差/单元质量验收分开记录；发布只接受绑定准确候选的有效凭据。",
+        "导出格式能力预先声明；不能悄悄将不支持单元降阶或删除标签。"
+      ],
+      "producers": "validate_mesh_structure、约定验证器、export_mesh",
+      "consumers": "发布者、后续算法与模型接收方",
+      "sources": [],
+      "status": "设计草案"
+    },
+    {
+      "id": "D27",
+      "name": "谓词与三角形交集结果",
+      "layer": "L2",
+      "priority": "A",
+      "meaning": "把几何关系判定与计算出的交集几何明确区分。",
+      "fields": [
+        {
+          "name": "PredicateBatch",
+          "type": "arrays",
+          "meaning": "Negative/Zero/Positive，输入批次对应关系和真实零/扰动政策"
+        },
+        {
+          "name": "TriangleIntersection",
+          "type": "tagged union",
+          "meaning": "Empty、Point、Segment、Polygon；各带有序几何及来源特征"
+        },
+        {
+          "name": "numeric_state",
+          "type": "record",
+          "meaning": "输入/构造精度、误差或残差状态、退化输入诊断"
+        }
+      ],
+      "rules": [
+        "相交布尔值不足以支撑切割；共面交集需要可表达多边形。",
+        "零面积三角形默认诊断，降维求交作为显式策略。"
+      ],
+      "producers": "谓词与 intersect_triangles",
+      "consumers": "P1/P3/P6 与验证",
+      "sources": [
+        "C3",
+        "C4",
+        "C8",
+        "G5"
+      ],
+      "status": "设计草案"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "L1-01",
+      "group": "L1",
+      "name": "get_backend_capabilities",
+      "priority": "A",
+      "purpose": "查询具体后端能做什么。",
+      "signature": "(backend_id) → Result<BackendCapabilities>",
+      "inputs": "后端标识及可选操作筛选。",
+      "outputs": "D03，包括版本、格式、精度、并发和取消能力。",
+      "callers": "所有调用者",
+      "backend": "各适配器登记并附验证记录；参考 Geogram Process、OCCT 支持设施、SMLib context。",
+      "effects": "只读；配置更新生成新的能力版本。",
+      "failures": "未知后端或未支持操作明确返回。",
+      "acceptance": "同一环境查询结果与实际支持格式/并发配置一致。",
+      "data_ids": [
+        "D03",
+        "D05"
+      ],
+      "sources": [
+        "G6",
+        "O17",
+        "S18"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L1-02",
+      "group": "L1",
+      "name": "create_job",
+      "priority": "A",
+      "purpose": "给一次操作建立预算与运行上下文。",
+      "signature": "(JobConfig) → Result<JobContext>",
+      "inputs": "线程预算、内存目标 soft/hard、deadline、seed、数值政策。",
+      "outputs": "D04，初始为 queued。",
+      "callers": "上层执行器、验证脚本",
+      "backend": "平台薄层；库内部线程预算分别适配。",
+      "effects": "分配任务和必要资源；不创建完整算法 DAG。",
+      "failures": "非法预算、资源不足；未支持硬限制时拒绝或按明确选项降为软限制。",
+      "acceptance": "线程上限可观测，记录所用政策；非法配置被拒绝。",
+      "data_ids": [
+        "D02",
+        "D04",
+        "D05"
+      ],
+      "sources": [
+        "G6",
+        "O17",
+        "S18"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L1-03",
+      "group": "L1",
+      "name": "get_job_status",
+      "priority": "A",
+      "purpose": "读取阶段与完成状态。",
+      "signature": "(job) → Result<JobStatus>",
+      "inputs": "有效任务引用。",
+      "outputs": "阶段、可选进度、状态与统计。",
+      "callers": "调用者、界面",
+      "backend": "平台记录后端回调；无回调时仅报告已知阶段。",
+      "effects": "只读。",
+      "failures": "StaleReference；进度未知时值为 null。",
+      "acceptance": "运行、成功、失败和取消状态转换可复现。",
+      "data_ids": [
+        "D04",
+        "D05"
+      ],
+      "sources": [],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L1-04",
+      "group": "L1",
+      "name": "request_cancel",
+      "priority": "A",
+      "purpose": "请求尽快停止工作并回收候选资源。",
+      "signature": "(job, CancelPolicy) → Result<CancelAcknowledgement>",
+      "inputs": "任务引用，graceful 或 worker_termination 能力范围内的政策。",
+      "outputs": "已受理/已结束/不支持；实际终态从 get_job_status 取得。",
+      "callers": "上层执行器",
+      "backend": "协作取消；必要时使用已隔离 worker。",
+      "effects": "请求可异步完成；被终止的工作区结果不能发布。",
+      "failures": "不支持进程内强取消；取消不等于已经清理完毕。",
+      "acceptance": "长任务可在声明的检查点退出，输入版本仍可用。",
+      "data_ids": [
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "sources": [
+        "S18"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L1-05",
+      "group": "L1",
+      "name": "get_diagnostics",
+      "priority": "A",
+      "purpose": "取得可定位错误与资源记录。",
+      "signature": "(job, cursor) → Result<DiagnosticPage>",
+      "inputs": "任务引用、分页游标。",
+      "outputs": "D05 与 D04 的运行记录。",
+      "callers": "脚本、界面、后续诊断",
+      "backend": "平台日志聚合，保留后端错误码。",
+      "effects": "只读，分页不改变模型。",
+      "failures": "未知任务或无效游标；空列表为合法结果。",
+      "acceptance": "失败记录包含问题对象和后端码，不暴露失效指针。",
+      "data_ids": [
+        "D04",
+        "D05"
+      ],
+      "sources": [],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L1-06",
+      "group": "L1",
+      "name": "release",
+      "priority": "A",
+      "purpose": "结束一个引用或数组视图的持有。",
+      "signature": "(ref_or_ViewToken) → Result<ReleaseStatus>",
+      "inputs": "对象引用或租约。",
+      "outputs": "释放成功、仍占用或已释放状态。",
+      "callers": "所有持有者",
+      "backend": "按后端匹配析构和分配器释放，跨语言可采用拥有者句柄。",
+      "effects": "最后拥有者离开后可销毁对象；正在使用的视图保护拥有者。",
+      "failures": "重复释放有确定行为；禁止悬空访问。",
+      "acceptance": "持有视图时不能释放其底层缓冲；释放后查询旧 token 被拒绝。",
+      "data_ids": [
+        "D01",
+        "D05"
+      ],
+      "sources": [
+        "O16",
+        "S5"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L1-07",
+      "group": "L1",
+      "name": "end_job",
+      "priority": "A",
+      "purpose": "关闭任务并结算资源，处理仍未提交的工作区。",
+      "signature": "(job, CleanupPolicy) → Result<RunMetrics>",
+      "inputs": "任务引用，保留诊断/丢弃未提交候选等政策。",
+      "outputs": "最终资源记录、未释放对象清单或清理结果。",
+      "callers": "上层执行器、测试",
+      "backend": "平台资源账本与后端清理。",
+      "effects": "清理任务私有缓存；已显式移交的发布对象继续有效。",
+      "failures": "任务仍运行时按政策拒绝或先取消；清理失败保留诊断。",
+      "acceptance": "重复运行小模型后资源无持续增长，已发布对象不被误删。",
+      "data_ids": [
+        "D01",
+        "D04",
+        "D05"
+      ],
+      "sources": [
+        "S5",
+        "S18"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L2-01",
+      "group": "L2",
+      "name": "orient2d",
+      "priority": "A",
+      "purpose": "判断三点在平面上是左转、共线还是右转。",
+      "signature": "(points[N,3,2], PrecisionPolicy, job) → Result<PredicateBatch>",
+      "inputs": "有序点批次与 D02；圆/球内符号含义须结合基准三角形/四面体朝向。",
+      "outputs": "D27 中逐项三值符号及退化政策；面向调用者解释符号意义。",
+      "callers": "P1/P3/P6 和结构检查",
+      "backend": "CGAL Kernel 或 Geogram PCK；精确、过滤和 SOS 按具体函数选择。",
+      "effects": "不修改输入；可批量执行。",
+      "failures": "NaN/Inf 拒绝；真实零保留，SOS 结果另标政策。",
+      "acceptance": "逆时针/顺时针/共线及近共线输入，与独立高精度或整数真值比较。",
+      "data_ids": [
+        "D02",
+        "D04",
+        "D27"
+      ],
+      "sources": [
+        "C2",
+        "C3",
+        "G5"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L2-02",
+      "group": "L2",
+      "name": "orient3d",
+      "priority": "A",
+      "purpose": "判断第四点位于有向三点平面的哪一侧。",
+      "signature": "(points[N,4,3], PrecisionPolicy, job) → Result<PredicateBatch>",
+      "inputs": "有序点批次与 D02；圆/球内符号含义须结合基准三角形/四面体朝向。",
+      "outputs": "D27 中逐项三值符号及退化政策；面向调用者解释符号意义。",
+      "callers": "P1/P3/P6 和结构检查",
+      "backend": "CGAL Kernel 或 Geogram PCK；精确、过滤和 SOS 按具体函数选择。",
+      "effects": "不修改输入；可批量执行。",
+      "failures": "NaN/Inf 拒绝；真实零保留，SOS 结果另标政策。",
+      "acceptance": "正负定向、共面及坐标尺度变化，与独立高精度或整数真值比较。",
+      "data_ids": [
+        "D02",
+        "D04",
+        "D27"
+      ],
+      "sources": [
+        "C2",
+        "C3",
+        "G5"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L2-03",
+      "group": "L2",
+      "name": "incircle",
+      "priority": "A",
+      "purpose": "判断点在有向三角形外接圆的哪侧。",
+      "signature": "(points[N,4,2], PrecisionPolicy, job) → Result<PredicateBatch>",
+      "inputs": "有序点批次与 D02；圆/球内符号含义须结合基准三角形/四面体朝向。",
+      "outputs": "D27 中逐项三值符号及退化政策；面向调用者解释符号意义。",
+      "callers": "P1/P3/P6 和结构检查",
+      "backend": "CGAL Kernel 或 Geogram PCK；精确、过滤和 SOS 按具体函数选择。",
+      "effects": "不修改输入；可批量执行。",
+      "failures": "NaN/Inf 拒绝；真实零保留，SOS 结果另标政策。",
+      "acceptance": "圆内、圆上、圆外及基准点序翻转，与独立高精度或整数真值比较。",
+      "data_ids": [
+        "D02",
+        "D04",
+        "D27"
+      ],
+      "sources": [
+        "C2",
+        "C3",
+        "G5"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L2-04",
+      "group": "L2",
+      "name": "insphere",
+      "priority": "A",
+      "purpose": "判断点在有向四面体外接球的哪侧。",
+      "signature": "(points[N,5,3], PrecisionPolicy, job) → Result<PredicateBatch>",
+      "inputs": "有序点批次与 D02；圆/球内符号含义须结合基准三角形/四面体朝向。",
+      "outputs": "D27 中逐项三值符号及退化政策；面向调用者解释符号意义。",
+      "callers": "P1/P3/P6 和结构检查",
+      "backend": "CGAL Kernel 或 Geogram PCK；精确、过滤和 SOS 按具体函数选择。",
+      "effects": "不修改输入；可批量执行。",
+      "failures": "NaN/Inf 拒绝；真实零保留，SOS 结果另标政策。",
+      "acceptance": "球内、球上、球外及共球输入，与独立高精度或整数真值比较。",
+      "data_ids": [
+        "D02",
+        "D04",
+        "D27"
+      ],
+      "sources": [
+        "C2",
+        "C3",
+        "G5"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L2-05",
+      "group": "L2",
+      "name": "intersect_triangles",
+      "priority": "A",
+      "purpose": "给出两三角形的交集，供切割或冲突判断使用。",
+      "signature": "(triangles_a[N,3,3], triangles_b[N,3,3], IntersectionOptions, job) → Result<IntersectionBatch>",
+      "inputs": "配对三角形批次、构造精度与退化政策。",
+      "outputs": "D27：空、点、线段或共面多边形，并附来源与精度状态。",
+      "callers": "P1/P3/P6",
+      "backend": "CGAL intersection 候选；平台统一变体结果，必要的优化实现再对照验证。",
+      "effects": "只读；新交点归属调用者，写入网格经 L4 候选流程。",
+      "failures": "零面积默认 DegenerateInput；不把近平面猜成共面。",
+      "acceptance": "分离、接触、穿越、共面重叠及退化输入均有预期输出。",
+      "data_ids": [
+        "D02",
+        "D27"
+      ],
+      "sources": [
+        "C8",
+        "C3",
+        "C4"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L2-06",
+      "group": "L2",
+      "name": "build_spatial_index",
+      "priority": "A",
+      "purpose": "为点集或三角表面建立可复用查询结构。",
+      "signature": "(source_ref, IndexOptions, job) → Result<IndexRef>",
+      "inputs": "源版本、点/三角形图元类型、AABB 或 KD、重排政策。",
+      "outputs": "D24，绑定版本和布局。",
+      "callers": "各方向算法",
+      "backend": "CGAL AABB_tree/Kd_tree 或 Geogram Mesh AABB；第一版优先不改变权威数据的构建。",
+      "effects": "创建索引；原数据坐标/连接改变后失效，构建不得偷偷换公共 ID。",
+      "failures": "空输入明确支持或返回空索引；退化图元按政策诊断。",
+      "acceptance": "构建前后实体与属性一致；修改后旧索引查询被拒绝。",
+      "data_ids": [
+        "D01",
+        "D24"
+      ],
+      "sources": [
+        "C6",
+        "C7",
+        "G7",
+        "G11"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L2-07",
+      "group": "L2",
+      "name": "query_candidates",
+      "priority": "A",
+      "purpose": "用包围盒等快速筛选可能相关图元。",
+      "signature": "(index, QueryRegion, job) → Result<QueryHits>",
+      "inputs": "有效索引、盒/射线等索引能力支持的查询。",
+      "outputs": "D24 中公共图元 ID 和按查询分组的 offsets。",
+      "callers": "求交和 P6 关联",
+      "backend": "CGAL/Geogram 宽阶段查询。",
+      "effects": "只读，不承诺候选真的几何相交。",
+      "failures": "过期索引、未支持查询种类。",
+      "acceptance": "和穷举真交集对比，候选不能漏掉应保守覆盖的图元。",
+      "data_ids": [
+        "D24"
+      ],
+      "sources": [
+        "C6",
+        "G7"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L2-08",
+      "group": "L2",
+      "name": "nearest_on_surface",
+      "priority": "A",
+      "purpose": "寻找三角表面上最近的位置。",
+      "signature": "(triangle_index, xyz[N,3], QueryOptions, job) → Result<ClosestPointBatch>",
+      "inputs": "三角表面索引和点批次，可选最大距离。",
+      "outputs": "D09：三角形 ID、最近点、重心坐标和距离。",
+      "callers": "P1/P2/P6、距离服务",
+      "backend": "CGAL AABB 或 Geogram Mesh AABB。",
+      "effects": "只读，绑定三角表面源版本。",
+      "failures": "空表面、过期索引、无合法图元。",
+      "acceptance": "和穷举逐三角形距离对比；区分最近顶点与面内最近点。",
+      "data_ids": [
+        "D09",
+        "D24"
+      ],
+      "sources": [
+        "C6",
+        "G7"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L2-09",
+      "group": "L2",
+      "name": "knn_points",
+      "priority": "B",
+      "purpose": "在离散点集中找最近的 k 个点。",
+      "signature": "(point_index, xyz[N,3], k, QueryOptions, job) → Result<QueryHits>",
+      "inputs": "点索引、点批次、正整数 k。",
+      "outputs": "点 ID、距离、实际返回数量及分组。",
+      "callers": "局部邻域算法",
+      "backend": "CGAL Kd_tree 或经验证的点查询实现。",
+      "effects": "只读。",
+      "failures": "k 超出数量时按政策截断或拒绝；距离并列规则明确。",
+      "acceptance": "和穷举排序比较，重复点与 k 边界有一致行为。",
+      "data_ids": [
+        "D24"
+      ],
+      "sources": [
+        "C7"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L2-10",
+      "group": "L2",
+      "name": "classify_points",
+      "priority": "B",
+      "purpose": "相对合格封闭三角边界做三维内外分类。",
+      "signature": "(surface_ref, xyz[N,3], ClassificationOptions, job) → Result<ClassificationBatch>",
+      "inputs": "已检查闭合、朝向、自交等条件的表面和查询点。",
+      "outputs": "D10；不满足前提返回诊断或 Unknown。",
+      "callers": "P6 和边界检查",
+      "backend": "候选实现单独选型，可用精确射线/现成分类器对照；未核定性能。",
+      "effects": "只读，判定条件与源版本一起记录。",
+      "failures": "开放/自交输入不可直接冒充实体。",
+      "acceptance": "封闭盒内外边界已知点，开放盒明确失败或未知。",
+      "data_ids": [
+        "D10",
+        "D16"
+      ],
+      "sources": [
+        "M1"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-01",
+      "group": "L3",
+      "name": "load_geometry",
+      "priority": "A",
+      "purpose": "把外部 CAD 读入为平台可引用模型。",
+      "signature": "(source, ImportOptions, job) → Result<{GeometryRef, ImportReport}>",
+      "inputs": "文件或字节、格式、单位、装配/名称保留要求。",
+      "outputs": "D06 与 D11；注册后端对象和平台几何引用。",
+      "callers": "基础 pipeline、用户脚本",
+      "backend": "OCCT STEPControl_Reader；需装配语义时 STEPCAF；SMLib 只按已核格式声明。",
+      "effects": "新增模型；不修改其他已发布模型。",
+      "failures": "文件/传输失败、未知单位、未支持格式。",
+      "acceptance": "同一 STEP 重复读入数量和尺度一致，错误文件可定位。",
+      "data_ids": [
+        "D01",
+        "D02",
+        "D06",
+        "D11"
+      ],
+      "sources": [
+        "O5",
+        "O6",
+        "S13"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-02",
+      "group": "L3",
+      "name": "get_geometry_metadata",
+      "priority": "A",
+      "purpose": "取得模型尺度、数量与来源信息。",
+      "signature": "(geometry) → Result<GeometryMetadata>",
+      "inputs": "有效 GeometryRef。",
+      "outputs": "D06。",
+      "callers": "下游算法、界面、验证",
+      "backend": "适配器元数据登记。",
+      "effects": "只读。",
+      "failures": "StaleReference。",
+      "acceptance": "单位、包围盒、实体数量和导入报告相符。",
+      "data_ids": [
+        "D06"
+      ],
+      "sources": [
+        "O5",
+        "S11"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-03",
+      "group": "L3",
+      "name": "inspect_geometry",
+      "priority": "A",
+      "purpose": "诊断 CAD 是否满足下一步条件。",
+      "signature": "(geometry, CheckOptions, job) → Result<GeometryReport>",
+      "inputs": "模型引用、检查集合和容差政策。",
+      "outputs": "D12，逐项结果及问题实体。",
+      "callers": "修复与离散入口",
+      "backend": "OCCT BRepCheck_Analyzer；SMLib 有效性检查按能力适配。",
+      "effects": "只读语义；后端惰性缓存的并发约束另按 D03 执行。",
+      "failures": "未支持检查项显式标记，检查失败保留原因。",
+      "acceptance": "完整模型、开放壳、退化面各有可定位报告。",
+      "data_ids": [
+        "D12",
+        "D03"
+      ],
+      "sources": [
+        "O12",
+        "S1"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-04",
+      "group": "L3",
+      "name": "heal_geometry",
+      "priority": "A",
+      "purpose": "调用内核执行允许的有限修复。",
+      "signature": "(geometry, HealPolicy, job) → Result<{GeometryRef, RepairReport}>",
+      "inputs": "原模型、允许项目、容差/变化预算和验收检查。",
+      "outputs": "新几何引用、D13，保留原模型。",
+      "callers": "基础 pipeline",
+      "backend": "OCCT ShapeFix 与替换映射；SMLib 深复制后 HealBrep，另作后验检查。",
+      "effects": "修改隔离副本；新版本的 CAD 关联、离散和索引需重建或映射。",
+      "failures": "不支持修复项、变化超限、后置检查失败，不发布候选。",
+      "acceptance": "人为小缝可修；原模型摘要不变；超限修复被拒绝。",
+      "data_ids": [
+        "D12",
+        "D13"
+      ],
+      "sources": [
+        "O11",
+        "O16",
+        "O19",
+        "S3",
+        "S11",
+        "S12"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-05",
+      "group": "L3",
+      "name": "get_topology",
+      "priority": "A",
+      "purpose": "让算法遍历体、面、环、边及使用关系。",
+      "signature": "(geometry, TopologySelection, cursor) → Result<TopologyView>",
+      "inputs": "模型引用、实体选择、分页或批次范围。",
+      "outputs": "D07，方向、位置、环与参数引用。",
+      "callers": "P1/P2 边界处理",
+      "backend": "OCCT TopoDS/BRep_Tool；SMLib BRep/Face/Edgeuse 查询。",
+      "effects": "只读，视图或复制结果的所有权明确。",
+      "failures": "缺失 pcurve、未支持拓扑按实体报告。",
+      "acceptance": "有孔面可分外内环；接缝重复使用没有被去重抹掉。",
+      "data_ids": [
+        "D07",
+        "D01"
+      ],
+      "sources": [
+        "O2",
+        "O10",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-06",
+      "group": "L3",
+      "name": "evaluate_face",
+      "priority": "A",
+      "purpose": "在给定 UV 处求 CAD 面的位置和导数。",
+      "signature": "(face_ref, uv[N,2], EvaluationOptions, job) → Result<EvaluationBatch>",
+      "inputs": "面引用、UV、需要的位置/一阶导数/法向字段。",
+      "outputs": "D08，附有效域分类和朝向解释。",
+      "callers": "P1/P2",
+      "backend": "OCCT Geom 曲面求值与面使用方向；SMLib 对应几何能力适配。",
+      "effects": "只读；批量缓冲由返回拥有者或租约管理。",
+      "failures": "参数越界、奇异点、无效法向逐点返回。",
+      "acceptance": "平面/圆柱已知参数点和法向方向可核对。",
+      "data_ids": [
+        "D07",
+        "D08"
+      ],
+      "sources": [
+        "O2",
+        "O10",
+        "S11"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-07",
+      "group": "L3",
+      "name": "evaluate_edge",
+      "priority": "A",
+      "purpose": "按参数求边的三维位置，并保留面内使用关系。",
+      "signature": "(edge_use_ref, t[N], EvaluationOptions, job) → Result<EvaluationBatch>",
+      "inputs": "有方向的边使用引用、有限参数范围内的参数。",
+      "outputs": "xyz、切向、可选 pcurve UV 和状态。",
+      "callers": "P1 线离散、P2 边界约束",
+      "backend": "OCCT 曲线及 CurveOnSurface；SMLib Edgeuse/曲线能力。",
+      "effects": "只读；方向和参数正反映射显式。",
+      "failures": "无三维曲线或 pcurve 时按能力和实体报告。",
+      "acceptance": "同一共享边两侧面使用，三维点一致且 UV 可不同。",
+      "data_ids": [
+        "D07",
+        "D08",
+        "D22"
+      ],
+      "sources": [
+        "O10",
+        "S8"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-08",
+      "group": "L3",
+      "name": "closest_on_edge",
+      "priority": "A",
+      "purpose": "在有限 CAD 边段上找最近点。",
+      "signature": "(edge_use_ref, xyz[N,3], QueryOptions, job) → Result<ClosestPointBatch>",
+      "inputs": "边使用引用、点批次、边界/最大距离政策。",
+      "outputs": "D09，点、参数、命中端点或边和状态。",
+      "callers": "P1/P2、边界投影",
+      "backend": "OCCT 曲线/形状距离组合；SMLib 曲线或边查询按有限范围封装。",
+      "effects": "只读。",
+      "failures": "无解、超距、退化边及多解按政策返回。",
+      "acceptance": "点靠近端点时返回有限边端点，不能落到延长线上。",
+      "data_ids": [
+        "D09"
+      ],
+      "sources": [
+        "O14",
+        "S11"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-09",
+      "group": "L3",
+      "name": "project_on_face",
+      "priority": "A",
+      "purpose": "按明确模式投影到支撑面或有效裁剪面。",
+      "signature": "(face_ref, xyz[N,3], ProjectionOptions, job) → Result<ClosestPointBatch>",
+      "inputs": "面、点批次，mode=support_surface/trimmed_face 及解选择规则。",
+      "outputs": "D09，命中面/边/顶点、UV 与状态。",
+      "callers": "P1/P2 和后续约束",
+      "backend": "OCCT 支撑投影+裁剪分类或形状距离；SMLib FaceClosestPoint 对照。",
+      "effects": "只读；不强行把不同语义的后端函数称为同一个结果。",
+      "failures": "孔内投影、边界最近点、多解、奇异与不收敛逐点报告。",
+      "acceptance": "带孔平面：支撑投影可在孔内，裁剪最近点应落到有效面或孔边界。",
+      "data_ids": [
+        "D09",
+        "D10"
+      ],
+      "sources": [
+        "O13",
+        "O14",
+        "O15",
+        "S11"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-10",
+      "group": "L3",
+      "name": "classify_uv",
+      "priority": "A",
+      "purpose": "判断 UV 在裁剪面内、边界还是外部。",
+      "signature": "(face_ref, uv[N,2], QueryOptions, job) → Result<ClassificationBatch>",
+      "inputs": "面与 UV 批次；参数容差。",
+      "outputs": "D10 的逐点分类和原始状态。",
+      "callers": "P1/P2、投影封装",
+      "backend": "OCCT BRepClass_FaceClassifier；SMLib FaceClassifyUV。",
+      "effects": "只读。",
+      "failures": "不确定、无效参数或调用失败分开。",
+      "acceptance": "有孔面上孔内、环边和有效域点分类正确。",
+      "data_ids": [
+        "D10"
+      ],
+      "sources": [
+        "O13",
+        "S11"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-11",
+      "group": "L3",
+      "name": "classify_solid",
+      "priority": "B",
+      "purpose": "相对有效 CAD 体分类三维点。",
+      "signature": "(solid_ref, xyz[N,3], ClassificationOptions, job) → Result<ClassificationBatch>",
+      "inputs": "CAD 体引用、点批次与容差。",
+      "outputs": "D10。",
+      "callers": "P6 与体域检查",
+      "backend": "各 CAD 后端体分类能力另核对，平台先保留此语义。",
+      "effects": "只读，能力不支持时拒绝。",
+      "failures": "开放壳不能按实体分类；无效 CAD 返回诊断。",
+      "acceptance": "盒体内部、外部、边界点与已知真值一致。",
+      "data_ids": [
+        "D10",
+        "D12"
+      ],
+      "sources": [
+        "O2",
+        "S11"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-12",
+      "group": "L3",
+      "name": "tessellate_boundary",
+      "priority": "A",
+      "purpose": "复用 CAD 内核生成并转换表面离散数据。",
+      "signature": "(geometry, TessellationOptions, job) → Result<{MeshRef, TessellationReport}>",
+      "inputs": "几何版本、线性/角度误差、特征与重复节点处理政策。",
+      "outputs": "L4 表面网格、D22 CAD 关联、D14。",
+      "callers": "首条 CAD pipeline、P1/P3",
+      "backend": "OCCT BRepMesh + Poly_Triangulation/BRep_Tool；SMLib Tessellate/SmPolyBrep 为对照。",
+      "effects": "CAD 离散缓存可能更新；公共几何版本语义不变，缓存并发受后端能力限制。",
+      "failures": "失败面、部分结果、接缝和朝向问题显式返回；不自动视为合格四面体边界。",
+      "acceptance": "转换坐标与朝向正确；面关联完整，部分失败不会显示完整成功。",
+      "data_ids": [
+        "D14",
+        "D15",
+        "D16",
+        "D22"
+      ],
+      "sources": [
+        "O7",
+        "O8",
+        "O9",
+        "O10",
+        "S14",
+        "S17"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L3-13",
+      "group": "L3",
+      "name": "save_geometry",
+      "priority": "B",
+      "purpose": "保存可复查的 CAD 版本或后端原生快照。",
+      "signature": "(geometry, GeometryExportOptions, job) → Result<ExportReport>",
+      "inputs": "几何引用、后端支持的格式、目标文件/字节。",
+      "outputs": "D26 导出报告与来源版本。",
+      "callers": "调试与模型交换",
+      "backend": "OCCT/SMLib 经能力声明的写出功能，具体格式在原型时确认。",
+      "effects": "只读；文件输出不替代内存版本管理。",
+      "failures": "未支持格式、属性丢失或写出失败。",
+      "acceptance": "写出再读入尺度及拓扑统计可对照，不能承诺任意格式无损。",
+      "data_ids": [
+        "D06",
+        "D26"
+      ],
+      "sources": [
+        "S13"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-01",
+      "group": "L4",
+      "name": "create_mesh",
+      "priority": "A",
+      "purpose": "从公共数组或导入适配结果创建网格。",
+      "signature": "(MeshSchema, arrays, attributes, associations, job) → Result<{MeshRef, StructureReport}>",
+      "inputs": "D15–D22 适用字段、所有权 transfer/copy 政策。",
+      "outputs": "初始只读网格引用及 D26。",
+      "callers": "CAD 转换、各生成方向",
+      "backend": "平台契约；Geogram 主存储候选，CGAL 结构为参考。",
+      "effects": "创建新网格；引用外部内存时必须有明确拥有者和租约。",
+      "failures": "索引越界、非有限坐标、字段长度或格式不支持。",
+      "acceptance": "两三角面和单四面体样例能创建并原样读回。",
+      "data_ids": [
+        "D15",
+        "D16",
+        "D18",
+        "D20",
+        "D22",
+        "D26"
+      ],
+      "sources": [
+        "G3",
+        "C5"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-02",
+      "group": "L4",
+      "name": "read_surface_view",
+      "priority": "A",
+      "purpose": "读取指定拓扑的数据及关联字段。",
+      "signature": "(mesh_or_frozen_candidate, ViewSelection) → Result<SurfaceView>",
+      "inputs": "版本引用、字段与区域选择。",
+      "outputs": "SurfaceView、D15 元数据和 D01 租约；缺失域明确返回。",
+      "callers": "P1/P2/P3/P6",
+      "backend": "平台布局适配；后端不能直接覆盖时转换并报告复制。",
+      "effects": "只读；持有租约期间不重排该缓冲。",
+      "failures": "类型不匹配、过期引用、未支持转换。",
+      "acceptance": "读取内容和输入数组一致，释放后访问旧视图被拒绝。",
+      "data_ids": [
+        "D01",
+        "D15",
+        "D16"
+      ],
+      "sources": [
+        "G3"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-03",
+      "group": "L4",
+      "name": "read_tet_view",
+      "priority": "A",
+      "purpose": "读取指定拓扑的数据及关联字段。",
+      "signature": "(mesh_or_frozen_candidate, ViewSelection) → Result<TetVolumeView>",
+      "inputs": "版本引用、字段与区域选择。",
+      "outputs": "TetVolumeView、D15 元数据和 D01 租约；缺失域明确返回。",
+      "callers": "P3 与检查",
+      "backend": "平台布局适配；后端不能直接覆盖时转换并报告复制。",
+      "effects": "只读；持有租约期间不重排该缓冲。",
+      "failures": "类型不匹配、过期引用、未支持转换。",
+      "acceptance": "读取内容和输入数组一致，释放后访问旧视图被拒绝。",
+      "data_ids": [
+        "D01",
+        "D15",
+        "D18"
+      ],
+      "sources": [
+        "G3"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-04",
+      "group": "L4",
+      "name": "read_polyhedron_view",
+      "priority": "B",
+      "purpose": "读取指定拓扑的数据及关联字段。",
+      "signature": "(mesh_or_frozen_candidate, ViewSelection) → Result<PolyhedronView>",
+      "inputs": "版本引用、字段与区域选择。",
+      "outputs": "PolyhedronView、D15 元数据和 D01 租约；缺失域明确返回。",
+      "callers": "P6 与导出",
+      "backend": "平台布局适配；后端不能直接覆盖时转换并报告复制。",
+      "effects": "只读；持有租约期间不重排该缓冲。",
+      "failures": "类型不匹配、过期引用、未支持转换。",
+      "acceptance": "读取内容和输入数组一致，释放后访问旧视图被拒绝。",
+      "data_ids": [
+        "D01",
+        "D15",
+        "D19"
+      ],
+      "sources": [
+        "G3"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-05",
+      "group": "L4",
+      "name": "build_halfedge_view",
+      "priority": "B",
+      "purpose": "从表面连接生成半边邻接与边界环。",
+      "signature": "(surface_ref, HalfedgeOptions, job) → Result<HalfedgeView>",
+      "inputs": "有方向的表面、流形条件与边界政策。",
+      "outputs": "D17 和诊断。",
+      "callers": "P2、局部编辑",
+      "backend": "CGAL Surface_mesh 访问模式参考；可由平台或存储后端派生。",
+      "effects": "新建派生视图；坐标不影响纯连接，连接修改后必须重建。",
+      "failures": "非流形、重复定向边、朝向冲突，按政策拒绝而不删面。",
+      "acceptance": "两个相邻三角形的共享边 twin、next 和边界环可逐项验证。",
+      "data_ids": [
+        "D16",
+        "D17"
+      ],
+      "sources": [
+        "C5",
+        "C11"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-06",
+      "group": "L4",
+      "name": "define_attribute",
+      "priority": "A",
+      "purpose": "定义属性的实体域、类型与传播规则。",
+      "signature": "(candidate, AttributeSchema) → Result<AttributeHandle>",
+      "inputs": "候选引用、D20 定义。",
+      "outputs": "属性句柄和默认初始化状态。",
+      "callers": "各方向算法",
+      "backend": "Geogram Attributes 或平台属性表。",
+      "effects": "只修改候选；属性定义纳入 ChangeSet。",
+      "failures": "重名冲突、未支持类型、无传播政策。",
+      "acceptance": "顶点标量和 corner UV 长度正确，拆分实体时按既定政策处理。",
+      "data_ids": [
+        "D20",
+        "D23"
+      ],
+      "sources": [
+        "G4"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-07",
+      "group": "L4",
+      "name": "read_attribute",
+      "priority": "A",
+      "purpose": "读取指定实体上的属性。",
+      "signature": "(mesh_or_frozen_candidate, name, entity_selection) → Result<AttributeView>",
+      "inputs": "对象、属性名与 ID/范围选择。",
+      "outputs": "D20 取值、缺失掩码及 D01 租约。",
+      "callers": "各方向算法和导出",
+      "backend": "平台属性访问层。",
+      "effects": "只读。",
+      "failures": "属性不存在、实体域不匹配。",
+      "acceptance": "按公共 ID 读取后，内部重排不改变属性对应。",
+      "data_ids": [
+        "D01",
+        "D20"
+      ],
+      "sources": [
+        "G4",
+        "C5"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-08",
+      "group": "L4",
+      "name": "set_attribute",
+      "priority": "A",
+      "purpose": "在候选中修改属性值。",
+      "signature": "(candidate, name, entity_selection, values) → Result<ChangeSet>",
+      "inputs": "候选引用、实体选择、类型匹配的值。",
+      "outputs": "D23，记录受影响字段。",
+      "callers": "各方向算法",
+      "backend": "平台补丁与后端属性表。",
+      "effects": "候选被修改；只在依赖该属性的派生结构上触发失效。",
+      "failures": "长度、类型、ID 或只读冲突。",
+      "acceptance": "修改候选标签后旧快照保持不变，发布后新值可读。",
+      "data_ids": [
+        "D20",
+        "D23"
+      ],
+      "sources": [
+        "G4"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-09",
+      "group": "L4",
+      "name": "create_entity_set",
+      "priority": "A",
+      "purpose": "建立或更新边界组和区域集合。",
+      "signature": "(candidate, EntitySetSpec) → Result<{set_id, ChangeSet}>",
+      "inputs": "名称、域、成员 ID、业务语义及来源。",
+      "outputs": "D21 集合引用和变更记录。",
+      "callers": "导入映射、算法与用户边界设置",
+      "backend": "平台集合与后端属性/标签结合。",
+      "effects": "修改候选，删除实体后的集合维护有确定规则。",
+      "failures": "无效成员、跨域引用和未解析映射。",
+      "acceptance": "入口组经历重排后成员不变；删除成员记录更新。",
+      "data_ids": [
+        "D21",
+        "D23"
+      ],
+      "sources": [
+        "G4",
+        "O6"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-10",
+      "group": "L4",
+      "name": "read_entity_sets",
+      "priority": "A",
+      "purpose": "列举或读取边界与区域分组。",
+      "signature": "(mesh_or_frozen_candidate, selection) → Result<EntitySetPage>",
+      "inputs": "对象引用、域/集合筛选和分页。",
+      "outputs": "D21，成员为公共 ID。",
+      "callers": "各方向算法和导出",
+      "backend": "平台集合访问。",
+      "effects": "只读。",
+      "failures": "过期对象、未知集合。",
+      "acceptance": "读取结果和创建时一致，未知业务语义明确标记。",
+      "data_ids": [
+        "D21"
+      ],
+      "sources": [],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-11",
+      "group": "L4",
+      "name": "set_geometry_association",
+      "priority": "A",
+      "purpose": "为候选实体建立或更新 CAD 关联。",
+      "signature": "(candidate, AssociationPatch) → Result<ChangeSet>",
+      "inputs": "D22 关联，包括 CAD 版本、UV/t 与有效性。",
+      "outputs": "变更集和未解析关联诊断。",
+      "callers": "离散转换、局部编辑、约束投影",
+      "backend": "平台关联表，CAD 求值由 L3 提供。",
+      "effects": "候选关联改变；CAD 源版本不匹配时不接受旧参数。",
+      "failures": "过期 CAD 引用、非法多值压缩、实体域不匹配。",
+      "acceptance": "圆柱接缝两侧 corner 保留不同 UV，新增点缺关联时显式标注。",
+      "data_ids": [
+        "D22",
+        "D23"
+      ],
+      "sources": [
+        "O10",
+        "G4"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-12",
+      "group": "L4",
+      "name": "get_geometry_association",
+      "priority": "A",
+      "purpose": "读取网格实体对应的 CAD 目标。",
+      "signature": "(mesh_or_frozen_candidate, entity_selection) → Result<AssociationBatch>",
+      "inputs": "网格引用和实体选择。",
+      "outputs": "D22，可为空或多值。",
+      "callers": "P1/P2 与后续几何约束",
+      "backend": "平台关联表。",
+      "effects": "只读。",
+      "failures": "关联未解析不冒充有效关联。",
+      "acceptance": "同一空间顶点在两侧面的使用能分别找到正确参数。",
+      "data_ids": [
+        "D22"
+      ],
+      "sources": [
+        "O10"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-13",
+      "group": "L4",
+      "name": "begin_edit",
+      "priority": "A",
+      "purpose": "从已发布版本创建受控修改工作区。",
+      "signature": "(base_mesh, EditScope, job) → Result<CandidateRef>",
+      "inputs": "准确基版本、允许修改的域和范围。",
+      "outputs": "D01 候选句柄与初始版本信息。",
+      "callers": "各方向生成和优化算法",
+      "backend": "初版复制工作区；优化时再评估分块写时复制。",
+      "effects": "基版本只读；同候选默认单写者，冲突策略显式。",
+      "failures": "资源不足、过期基版本、不可满足复制政策。",
+      "acceptance": "候选改坐标后基版本逐字段相同，丢弃候选可回到原状态。",
+      "data_ids": [
+        "D01",
+        "D23"
+      ],
+      "sources": [],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-14",
+      "group": "L4",
+      "name": "apply_patch",
+      "priority": "A",
+      "purpose": "提交实体和连接变化到候选。",
+      "signature": "(candidate, EditPatch) → Result<ChangeSet>",
+      "inputs": "D23：新增/删除顶点或单元、坐标/连接与属性关联更新。",
+      "outputs": "D23，稳定 ID 分配、变化范围、待重建项。",
+      "callers": "各方向算法",
+      "backend": "平台操作契约与后端编辑适配。",
+      "effects": "原子应用或显式报告失败回滚；连接变化使相关邻接/索引失效。",
+      "failures": "无效 ID、越界、冲突、无法保持基本结构；不留下半应用状态。",
+      "acceptance": "拆面、删点、重排样例能追踪 ID/标签，旧索引不能继续查询。",
+      "data_ids": [
+        "D15",
+        "D20",
+        "D21",
+        "D22",
+        "D23"
+      ],
+      "sources": [
+        "G3",
+        "G4"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-15",
+      "group": "L4",
+      "name": "finish_candidate",
+      "priority": "A",
+      "purpose": "停止写入，形成可检查的只读候选。",
+      "signature": "(candidate) → Result<{frozen_candidate, StructureReport}>",
+      "inputs": "处于 editing 状态的候选。",
+      "outputs": "冻结引用和初步结构报告。",
+      "callers": "算法调用者、验证器",
+      "backend": "平台状态机。",
+      "effects": "editing → frozen；冻结后写操作被拒绝。",
+      "failures": "未完成补丁、悬空关联、结构错误按政策阻止进入后续验收。",
+      "acceptance": "冻结前后内容一致，后续修改必须开新候选或显式解冻流程。",
+      "data_ids": [
+        "D01",
+        "D23",
+        "D26"
+      ],
+      "sources": [],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-16",
+      "group": "L4",
+      "name": "validate_mesh_structure",
+      "priority": "A",
+      "purpose": "检查数据结构是否自洽。",
+      "signature": "(mesh_or_frozen_candidate, StructureCheckOptions, job) → Result<StructureReport>",
+      "inputs": "候选或网格引用、索引/连接/属性/邻接/关联等检查集合。",
+      "outputs": "D26，逐项结果和问题实体。",
+      "callers": "发布者、生成算法调试",
+      "backend": "平台检查；可调用 L2 辅助方向判断。",
+      "effects": "只读；完整质量和几何误差验收另由约定验证器承担。",
+      "failures": "缺失输入不算通过；不支持检查项标明。",
+      "acceptance": "越界连接、反向共享面和属性长度错误均能定位。",
+      "data_ids": [
+        "D26",
+        "D27"
+      ],
+      "sources": [],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-17",
+      "group": "L4",
+      "name": "publish_candidate",
+      "priority": "A",
+      "purpose": "将通过约定检查的准确候选登记为新版本。",
+      "signature": "(frozen_candidate, AcceptanceRecord) → Result<MeshRef>",
+      "inputs": "冻结候选、绑定同一版本和内容摘要的 D26 凭据。",
+      "outputs": "新只读 MeshRef；原基版本保留。",
+      "callers": "明确的发布调用者",
+      "backend": "平台存储与版本登记；质量判断不由存储接口伪造。",
+      "effects": "frozen/accepted → published；校验基版本冲突和凭据时效。",
+      "failures": "旧凭据、检查未通过、候选已改变、发布冲突。",
+      "acceptance": "篡改候选或套用其他版本验收结果被拒绝，旧引用仍可读。",
+      "data_ids": [
+        "D01",
+        "D26"
+      ],
+      "sources": [],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-18",
+      "group": "L4",
+      "name": "discard_candidate",
+      "priority": "A",
+      "purpose": "放弃候选并释放私有资源。",
+      "signature": "(candidate) → Result<ReleaseStatus>",
+      "inputs": "未发布候选引用。",
+      "outputs": "清理状态及仍占用租约的诊断。",
+      "callers": "失败处理与取消流程",
+      "backend": "平台资源生命周期。",
+      "effects": "candidate → discarded；不删除基版本。",
+      "failures": "已发布引用不能当候选丢弃，重复丢弃行为明确。",
+      "acceptance": "候选失败丢弃后基版本继续查询，资源回收可观测。",
+      "data_ids": [
+        "D01",
+        "D04"
+      ],
+      "sources": [],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-19",
+      "group": "L4",
+      "name": "export_mesh",
+      "priority": "A",
+      "purpose": "把网格和可支持的标签写出为约定格式。",
+      "signature": "(mesh, MeshExportOptions, job) → Result<ExportReport>",
+      "inputs": "网格版本、格式和版本、单位、属性映射、损失政策。",
+      "outputs": "文件/字节及 D26。",
+      "callers": "数据交付与验证",
+      "backend": "Geogram I/O 或平台格式适配；首批格式和标签支持需实际确认。",
+      "effects": "不修改网格；可提供 roundtrip 检查。",
+      "failures": "格式不支持该单元或属性时拒绝或显式损失，禁止悄悄删数据。",
+      "acceptance": "写出回读实体数、坐标、区域和边界组；损失列表与政策一致。",
+      "data_ids": [
+        "D20",
+        "D21",
+        "D26"
+      ],
+      "sources": [
+        "G9"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "L4-20",
+      "group": "L4",
+      "name": "load_mesh",
+      "priority": "A",
+      "purpose": "把已有网格文件转换成共同数据与属性。",
+      "signature": "(source, MeshImportOptions, job) → Result<{MeshRef, ImportReport}>",
+      "inputs": "文件或字节、格式版本、源单位、单元/属性/边界组映射和损失政策。",
+      "outputs": "D15–D22 适用字段、D11 导入与 D26 结构报告。",
+      "callers": "P1/P2/P3/P6 的已有数据接入",
+      "backend": "Geogram mesh_load 或平台格式适配；先查询格式和标签支持。",
+      "effects": "创建新网格版本；导入数组由平台拥有或明确移交。",
+      "failures": "未支持单元、丢失标签、未知单位；按政策拒绝或显式部分导入。",
+      "acceptance": "带区域和边界组的小网格读入后坐标/连接/属性相符，未支持字段被报告。",
+      "data_ids": [
+        "D11",
+        "D15",
+        "D16",
+        "D18",
+        "D20",
+        "D21",
+        "D26"
+      ],
+      "sources": [
+        "G9"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "OCT-01",
+      "group": "OCT",
+      "name": "create_octree",
+      "priority": "B",
+      "purpose": "创建统一根域与层级规则的共享树。",
+      "signature": "(bounds, OctreeOptions, job) → Result<OctreeRef>",
+      "inputs": "根盒、最大深度/最小尺度、边界归属、编码/平衡政策。",
+      "outputs": "D25；开始可只有根叶子。",
+      "callers": "P6 调用者",
+      "backend": "基础层自建结构，沿用项目坐标与 ID 约定。",
+      "effects": "创建新结构；不决定哪些区域应细。",
+      "failures": "根域非法、深度或编码溢出。",
+      "acceptance": "根盒定位、八子空间坐标和边界归属能逐项核对。",
+      "data_ids": [
+        "D25",
+        "D02"
+      ],
+      "sources": [
+        "M1"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "OCT-02",
+      "group": "OCT",
+      "name": "refine_leaves",
+      "priority": "B",
+      "purpose": "按调用者指定叶子执行结构细分。",
+      "signature": "(tree, leaf_ids, RefinementOptions, job) → Result<{OctreeRef, parent_child_map}>",
+      "inputs": "叶子选择、是否触发已支持的平衡规则。",
+      "outputs": "新树版本及父子映射；平衡附加细分也需返回。",
+      "callers": "P6 细分策略",
+      "backend": "基础层结构操作。",
+      "effects": "新版本，叶子关联需传播为候选或重建。",
+      "failures": "非叶节点、过期树、超过深度/预算。",
+      "acceptance": "一个根细分后八个叶子无重叠无空洞，关联状态标记正确。",
+      "data_ids": [
+        "D25"
+      ],
+      "sources": [
+        "M1"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "OCT-03",
+      "group": "OCT",
+      "name": "locate_leaf",
+      "priority": "B",
+      "purpose": "找到包含给定点的叶子。",
+      "signature": "(tree, xyz[N,3]) → Result<LeafLocationBatch>",
+      "inputs": "树版本和点批次。",
+      "outputs": "leaf_id 或 Outside，含边界归属信息。",
+      "callers": "P6、空间定位",
+      "backend": "树坐标与层级计算。",
+      "effects": "只读。",
+      "failures": "NaN/Inf、过期树。",
+      "acceptance": "根内点、根外点和恰在分割面上的点归属一致。",
+      "data_ids": [
+        "D25"
+      ],
+      "sources": [
+        "M1"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "OCT-04",
+      "group": "OCT",
+      "name": "query_neighbors",
+      "priority": "B",
+      "purpose": "读取叶子相邻关系。",
+      "signature": "(tree, leaf_ids, NeighborOptions) → Result<NeighborBatch>",
+      "inputs": "面/边/角邻居种类，同层或跨层政策。",
+      "outputs": "邻居 ID、相对方向与层级差。",
+      "callers": "P6 切割和遍历",
+      "backend": "基础层邻接查询。",
+      "effects": "只读；不能默认一面只有一个同尺寸邻居。",
+      "failures": "未支持邻居政策明确返回。",
+      "acceptance": "粗叶相邻多个细叶时返回完整，域边界邻居为空。",
+      "data_ids": [
+        "D25"
+      ],
+      "sources": [
+        "M1"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "OCT-05",
+      "group": "OCT",
+      "name": "attach_triangles",
+      "priority": "B",
+      "purpose": "建立叶子与输入三角形的关联。",
+      "signature": "(tree, surface_ref, AttachmentOptions, job) → Result<{OctreeRef, AttachmentReport}>",
+      "inputs": "源三角网格、保守盒候选或精确盒交模式。",
+      "outputs": "叶子到三角形 ID 的 offsets/list，候选/精确标志与源版本。",
+      "callers": "P6 背景网格转换",
+      "backend": "树结构配合 L2 AABB 候选；精确三角形盒交语义另在适配中核定。",
+      "effects": "更新关联版本；源坐标/连接变更后失效。",
+      "failures": "越界图元、旧索引、未支持精确模式。",
+      "acceptance": "和穷举盒交比较无漏关联，贴边三角形按政策保守覆盖。",
+      "data_ids": [
+        "D24",
+        "D25"
+      ],
+      "sources": [
+        "M1",
+        "G7"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "OCT-06",
+      "group": "OCT",
+      "name": "read_octree_view",
+      "priority": "B",
+      "purpose": "交付叶子几何、层级、邻居与三角形关联。",
+      "signature": "(tree, ViewSelection) → Result<OctreeView>",
+      "inputs": "树版本、范围与字段。",
+      "outputs": "D25 数组视图与租约。",
+      "callers": "P6 转换与导出",
+      "backend": "平台树数据访问。",
+      "effects": "只读，重建后的旧视图不可继续使用。",
+      "failures": "过期租约、缺失关联。",
+      "acceptance": "读取层级及叶盒能重建已知结构，三角形 ID 与源表面一致。",
+      "data_ids": [
+        "D01",
+        "D25"
+      ],
+      "sources": [
+        "M1"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "OCT-07",
+      "group": "OCT",
+      "name": "coarsen_leaves",
+      "priority": "C",
+      "purpose": "为后续粗化保留接口位置。",
+      "signature": "(tree, sibling_groups, CoarseningOptions, job) → Result<{OctreeRef, map}>",
+      "inputs": "完整同父叶组、关联聚合和平衡要求。",
+      "outputs": "新树、映射与关联失效报告。",
+      "callers": "后续自适应工作",
+      "backend": "后续实现；当前可返回 UnsupportedCapability。",
+      "effects": "粗化改变叶子身份与关联。",
+      "failures": "不完整兄弟组、平衡冲突。",
+      "acceptance": "将来以细分/粗化往返和关联保守性验收，首版不计已交付。",
+      "data_ids": [
+        "D25"
+      ],
+      "sources": [
+        "M1"
+      ],
+      "status": "设计草案，未实现验收"
+    },
+    {
+      "id": "OCT-08",
+      "group": "OCT",
+      "name": "update_octree",
+      "priority": "C",
+      "purpose": "为动态几何和增量关联留扩展点。",
+      "signature": "(tree, changed_source, ChangeSet, UpdateOptions, job) → Result<OctreeRef>",
+      "inputs": "新源版本、变化范围、增量或整体重建政策。",
+      "outputs": "绑定新源版本的树和关联报告。",
+      "callers": "后续动态网格",
+      "backend": "第一版允许明确采用整体重建；不承诺完整 AMR。",
+      "effects": "旧树/关联仍指向旧源。",
+      "failures": "无法定位变化时拒绝增量或请求整体重建。",
+      "acceptance": "将来和整体重建结果对比无漏关联；首版只验重建通路。",
+      "data_ids": [
+        "D23",
+        "D25"
+      ],
+      "sources": [
+        "M1"
+      ],
+      "status": "设计草案，未实现验收"
+    }
+  ],
+  "options": [
+    {
+      "name": "JobConfig / CancelPolicy / CleanupPolicy",
+      "fields": "threads、memory_target、limit_mode、deadline、seed、numeric_policy；取消方式、宽限时间；候选和缓存清理范围",
+      "meaning": "运行机制由 L1 实现，调用者选择预算。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "ImportOptions / GeometryExportOptions",
+      "fields": "format、source_unit、unknown_unit_policy、assembly_metadata_policy；输出格式与信息损失政策",
+      "meaning": "不假定后端格式等价，读写能力先查询。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "CheckOptions / StructureCheckOptions",
+      "fields": "check_ids、tolerances、required_checks、unsupported_check_policy",
+      "meaning": "检查未执行不计为通过。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "HealPolicy",
+      "fields": "allowed_operations、max_tolerance、max_displacement、unknown_displacement_policy、post_checks",
+      "meaning": "项目名单和数值由团队确认；不能开启所有修复而无变化约束。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "TopologySelection / ViewSelection",
+      "fields": "实体/区域/字段、分页、包含 use、copy_or_lease",
+      "meaning": "支持分批，不强制每次复制整个模型。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "EvaluationOptions",
+      "fields": "derivative_order、normal、include_trim_classification、parameter_outside_policy",
+      "meaning": "无效导数和法向按点报告。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "QueryOptions / ProjectionOptions",
+      "fields": "mode、max_distance、solution_selection、all_solutions_requested、parameter_tolerance",
+      "meaning": "明确支撑面或裁剪面；全部解仅在支持时接受。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "ClassificationOptions",
+      "fields": "domain_kind、precondition_checks、boundary_tolerance、uncertain_policy",
+      "meaning": "二维裁剪域、CAD 体、三角边界分别解释。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "TessellationOptions",
+      "fields": "linear_deflection、angular_deflection、relative_or_absolute、feature_policy、merge_policy、partial_result_policy",
+      "meaning": "先保存真实输出和关联，再根据下游前置条件验收。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "PrecisionPolicy / IntersectionOptions",
+      "fields": "predicate_mode、construction_mode、SOS_policy、degenerate_policy、intersection_output_mode",
+      "meaning": "精确零、符号扰动和近似构造分别声明。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "IndexOptions / QueryRegion",
+      "fields": "primitive_kind、tree_kind、reorder_policy、build_threads；box/ray 的参数",
+      "meaning": "支持何种查询由索引描述声明；盒候选不等于几何真交。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "MeshSchema / HalfedgeOptions / EditScope",
+      "fields": "域、类型、允许单元；流形/朝向/边界规则；允许修改范围和冲突策略",
+      "meaning": "公共逻辑格式不绑定某个库的内存对象。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "AttributeSchema / EntitySetSpec / AssociationPatch",
+      "fields": "见 D20/D21/D22；新增、删除和传播规则必须随定义提供",
+      "meaning": "业务标签与临时字段都需实体域。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "MeshImportOptions / MeshExportOptions",
+      "fields": "format、version、source/output_unit、attribute_mapping、boundary_mapping、unsupported_cell_policy、loss_policy",
+      "meaning": "首批格式由回读测试选定。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "OctreeOptions / RefinementOptions / NeighborOptions",
+      "fields": "根域、深度、编码位宽、平衡声明；细分上限；面/边/角、跨层邻居",
+      "meaning": "2:1 平衡是否首版需要，由 P6 样例确认。",
+      "status": "草案，具体默认值待协作确认"
+    },
+    {
+      "name": "AttachmentOptions / UpdateOptions / CoarseningOptions",
+      "fields": "候选或精确盒交、接触规则、源版本；整体/增量；属性和关联聚合",
+      "meaning": "增量和粗化为 C；不把扩展点算成已实现。",
+      "status": "草案，具体默认值待协作确认"
+    }
+  ]
+}

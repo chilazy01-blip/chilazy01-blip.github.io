@@ -147,19 +147,27 @@
   }
   function currentSources() {
     var b = MB.data;
+    var sourceIndexURL = b.edition === 'data-organization-v2' ? 'downloads/foundation-source-index-v2-20261204.json' : 'downloads/foundation-source-index-20261204.json';
     var featured = b.featuredSources || b.sources.map(function (s) { return s.id; });
     var selected = b.sources.filter(function (s) { return featured.includes(s.id); });
-    return '<section class="brief-official-sources"><h1>' + h(b.date.slice(5).replace('-','.')) + ' 本期资料与固定源码</h1><p>资料核查、接口草案与实现验证分开记录；各项目以本期注明的固定版本为准。</p><div class="evidence-links">' + selected.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div>' + (b.template === 'foundation' ? '<details class="foundation-all-sources"><summary>全部 ' + b.sources.length + ' 项资料与接口依据</summary><div class="evidence-links">' + b.sources.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div></details><a class="text-link" href="downloads/foundation-source-index-20261204.json" download>下载本期来源清单</a>' : '<a class="text-link" href="downloads/briefing-sources-20261201.json" download>下载本期来源清单</a>') + '</section>';
+    return '<section class="brief-official-sources"><h1>' + h(b.date.slice(5).replace('-','.')) + ' 本期资料与固定源码</h1><p>资料核查、接口草案与实现验证分开记录；各项目以本期注明的固定版本为准。</p><div class="evidence-links">' + selected.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div>' + (b.template === 'foundation' ? '<details class="foundation-all-sources"><summary>全部 ' + b.sources.length + ' 项资料与接口依据</summary><div class="evidence-links">' + b.sources.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div></details><a class="text-link" href="' + sourceIndexURL + '" download>下载本期来源清单</a>' : '<a class="text-link" href="downloads/briefing-sources-20261201.json" download>下载本期来源清单</a>') + '</section>';
   }
   function parseRoute() {
     var hash = decodeURIComponent(location.hash.slice(1) || '');
     var match = hash.match(/^report\/([^/]+)\/(.+)$/);
     if (match && DB.reportMap[match[1]]) {
       var report = DB.reportMap[match[1]];
+      if (report.pageAliases && report.pageAliases[match[2]]) match[2] = report.pageAliases[match[2]];
       var allowed = report.kind === 'briefing' ? report.slides.map(function (s) { return s.id; }) : pageKeys;
       return { area: 'report', report: match[1], page: allowed.includes(match[2]) ? match[2] : firstPage(report) };
     }
     if (['plan', 'reports', 'sources', 'appendix'].includes(hash)) return { area: hash, report: DB.reportIndex[0].id, page: firstPage(DB.reportMap[DB.reportIndex[0].id]) };
+    var catalogMatch = hash.match(/^catalog\/([^/]+)\/(data|interfaces)(?:\/([A-Za-z0-9-]+))?$/);
+    if (catalogMatch && DB.reportMap[catalogMatch[1]] && DB.reportMap[catalogMatch[1]].catalog) {
+      var catalogType = catalogMatch[2], catalogFocus = catalogMatch[3];
+      if (catalogFocus && !DB.reportMap[catalogMatch[1]].catalog[catalogType].some(function (r) { return r.id === catalogFocus; })) catalogFocus = null;
+      return { area:'catalog', report:catalogMatch[1], page:firstPage(DB.reportMap[catalogMatch[1]]), catalogType:catalogType, catalogFocus:catalogFocus };
+    }
     var appendixMatch = hash.match(/^appendix\/(foundation|layers)$/);
     if (appendixMatch) return { area: 'appendix', report: DB.briefing.id, page: 'overview', focus: appendixMatch[1] };
     var datedAppendix = hash.match(/^appendix\/([^/]+)$/);
@@ -189,7 +197,7 @@
     document.getElementById('workspace').classList.toggle('briefing-workspace', briefing);
     document.body.classList.toggle('briefing-present', presenting && briefing);
     document.getElementById('report-sidebar').hidden = !architecture;
-    document.querySelectorAll('[data-nav]').forEach(function (el) { if (el.dataset.nav === current.area) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
+    document.querySelectorAll('[data-nav]').forEach(function (el) { if (el.dataset.nav === (current.area === 'catalog' ? 'appendix' : current.area)) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
     document.querySelector('[data-nav="report"]').href = reportURL(DB.reportIndex[0].id);
     document.querySelector('.brand').href = reportURL(DB.reportIndex[0].id);
     document.getElementById('report-nav').innerHTML = navMarkup(current.page);
@@ -198,13 +206,17 @@
       html = reportSwitch(current.report) + (briefing ? MB.nav(current.page) + MB.slide(current.page, false) + MB.pager(current.page) : architecture ? viewForPage(current.page, false) + pager(current.page) : genericReport(r));
       document.title = (briefing ? MB.data.slides.find(function (s) { return s.id === current.page; }).label + ' · ' + r.title : architecture ? pageNames[current.page] + ' · ' + r.title : r.title) + ' | AI 原生网格平台';
     } else {
-      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : currentSources() + sources();
-      document.title = ({ plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
+      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : current.area === 'catalog' ? MB.catalog(current.catalogType,current.catalogFocus) : currentSources() + sources();
+      document.title = (current.area === 'catalog' ? (current.catalogType === 'data' ? '27 组完整数据清单' : '58 个完整接口清单') : { plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
     }
     main.innerHTML = html;
     updatePresentation();
     main.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (current.catalogFocus) {
+      var record = document.getElementById('catalog-' + current.catalogFocus);
+      if (record) { record.open = true; record.scrollIntoView({ block:'start', behavior:'instant' }); }
+    }
     if (current.focus) {
       var focusTarget = document.getElementById(current.focus === 'foundation' ? 'foundation-examples' : 'architecture-layer-map');
       if (focusTarget && focusTarget.tagName === 'DETAILS') focusTarget.open = true;

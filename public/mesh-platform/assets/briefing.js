@@ -55,7 +55,7 @@
     var s = B.slides.find(function (x) { return x.id === id; }) || B.slides[0];
     var key = (print ? 'print-' : 'view-') + s.id;
     var content = B.template === 'foundation' ? foundationPage(s) : s.kind === 'overview' ? overview() : s.kind === 'reference' ? reference(s, key) : s.kind === 'ours' ? ours(s, key) : s.kind === 'foundation' ? foundation() : next();
-    return '<article class="briefing-slide brief-kind-' + h(s.kind) + (B.template === 'foundation' ? ' foundation-slide' : '') + '" data-brief-slide="' + h(s.id) + '"><header class="briefing-head"><div class="briefing-meta"><span class="briefing-context">' + h(s.subtitle) + '</span></div><div class="briefing-title"><h1>' + h(s.title) + '</h1>' + (s.refs.length ? '<button class="button button-quiet brief-source-button" type="button" data-brief-evidence="' + h(s.id) + '">依据与术语</button>' : '') + '</div><p class="brief-takeaway"><strong>本页结论</strong>' + h(s.takeaway) + '</p></header>' + content + '</article>';
+    return '<article class="briefing-slide brief-kind-' + h(s.kind) + (B.template === 'foundation' ? ' foundation-slide' : '') + (B.edition === 'data-organization-v2' ? ' foundation-v2-slide' : '') + '" data-brief-slide="' + h(s.id) + '"><header class="briefing-head"><div class="briefing-meta"><span class="briefing-context">' + h(s.subtitle) + '</span></div><div class="briefing-title"><h1>' + h(s.title) + '</h1>' + (s.refs.length ? '<button class="button button-quiet brief-source-button" type="button" data-brief-evidence="' + h(s.id) + '">依据与术语</button>' : '') + '</div><p class="brief-takeaway"><strong>本页结论</strong>' + h(s.takeaway) + '</p></header>' + content + '</article>';
   }
   function nav(id) { return '<nav class="briefing-nav" aria-label="本次汇报目录">' + B.slides.map(function (s, i) { return '<a href="' + route(s.id) + '"' + (id === s.id ? ' aria-current="page"' : '') + '><span>' + (i + 1) + '</span>' + h(s.label) + '</a>'; }).join('') + '</nav>'; }
   function pager(id) {
@@ -97,6 +97,7 @@
     }).join('') + '</tbody></table></div>';
   }
   function foundationPage(s) {
+    if (B.edition === 'data-organization-v2' && !s.pipeline) return window.FoundationResearch.page(B,s);
     var body = '';
     if (s.diagramSVG) {
       body += '<div class="foundation-diagram-layout' + (s.finding ? '' : ' full-width') + '"><figure class="foundation-figure"><figcaption>' + h(s.diagramGuide) + '</figcaption><div class="foundation-svg-scroll" tabindex="0" role="region" aria-label="' + h(s.title) + '，小屏可横向查看">' + s.diagramSVG + '</div></figure>';
@@ -110,13 +111,14 @@
     return body;
   }
   function foundationAppendix() {
+    if (B.edition === 'data-organization-v2') return window.FoundationResearch.appendix(B);
     return '<div class="page-intro"><span class="eyebrow">12.04 本期备查</span><h1>基础层接口与调研资料</h1><p>与本期 8 页主讲配套；架构和 API 已核对，接口与组合方案仍为待验证草案。</p></div>' + downloadBar() + '<section class="brief-appendix-block"><h2>会议要求内容复核</h2><p>已覆盖本人应说明的数据结构、公共计算、几何适配、接口草案及近期交付。接口定稿、四库集成、性能和工程规模验证仍属后续工作。</p><div class="foundation-appendix-grid">' + B.review.map(function (r) { return '<article><h3>' + h(r[0]) + '</h3><p>' + h(r[1]) + '</p></article>'; }).join('') + '</div></section><section class="brief-appendix-block"><h2>当前需要共同确定</h2><ul class="foundation-questions">' + B.openQuestions.map(function (q) { return '<li>' + h(q) + '</li>'; }).join('') + '</ul></section><section class="brief-appendix-block"><h2>版本与证据范围</h2><p>' + h(B.evidenceScope) + '</p><div class="foundation-version-grid">' + B.versions.map(function (v) { return '<div><strong>' + h(v[0]) + '</strong><span>' + h(v[1]) + '</span><code>' + h(v[2]) + '</code></div>'; }).join('') + '</div></section><section class="brief-appendix-block"><h2>历史汇报</h2><p>保留各期当时的结论与边界，查阅时以对应日期为准。</p><div class="brief-downloads"><a class="button" href="#report/2026-12-01/overview">12.01 架构参照</a><a class="button" href="#appendix/2026-12-01">12.01 备查材料</a><a class="button" href="#report/2026-11-28/overview">11.28 首次调研</a></div></section>';
   }
   function foundationPlan(legacy) {
     var s = B.slides[B.slides.length-1];
     return '<div class="page-intro"><span class="eyebrow">依据 12.01 新纪要 · 12.04 整理</span><h1>基础层近期设计与验证</h1><p>先复用现有 CAD 内核，统一几何和网格数据接口，再通过小模型验证交接。以下为计划与设计建议。</p></div>' + foundationPage(s) + '<section class="brief-appendix-block"><h2>本轮范围</h2><p>覆盖 CAD 访问、调用内核完成有限修复、网格与半边/体数据、公共计算、索引与八叉树基础结构。完整动态 AMR 等按会议安排暂缓。</p></section><details class="brief-legacy-plan"><summary>查看 11.28 历史九层构想与阶段路线</summary>' + legacy + '</details>';
   }
-  window.MeshBriefing = { data:B, use:use, graph:graph, slide:slide, nav:nav, pager:pager, evidence:evidence, appendix:appendix, plan:plan, comparison:comparison };
+  window.MeshBriefing = { data:B, use:use, graph:graph, slide:slide, nav:nav, pager:pager, evidence:evidence, appendix:appendix, plan:plan, comparison:comparison, catalog:function (type,focus) { return window.FoundationResearch.catalog(B,type,focus); } };
   document.addEventListener('click', function (event) {
     var button=event.target.closest('[data-reading-step]');
     if (!button) return;

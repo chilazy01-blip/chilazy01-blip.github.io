@@ -64,12 +64,17 @@ assert (OUT / 'downloads/predicate-counterexample.py').read_bytes() == (ROOT / '
 assert len(manifest['reports']) == 3
 current = json.loads((ROOT / 'content/briefings/2026-12-04.json').read_text())
 assert manifest['reports'][0]['id'] == current['id']
-assert [s['id'] for s in current['slides']] == ['cgal', 'geogram', 'occt', 'smlib', 'integration', 'geometry-interfaces', 'mesh-interfaces', 'validation']
+assert [s['id'] for s in current['slides']] == ['overview', 'cgal', 'geogram', 'occt', 'smlib', 'integration', 'data-delivery', 'interfaces', 'validation']
 current_refs = {s['id'] for s in current['sources']}
 assert len(current_refs) == len(current['sources']) == 68
 assert all(set(s['refs']) <= current_refs for s in current['slides'])
 assert all(s['notes'] and s['evidenceNote'] and s['implication'] for s in current['slides'])
-assert [len(s['rows']) for s in current['slides'] if 'rows' in s] == [5, 5]
+assert [len(s['rows']) for s in current['slides'] if 'rows' in s] == [4, 5, 5]
+catalog = json.loads((ROOT / 'content/foundation-assets' / current['catalogFile']).read_text())
+assert len(catalog['data']) == 27 and len(catalog['interfaces']) == 58 and len(catalog['options']) == 16
+assert len({a['id'] for a in catalog['interfaces']}) == 58
+assert len({a['name'] for a in catalog['interfaces']}) == 58
+assert all(set(a['data_ids']) <= {d['id'] for d in catalog['data']} for a in catalog['interfaces'])
 for s in current['sources']:
     assert set(s) == {'id', 'title', 'url'}, 'Only public citation metadata is distributed'
     url = urlsplit(s['url'])
@@ -78,6 +83,8 @@ for s in current['sources']:
 for d in current['downloads']:
     assert (OUT / d['url']).is_file(), d
 assert (OUT / 'downloads/foundation-guide-20261204.md').read_bytes() == (ROOT / 'content/foundation-assets/foundation-guide-20261204.md').read_bytes()
+assert (OUT / 'downloads/foundation-catalog-20261204.json').read_bytes() == (ROOT / 'content/foundation-assets/foundation-catalog-20261204.json').read_bytes()
+assert (OUT / 'downloads/foundation-guide-v2-20261204.md').read_bytes() == (ROOT / 'content/foundation-assets/foundation-guide-v2-20261204.md').read_bytes()
 source_files = {(x['key'], x['path']): x for x in sources['files']}
 for p in data['projects']:
     ids = [n[0] for n in p['graph']['nodes']]

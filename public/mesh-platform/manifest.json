@@ -12,9 +12,9 @@
     {
       "id": "2026-12-04",
       "date": "2026-12-04",
-      "title": "基础层架构调研与公共接口设计",
+      "title": "基础层数据组织与完整接口交付",
       "kind": "briefing",
-      "summary": "CGAL、Geogram、OCCT、SMLib 的架构发现，复用组合、公共接口草案与近期验证交付。聚焦王沈杰的基础层任务。"
+      "summary": "先给复用结论，再拆解四库的数据与功能组织；明确 L1–L4 模块落点，完整列出 27 组数据与 58 个接口。"
     },
     {
       "id": "2026-12-01",
@@ -39,8 +39,8 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 39710,
-      "sha256": "571a89bfbe9dc774964dd86c3f204eab65a4ef7e9b8cfcae22e932c29ab8cfff"
+      "bytes": 41013,
+      "sha256": "f5273254bd6f93ee7fcc8ac8d82fcad28bb59da03291024ede449f6d5b289c7a"
     },
     {
       "path": "assets/briefing.css",
@@ -49,18 +49,28 @@
     },
     {
       "path": "assets/briefing.js",
-      "bytes": 24709,
-      "sha256": "0300d9a1b99180605f8d22a1271ab18b6bb68f2ca24af70eb13537ac5df0d370"
+      "bytes": 25068,
+      "sha256": "0cb069d1eb2acff1a3737b060ce13c170f5c577ed0c01199349f2f7829b19c0d"
     },
     {
       "path": "assets/data.js",
-      "bytes": 269348,
-      "sha256": "99b6473b9ca6d916bbe5c3455257e14156656eee380a103bb4cb04e2b70269a3"
+      "bytes": 421006,
+      "sha256": "38f443f67f89f7c4a5f4bc1ab9b2eacae68a46157a247177932ffbe399d8dba7"
     },
     {
       "path": "assets/favicon.svg",
       "bytes": 279,
       "sha256": "2178c04224db2c170b041988f4f3c6cbb218fd14c97c7068e70ac4392170c9f8"
+    },
+    {
+      "path": "assets/foundation-v2.css",
+      "bytes": 11163,
+      "sha256": "8dd10d36751d5921a7a3fb11b106e3e11418d5308be84e9e624bb210438718be"
+    },
+    {
+      "path": "assets/foundation-v2.js",
+      "bytes": 15759,
+      "sha256": "c37935e9cdaf7aaf378a8aeddb233fe26592d7233f8b30c13fb2b96f6f7a1d12"
     },
     {
       "path": "assets/reports/2026-12-04/cgal.svg",
@@ -88,6 +98,31 @@
       "sha256": "15f80cc8c549706327b4b49f9f3c523843449dc51c155cca5658f8355c2851f1"
     },
     {
+      "path": "assets/reports/2026-12-04-v2/cgal.svg",
+      "bytes": 3444,
+      "sha256": "612f423e75a681f9f886b5d670a2c58506a78793700470e7878186d410c807c1"
+    },
+    {
+      "path": "assets/reports/2026-12-04-v2/geogram.svg",
+      "bytes": 3255,
+      "sha256": "f6ba06f782a47edfa9456d67aad63bfb9f657a9a058c95387c5d11c965c0df13"
+    },
+    {
+      "path": "assets/reports/2026-12-04-v2/integration.svg",
+      "bytes": 2532,
+      "sha256": "8542e2a8cb87fc150d60f1e3c1c1b61c47a527a0b00ed817ad27ba9daa0842aa"
+    },
+    {
+      "path": "assets/reports/2026-12-04-v2/occt.svg",
+      "bytes": 2800,
+      "sha256": "ebf7fb8b890d3582578934f87b37a356552e1319fef3e5b47ffbbea317a045b2"
+    },
+    {
+      "path": "assets/reports/2026-12-04-v2/smlib.svg",
+      "bytes": 3288,
+      "sha256": "cbe321786b534a2678b34084a5c6822200585d35308f12a129265c3f9ef6bed5"
+    },
+    {
       "path": "assets/style.css",
       "bytes": 39881,
       "sha256": "54a808cc332c5520b4dc3d10cf95e1b971deccb421561f413ff412c0081df857"
@@ -108,6 +143,11 @@
       "sha256": "7ef79d8cae59c7aeebeee57c920c72744fd43f444c7ab59389de33a58c427714"
     },
     {
+      "path": "downloads/foundation-api-catalog-20261204.csv",
+      "bytes": 33576,
+      "sha256": "49e0ef47196758dfcb85e2ba17df65db9f0fd1f9f3017a680a84f38e786bfb19"
+    },
+    {
       "path": "downloads/foundation-briefing-20261204.pdf",
       "bytes": 1016784,
       "sha256": "797ac86ce16fa112049c38c7db2895bffac5748a6d0e8f2035d088b6fa9e3c2c"
@@ -118,9 +158,19 @@
       "sha256": "1f4ba0e2e865ae6bb0c1f53fe3b30db5187c129e5f6baa71dd077244157dfd27"
     },
     {
+      "path": "downloads/foundation-catalog-20261204.json",
+      "bytes": 93080,
+      "sha256": "e6a8e501599adbc118a2fa98083ed507dad1c44c8b8fc7f844c45c8ea995f178"
+    },
+    {
       "path": "downloads/foundation-content-review-20261204.md",
       "bytes": 6498,
       "sha256": "d9d515d68b083b62f7e147fb3b85085bbee7a4a4b807dd0c62872b216b4bf727"
+    },
+    {
+      "path": "downloads/foundation-data-catalog-20261204.csv",
+      "bytes": 23704,
+      "sha256": "2288334a907f9b3be999088556d0e5a80c685e2a143a4df4a448b9822ea1f4ac"
     },
     {
       "path": "downloads/foundation-figures/cgal.svg",
@@ -153,9 +203,64 @@
       "sha256": "c988defb74260618bd6514864c16ba01eddf743e17337618c0f120ac931c7569"
     },
     {
+      "path": "downloads/foundation-figures-v2/cgal.svg",
+      "bytes": 4817,
+      "sha256": "9a9988de13f4b9ef229f400db864f112f8d517c6a5e58bbe5dc0912ed4573988"
+    },
+    {
+      "path": "downloads/foundation-figures-v2/foundation.svg",
+      "bytes": 5093,
+      "sha256": "140c1ec3d48f7f59261404711e3080987f2e1ff694d553c0be2e9f92f7021f78"
+    },
+    {
+      "path": "downloads/foundation-figures-v2/geogram.svg",
+      "bytes": 5676,
+      "sha256": "864dc19fe97bd619ac60f4987213f8316df14be8f256998085fdb6313a012809"
+    },
+    {
+      "path": "downloads/foundation-figures-v2/halfedge.svg",
+      "bytes": 4389,
+      "sha256": "459a6fbb7df2d4a6072a8be7d4566378ef322b34db995eaf54a42de77ffaf78c"
+    },
+    {
+      "path": "downloads/foundation-figures-v2/lifecycle.svg",
+      "bytes": 4861,
+      "sha256": "32d33c4e46ba238052e1d9df3875d3584610955937a068adea34ebadc24d6099"
+    },
+    {
+      "path": "downloads/foundation-figures-v2/mesh-example.svg",
+      "bytes": 4208,
+      "sha256": "8431fb7dc516dc509d670018441d69bbc07a7ffcb542f976ba9ce631950e1f20"
+    },
+    {
+      "path": "downloads/foundation-figures-v2/occt.svg",
+      "bytes": 5515,
+      "sha256": "ff9db857fac3404a94ce3287057c3cff8951e347373c02e459006ad77393d6ca"
+    },
+    {
+      "path": "downloads/foundation-figures-v2/octree.svg",
+      "bytes": 6596,
+      "sha256": "a66b563fae5ce7143bd149501423ec5181c8b836e7e26f8d0ed534e697561f37"
+    },
+    {
+      "path": "downloads/foundation-figures-v2/smlib.svg",
+      "bytes": 5953,
+      "sha256": "616836d3c7e4af47180531dc63b6e8c5f5af602851d096c5200e0afbab422fe2"
+    },
+    {
       "path": "downloads/foundation-guide-20261204.md",
       "bytes": 11625,
       "sha256": "b0f52c4098f0e5e0b82d9c25990e42d43b3ae39ced30082c6105f241a8e89798"
+    },
+    {
+      "path": "downloads/foundation-guide-v2-20261204.md",
+      "bytes": 7164,
+      "sha256": "1ad2c66b1e9512236fec6ed2fd7eaae790fe906b8a198fdd81ba0c9a0b1774b1"
+    },
+    {
+      "path": "downloads/foundation-reading-v2-20261204.zip",
+      "bytes": 1293675,
+      "sha256": "458b0922238ce4a58d2560d1b97d083df75eac993b271921a41307348e274a55"
     },
     {
       "path": "downloads/foundation-repositories.json",
@@ -173,9 +278,34 @@
       "sha256": "6044b189e233df3855ce800fe28c78d5256e4305bec2fbe4175b6407699b50bf"
     },
     {
+      "path": "downloads/foundation-research-20261204.html",
+      "bytes": 271107,
+      "sha256": "b4f37389db4ad4b5f65bf6c2e43c0df0c7ea8a88356baceb48b7a38ea068f4e5"
+    },
+    {
+      "path": "downloads/foundation-research-20261204.md",
+      "bytes": 142888,
+      "sha256": "cf595b8f321da68daaa64eba944d43b062b2aaa4d73a076e98cc558dbb531330"
+    },
+    {
+      "path": "downloads/foundation-research-20261204.pdf",
+      "bytes": 2608551,
+      "sha256": "d11734cc71e8d9bd9744aeeeec4f3d6d092e46a8efd5eab2593d7c27f8283347"
+    },
+    {
+      "path": "downloads/foundation-review-v2-20261204.md",
+      "bytes": 2069,
+      "sha256": "f812868008ccc23d28dc836ea9c126120c200761137b2b96db9571f696d5d368"
+    },
+    {
       "path": "downloads/foundation-source-index-20261204.json",
       "bytes": 13863,
       "sha256": "2b0a67734d67194f673592df9b7cef1c5e5e7e52dae58eb7432cf8075ef67279"
+    },
+    {
+      "path": "downloads/foundation-source-index-v2-20261204.json",
+      "bytes": 13211,
+      "sha256": "4179784a39eaabf0f259c51a5048b5289940b8e4fd260990f9a9a2570ffcb547"
     },
     {
       "path": "downloads/meeting-foundation-scope-20261201.md",
@@ -204,8 +334,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 5053,
-      "sha256": "5837cd3bae9aae362452cd7f186a3fb851415d91d741470f2566a15f29dc9343"
+      "bytes": 5209,
+      "sha256": "6f5751efd424faa558f397d4a139f0aafe2266de704452e9d3179cc9b9339411"
     }
   ]
 }

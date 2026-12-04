@@ -4,4 +4,5 @@ checks/*.pdf
 checks/*-results.json
 checks/deployment.json
 *.zip
+!content/foundation-assets/foundation-reading-v2-20261204.zip
 dist/

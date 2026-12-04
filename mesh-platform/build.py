@@ -51,6 +51,9 @@ def build():
         guide = ROOT / 'content/foundation-assets' / Path(report['guideURL']).name
         assert guide.is_file(), guide
         report['guideVersion'] = hashlib.sha256(guide.read_bytes()).hexdigest()[:12]
+        if report.get('catalogFile'):
+            report['catalog'] = json.loads((ROOT / 'content/foundation-assets' / report['catalogFile']).read_text())
+            assert len(report['catalog']['data']) == 27 and len(report['catalog']['interfaces']) == 58
         for slide in report['slides']:
             if slide.get('diagramAsset'):
                 diagram = ROOT / 'src' / slide['diagramAsset']
@@ -72,7 +75,7 @@ def build():
     (OUT / 'assets/data.js').write_text('window.MESH_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     for name in ('index.html',):
         shutil.copyfile(ROOT / 'src' / name, OUT / name)
-    for name in ('style.css', 'app.js', 'briefing.js', 'briefing.css', 'favicon.svg'):
+    for name in ('style.css', 'app.js', 'briefing.js', 'briefing.css', 'foundation-v2.js', 'foundation-v2.css', 'favicon.svg'):
         shutil.copyfile(ROOT / 'src' / name, OUT / 'assets' / name)
     if (ROOT / 'src/report-assets').is_dir():
         shutil.copytree(ROOT / 'src/report-assets', OUT / 'assets/reports', dirs_exist_ok=True)
