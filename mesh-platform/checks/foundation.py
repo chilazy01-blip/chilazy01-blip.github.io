@@ -24,7 +24,7 @@ async def main():
             page.on('pageerror', lambda e: result['errors'].append(str(e)))
             await page.goto(BASE, wait_until='load')
             await page.locator('[data-brief-slide="overview"]').wait_for()
-            assert await page.locator('.briefing-nav a').count() == 10
+            assert await page.locator('.briefing-nav a').count() == len(B['slides'])
             assert await page.locator('.report-switch a').count() == 3
             assert '27 组公共数据' in await page.locator('.foundation-catalog-links').inner_text()
             assert await page.evaluate('''() => [...document.querySelectorAll('.foundation-catalog-links a')].every(a=>a.getBoundingClientRect().bottom<=innerHeight)'''), (label,'Full catalog links are below first screen')
@@ -40,13 +40,16 @@ async def main():
                 if i:
                     await page.keyboard.press('ArrowRight')
                     await page.wait_for_function('(id)=>document.querySelector("[data-brief-slide]").dataset.briefSlide===id', arg=s['id'])
-                assert f'{i+1} / 10' in await page.locator('#slide-position').inner_text()
+                assert f'{i+1} / {len(B["slides"])}' in await page.locator('#slide-position').inner_text()
                 assert s['takeaway'] in await page.locator('.brief-takeaway').inner_text()
                 assert '分钟' not in await page.locator('.briefing-meta').inner_text()
                 assert not await page.locator('.report-switch').is_visible()
                 assert not await page.locator('.foundation-speaker-notes').is_visible()
                 if s.get('rows'):
                     assert await page.locator('.foundation-interface-table tbody tr').count() == len(s['rows'])
+                if s.get('dataHandoffs'):
+                    assert await page.locator('.foundation-data-handoffs>section').count() == 2
+                    assert s['dataExample']['text'] in await page.locator('.foundation-data-example').inner_text()
                 if s.get('apiSummary'):
                     assert await page.locator('.foundation-api-summary').is_visible()
                     assert await page.locator('.foundation-api-summary tbody tr').count()==5
@@ -148,7 +151,7 @@ async def main():
             await page.locator('.hero').wait_for()
             assert await page.locator('.work-card').count() == 5
             if label == 'desktop':
-                for report_id, first, count in [('2026-12-04', 'overview', 10), ('2026-12-01', 'overview', 7), ('2026-11-28', 'overview', 8)]:
+                for report_id, first, count in [('2026-12-04', 'overview', len(B['slides'])), ('2026-12-01', 'overview', 7), ('2026-11-28', 'overview', 8)]:
                     await page.goto(BASE + f'#report/{report_id}/{first}')
                     await page.wait_for_function('(id)=>window.MeshBriefing.data.id===id', arg=report_id if report_id != '2026-11-28' else '2026-12-01')
                     path = OUT / f'print-{report_id}.pdf'

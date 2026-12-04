@@ -38,6 +38,11 @@
     }
     if (s.meanings) out += '<div class="foundation-meaning-grid">' + s.meanings.map(function (r) { return '<section><h2>' + h(r[0]) + '</h2><p>' + h(r[1]) + '</p></section>'; }).join('') + '</div>';
     if (s.rows) out += table(s);
+    if (s.dataHandoffs) out += '<div class="foundation-data-handoffs">' + s.dataHandoffs.map(function (c) {
+      return '<section><h2>' + h(c.title) + '</h2><p class="foundation-handoff-scope">' + h(c.scope) + '</p><dl>' +
+        c.fields.map(function (f) { return '<div><dt>' + h(f[0]) + '</dt><dd>' + h(f[1]) + '</dd></div>'; }).join('') + '</dl></section>';
+    }).join('') + '</div>';
+    if (s.dataExample) out += '<section class="foundation-data-example"><div class="foundation-example-heading"><h2>' + h(s.dataExample.title) + '</h2>' + (s.catalogLinks ? links(b,s.catalogLinks) : '') + '</div><p>' + h(s.dataExample.text) + '</p></section>';
     if (s.apiSummary) out += '<div class="foundation-table-wrap"><table class="foundation-interface-table foundation-api-summary"><thead><tr><th scope="col">接口分组</th><th scope="col">具体包含什么</th></tr></thead><tbody>' +
       s.apiSummary.map(function (r) { return '<tr><th scope="row">' + h(r.name) + '<span class="foundation-summary-count">' + h(r.count) + ' 项</span></th><td data-label="具体包含什么">' + h(r.detail) + '</td></tr>'; }).join('') +
       '</tbody></table></div>';
@@ -49,8 +54,8 @@
         ex.steps.map(function (step) { return '<section><h2>' + h(step[0]) + '</h2><p>' + h(step[1]) + '</p></section>'; }).join('') +
         '</div><p class="foundation-api-case">' + h(ex.case) + '</p></section>';
     }
-    if (s.catalogLinks && s.catalogLinksAfter) out += links(b,s.catalogLinks);
-    out += '<div class="foundation-impact"><strong>' + h(s.impactLabel || '我们的交付') + '</strong><p>' + h(s.implication) + '</p></div>';
+    if (s.catalogLinks && s.catalogLinksAfter && !s.dataHandoffs) out += links(b,s.catalogLinks);
+    if (!s.dataHandoffs) out += '<div class="foundation-impact"><strong>' + h(s.impactLabel || '我们的交付') + '</strong><p>' + h(s.implication) + '</p></div>';
     out += details(b,s);
     out += '<details class="foundation-speaker-notes"><summary>讲解备注与详细约定</summary>' + s.notes.map(function (p) { return '<p>' + h(p) + '</p>'; }).join('') + '</details>';
     return out;

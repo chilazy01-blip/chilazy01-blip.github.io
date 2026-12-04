@@ -64,12 +64,12 @@ assert (OUT / 'downloads/predicate-counterexample.py').read_bytes() == (ROOT / '
 assert len(manifest['reports']) == 3
 current = json.loads((ROOT / 'content/briefings/2026-12-04.json').read_text())
 assert manifest['reports'][0]['id'] == current['id']
-assert [s['id'] for s in current['slides']] == ['overview', 'cgal', 'geogram', 'occt', 'smlib', 'integration', 'data-delivery', 'interface-summary', 'interfaces', 'validation']
+assert [s['id'] for s in current['slides']] == ['overview', 'cgal', 'geogram', 'occt', 'smlib', 'integration', 'data-delivery', 'data-geometry-mesh', 'data-octree', 'interface-summary', 'interfaces', 'validation']
 current_refs = {s['id'] for s in current['sources']}
 assert len(current_refs) == len(current['sources']) == 68
 assert all(set(s['refs']) <= current_refs for s in current['slides'])
 assert all(s['notes'] and s['evidenceNote'] and s['implication'] for s in current['slides'])
-assert [len(s['rows']) for s in current['slides'] if 'rows' in s] == [4, 5]
+assert [len(s['rows']) for s in current['slides'] if 'rows' in s] == [4]
 for slide in current['slides'][1:5]:
     assert [r[0] for r in slide['meanings']] == ['词语说明', '怎样访问' if slide['id']=='cgal' else '怎样操作', '用于我们哪里']
     assert not re.search(r'\bD\d\d\b', slide['implication']), 'Primary delivery must use readable names'

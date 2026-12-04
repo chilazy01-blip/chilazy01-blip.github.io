@@ -14,7 +14,7 @@
       "date": "2026-12-04",
       "title": "基础层数据组织与完整接口交付",
       "kind": "briefing",
-      "summary": "四库的数据与功能组织、L1–L4 落点、数据交付，以及五组公共接口总览；完整 27 组数据和 58 个接口可作备查。"
+      "summary": "四库内部组织与 L1–L4 落点；用三页解释公共数据交给谁、怎样使用，再给出五组接口与调用例子。"
     },
     {
       "id": "2026-12-01",
@@ -54,8 +54,8 @@
     },
     {
       "path": "assets/data.js",
-      "bytes": 428505,
-      "sha256": "7353bcd5bf09444b1db5dc05819f4d7887d178749f0cc1c210f707bef5491d4e"
+      "bytes": 442451,
+      "sha256": "73c511b476ae14ca8352ef8b831722b25154eac32965ee9e125fcca91777b8de"
     },
     {
       "path": "assets/favicon.svg",
@@ -64,13 +64,13 @@
     },
     {
       "path": "assets/foundation-v2.css",
-      "bytes": 13821,
-      "sha256": "551d803642983a85282dd54e9504bb290683bd75be586a9cee2774ceaa857479"
+      "bytes": 15800,
+      "sha256": "2e7289aa6558dbee9266e2ed4711291f35b76fc521b7cbe2f92764d5081ffd8c"
     },
     {
       "path": "assets/foundation-v2.js",
-      "bytes": 17170,
-      "sha256": "919d73cb1db09a7e77ed03debc8baa5f9d1857e5905c98d6f3a1d06689d903a0"
+      "bytes": 17862,
+      "sha256": "776f63bcc39e4093d0c8d1a557f474c68189109b9dfec11552b8b2792c4f8573"
     },
     {
       "path": "assets/reports/2026-12-04/cgal.svg",
@@ -254,13 +254,13 @@
     },
     {
       "path": "downloads/foundation-guide-v2-20261204.md",
-      "bytes": 11729,
-      "sha256": "265008b94b5575ba9ba184ce92b31dcc9ce399e23a1d1ecdcf4c4ffd4d43f5ec"
+      "bytes": 18542,
+      "sha256": "83a5c3dc09dcde0e1386ab70138b4f9c18c3887b8bcb32489eef4145e66d0732"
     },
     {
       "path": "downloads/foundation-reading-v2-20261204.zip",
-      "bytes": 1295192,
-      "sha256": "c0f865be968de16e9b656adf66f25ba84faff17ab3addb4fd1d09f0c45d175ce"
+      "bytes": 1297695,
+      "sha256": "50cbd45b3dc389a749b889da214cead813c725bee982592082506d6320abf892"
     },
     {
       "path": "downloads/foundation-repositories.json",
@@ -334,8 +334,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 5222,
-      "sha256": "a13367447a17aa46cab3a775133a5d7ab41c1a55ad4b30c554d6baedf16e5bc9"
+      "bytes": 5249,
+      "sha256": "7abaa044ceed1e2a82b3fceeb5a4838d566aff68a5d527684938ca09fe09f253"
     }
   ]
 }
