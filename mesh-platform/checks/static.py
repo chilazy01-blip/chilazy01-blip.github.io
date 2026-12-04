@@ -69,7 +69,13 @@ current_refs = {s['id'] for s in current['sources']}
 assert len(current_refs) == len(current['sources']) == 68
 assert all(set(s['refs']) <= current_refs for s in current['slides'])
 assert all(s['notes'] and s['evidenceNote'] and s['implication'] for s in current['slides'])
-assert [len(s['rows']) for s in current['slides'] if 'rows' in s] == [4, 5, 5]
+assert [len(s['rows']) for s in current['slides'] if 'rows' in s] == [4, 5]
+for slide in current['slides'][1:5]:
+    assert [r[0] for r in slide['meanings']] == ['词语说明', '怎样访问' if slide['id']=='cgal' else '怎样操作', '用于我们哪里']
+    assert not re.search(r'\bD\d\d\b', slide['implication']), 'Primary delivery must use readable names'
+example = next(s for s in current['slides'] if s['id']=='interfaces')['apiExample']
+assert [r[0] for r in example['steps']] == ['输入','后端调用','输出','谁来使用']
+assert example['id']=='L3-09' and 'project_on_face' in example['call']
 catalog = json.loads((ROOT / 'content/foundation-assets' / current['catalogFile']).read_text())
 assert len(catalog['data']) == 27 and len(catalog['interfaces']) == 58 and len(catalog['options']) == 16
 assert len({a['id'] for a in catalog['interfaces']}) == 58
@@ -82,6 +88,11 @@ for s in current['sources']:
         assert (OUT / unquote(url.path)).is_file(), s
 for d in current['downloads']:
     assert (OUT / d['url']).is_file(), d
+runtime_text = (OUT / 'assets/data.js').read_text()
+runtime = json.loads(runtime_text.removeprefix('window.MESH_DATA = ').strip().removesuffix(';'))
+for d in runtime['briefings'][current['id']]['downloads']:
+    url = urlsplit(d['url'])
+    assert parse_qs(url.query).get('v') == [hashlib.sha256((OUT / url.path).read_bytes()).hexdigest()[:12]], 'Downloads need content versions'
 assert (OUT / 'downloads/foundation-guide-20261204.md').read_bytes() == (ROOT / 'content/foundation-assets/foundation-guide-20261204.md').read_bytes()
 assert (OUT / 'downloads/foundation-catalog-20261204.json').read_bytes() == (ROOT / 'content/foundation-assets/foundation-catalog-20261204.json').read_bytes()
 assert (OUT / 'downloads/foundation-guide-v2-20261204.md').read_bytes() == (ROOT / 'content/foundation-assets/foundation-guide-v2-20261204.md').read_bytes()

@@ -51,6 +51,10 @@ def build():
         guide = ROOT / 'content/foundation-assets' / Path(report['guideURL']).name
         assert guide.is_file(), guide
         report['guideVersion'] = hashlib.sha256(guide.read_bytes()).hexdigest()[:12]
+        for item in report.get('downloads', []):
+            asset = ROOT / 'content/foundation-assets' / Path(item['url']).name
+            assert asset.is_file(), asset
+            item['url'] += '?v=' + hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
         if report.get('catalogFile'):
             report['catalog'] = json.loads((ROOT / 'content/foundation-assets' / report['catalogFile']).read_text())
             assert len(report['catalog']['data']) == 27 and len(report['catalog']['interfaces']) == 58

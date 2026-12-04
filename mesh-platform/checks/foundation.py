@@ -4,6 +4,7 @@ from pathlib import Path
 import asyncio
 import json
 import os
+import re
 import pymupdf
 from playwright.async_api import async_playwright
 
@@ -26,6 +27,7 @@ async def main():
             assert await page.locator('.briefing-nav a').count() == 9
             assert await page.locator('.report-switch a').count() == 3
             assert '27 组公共数据' in await page.locator('.foundation-catalog-links').inner_text()
+            assert await page.evaluate('''() => [...document.querySelectorAll('.foundation-catalog-links a')].every(a=>a.getBoundingClientRect().bottom<=innerHeight)'''), (label,'Full catalog links are below first screen')
             await page.locator('.foundation-speaker-notes summary').click()
             assert await page.locator('.foundation-speaker-notes p').count() >= 2
             if label == 'desktop':
@@ -47,6 +49,19 @@ async def main():
                     assert await page.locator('.foundation-interface-table tbody tr').count() == len(s['rows'])
                 if s.get('organization'):
                     assert not await page.locator('.foundation-extra').is_visible()
+                if s['id'] in ['cgal','geogram','occt','smlib']:
+                    assert await page.locator('.foundation-meaning-grid').is_visible()
+                    meaning=await page.locator('.foundation-meaning-grid').inner_text()
+                    assert '词语说明' in meaning and '用于我们哪里' in meaning
+                    assert s['meanings'][0][1] in meaning
+                    assert s['implication'] in await page.locator('.foundation-impact').inner_text()
+                    assert not re.search(r'\bD\d\d\b',await page.locator('.foundation-impact').inner_text())
+                if s.get('apiExample'):
+                    assert await page.locator('.foundation-api-example').is_visible()
+                    assert await page.locator('.foundation-api-flow>section').count()==4
+                    assert 'project_on_face' in await page.locator('.foundation-api-example pre').inner_text()
+                    flow_text=await page.locator('.foundation-api-flow').inner_text()
+                    assert all(term in flow_text for term in ['输入','后端调用','输出','谁来使用'])
                 if s.get('pipeline'):
                     assert await page.locator('.foundation-pipeline li').count() == 4
                 await page.evaluate('document.fonts.ready')

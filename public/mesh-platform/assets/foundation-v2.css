@@ -12,6 +12,16 @@
 .foundation-catalog-links{display:flex;gap:8px 13px;flex-wrap:wrap;margin-top:13px}
 .foundation-catalog-links a{font-size:15px;font-weight:650;color:#006b64;background:#edf5f3;border:1px solid #c7ded7;border-radius:7px;padding:6px 11px}
 .foundation-catalog-links a:hover{background:#dceee8}
+.foundation-v2-slide>.foundation-catalog-links:first-of-type{margin-top:0;margin-bottom:12px}
+.foundation-api-groups{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.foundation-api-groups a{font-size:15px;color:#356276;border:1px solid #cddde5;border-radius:6px;padding:5px 10px;background:#f6f9fb}
+.foundation-api-example pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 13px;padding:12px 15px;background:#edf4f8;border-left:3px solid #83a6bd;font-size:16px;line-height:1.6}
+.foundation-api-example pre code{font-size:inherit}
+.foundation-api-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.foundation-api-flow>section{border:1px solid #cddfd8;border-radius:8px;background:#f1f7f4;padding:13px 15px}
+.foundation-api-flow h2{font-size:17px;color:#006b64;margin-bottom:7px}
+.foundation-api-flow p{font-size:17px;line-height:1.7}
+.foundation-api-case{font-size:16px;line-height:1.7;color:#365f73;margin-top:13px}
 .foundation-extra,.foundation-history{padding:16px 18px;border:1px solid #dce4eb;border-radius:10px;background:#f8fafc;margin-top:20px}
 .foundation-extra summary,.foundation-history summary,.catalog-options summary{font-size:16px;font-weight:650;color:#006b64;cursor:pointer}
 .foundation-explanation p{font-size:17px;line-height:1.85;margin-top:14px}
@@ -85,6 +95,7 @@
 .briefing-present .foundation-v2-slide .foundation-meaning-grid p{font-size:16px}
 .briefing-present .foundation-v2-slide .foundation-interface-table td{font-size:16px}
 .briefing-present .foundation-v2-slide .foundation-interface-table th,.briefing-present .foundation-v2-slide .foundation-interface-table td{padding:9px 14px}
+.briefing-present .foundation-api-flow p{font-size:16px;line-height:1.6}
 @media screen and (max-height:800px) and (min-width:1000px){
   .briefing-present .foundation-v2-slide .foundation-svg-scroll svg{max-height:242px}
   .briefing-present .foundation-v2-slide .foundation-meaning-grid{gap:15px;margin-top:10px}
@@ -94,6 +105,13 @@
   .briefing-present .foundation-v2-slide .foundation-interface-table th,.briefing-present .foundation-v2-slide .foundation-interface-table td{padding:5px 13px}
   .briefing-present .foundation-v2-slide .foundation-catalog-links{margin-top:10px}
   .briefing-present .foundation-v2-slide .foundation-catalog-links a{padding:4px 10px}
+  .briefing-present .foundation-api-groups{margin-bottom:9px}
+  .briefing-present .foundation-api-groups a{padding:3px 9px}
+  .briefing-present .foundation-api-example pre{padding:8px 12px;margin-bottom:10px;font-size:15px}
+  .briefing-present .foundation-api-flow{gap:10px}
+  .briefing-present .foundation-api-flow>section{padding:10px 12px}
+  .briefing-present .foundation-api-flow h2{font-size:16px;margin-bottom:5px}
+  .briefing-present .foundation-api-case{margin-top:9px;font-size:16px;line-height:1.6}
 }
 @media screen and (max-width:900px){
   .foundation-v2-slide .foundation-svg-scroll svg{min-width:880px;max-height:none!important}
@@ -109,6 +127,7 @@
   .catalog-option-grid{grid-template-columns:1fr}
   .foundation-org-table{min-width:650px}
   .foundation-catalog-entry-grid{grid-template-columns:1fr}
+  .foundation-api-flow{grid-template-columns:1fr 1fr}
 }
 @media screen and (max-width:500px){
   .catalog-filter-bar{grid-template-columns:1fr;padding:15px}
@@ -123,6 +142,7 @@
   .catalog-fields td{border:0;padding-top:8px;padding-bottom:8px}
   .catalog-fields td:before{content:attr(data-label);display:block;font-size:13px;color:#637586;margin-bottom:3px}
   .catalog-result-bar .button{font-size:14px;padding:6px 8px}
+  .foundation-api-flow{grid-template-columns:1fr}
 }
 @media print{
   .foundation-extra,.foundation-catalog-links{display:none!important}
@@ -132,4 +152,11 @@
   .foundation-v2-slide .foundation-meaning-grid p{font-size:13px;line-height:1.7}
   .foundation-v2-slide .foundation-interface-table td{font-size:13px}
   .foundation-v2-slide .foundation-interface-table th,.foundation-v2-slide .foundation-interface-table td{padding:10px 11px}
+  .foundation-api-groups{gap:8px;margin-bottom:9px}
+  .foundation-api-groups a{font-size:12px;padding:4px 8px}
+  .foundation-api-example pre{font-size:12px;padding:9px 12px;margin-bottom:12px}
+  .foundation-api-flow{gap:12px}
+  .foundation-api-flow>section{padding:12px}
+  .print-page .foundation-api-flow h2{font-size:16px}
+  .foundation-api-flow p,.foundation-api-case{font-size:13px;line-height:1.7}
 }

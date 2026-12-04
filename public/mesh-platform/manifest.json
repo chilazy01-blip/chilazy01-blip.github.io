@@ -54,8 +54,8 @@
     },
     {
       "path": "assets/data.js",
-      "bytes": 421006,
-      "sha256": "38f443f67f89f7c4a5f4bc1ab9b2eacae68a46157a247177932ffbe399d8dba7"
+      "bytes": 424000,
+      "sha256": "d5616f9c535133a09260751ea69d8dcebcb404f404661869ee3298dd8dd35940"
     },
     {
       "path": "assets/favicon.svg",
@@ -64,13 +64,13 @@
     },
     {
       "path": "assets/foundation-v2.css",
-      "bytes": 11163,
-      "sha256": "8dd10d36751d5921a7a3fb11b106e3e11418d5308be84e9e624bb210438718be"
+      "bytes": 13205,
+      "sha256": "821eb4743d4bf2988e48cfa190daaae850cb9ba130e09a6dc28aa2a9aa01bc83"
     },
     {
       "path": "assets/foundation-v2.js",
-      "bytes": 15759,
-      "sha256": "c37935e9cdaf7aaf378a8aeddb233fe26592d7233f8b30c13fb2b96f6f7a1d12"
+      "bytes": 16414,
+      "sha256": "0bc215e223c6fbfa32f3e97b2dd0139fd67ed52c05cd51b085254e25610d0ae2"
     },
     {
       "path": "assets/reports/2026-12-04/cgal.svg",
@@ -114,13 +114,13 @@
     },
     {
       "path": "assets/reports/2026-12-04-v2/occt.svg",
-      "bytes": 2800,
-      "sha256": "ebf7fb8b890d3582578934f87b37a356552e1319fef3e5b47ffbbea317a045b2"
+      "bytes": 2827,
+      "sha256": "094aadbd3d9321e7eb9fcc1cf1e71ec104674adc022ad650ab8952a5b4fc7bd8"
     },
     {
       "path": "assets/reports/2026-12-04-v2/smlib.svg",
-      "bytes": 3288,
-      "sha256": "cbe321786b534a2678b34084a5c6822200585d35308f12a129265c3f9ef6bed5"
+      "bytes": 3318,
+      "sha256": "239ed80d0cd4a3bae29cead01d6c598216f277d10f4b9ccd2af0ee9923bcd865"
     },
     {
       "path": "assets/style.css",
@@ -254,13 +254,13 @@
     },
     {
       "path": "downloads/foundation-guide-v2-20261204.md",
-      "bytes": 7164,
-      "sha256": "1ad2c66b1e9512236fec6ed2fd7eaae790fe906b8a198fdd81ba0c9a0b1774b1"
+      "bytes": 10215,
+      "sha256": "cc4beeff5629d8bd47c1bde466de4915b5a74d126f197776b9cd8eddee0e8d29"
     },
     {
       "path": "downloads/foundation-reading-v2-20261204.zip",
-      "bytes": 1293675,
-      "sha256": "458b0922238ce4a58d2560d1b97d083df75eac993b271921a41307348e274a55"
+      "bytes": 1294620,
+      "sha256": "63246d96ddac3dd6bc47b67e37202e2fffe46ce73a09c750e2c45008425b923e"
     },
     {
       "path": "downloads/foundation-repositories.json",
@@ -335,7 +335,7 @@
     {
       "path": "index.html",
       "bytes": 5209,
-      "sha256": "6f5751efd424faa558f397d4a139f0aafe2266de704452e9d3179cc9b9339411"
+      "sha256": "88322d53d0ec3a802ccd24a7dd937e9722c53e0645140f443edbb99dfccfe604"
     }
   ]
 }

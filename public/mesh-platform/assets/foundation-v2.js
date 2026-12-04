@@ -32,12 +32,20 @@
   }
   function page(b,s) {
     var out = '';
+    if (s.catalogLinks) out += links(b,s.catalogLinks);
     if (s.diagramSVG) {
       out += '<figure class="foundation-figure foundation-v2-diagram"><figcaption>' + h(s.diagramGuide) + '</figcaption><div class="foundation-svg-scroll" tabindex="0" role="region" aria-label="' + h(s.title) + '，小屏可横向查看">' + s.diagramSVG + '</div></figure>';
     }
     if (s.meanings) out += '<div class="foundation-meaning-grid">' + s.meanings.map(function (r) { return '<section><h2>' + h(r[0]) + '</h2><p>' + h(r[1]) + '</p></section>'; }).join('') + '</div>';
     if (s.rows) out += table(s);
-    if (s.catalogLinks) out += links(b,s.catalogLinks);
+    if (s.apiExample) {
+      var ex=s.apiExample;
+      out += '<nav class="foundation-api-groups" aria-label="完整接口按模块查阅">' + s.apiGroups.map(function (g) {
+        return '<a href="' + route(b,'interfaces',g[0]) + '">' + h(g[1]) + '</a>';
+      }).join('') + '</nav><section class="foundation-api-example" aria-label="完整接口调用例子"><pre>' + code(ex.call) + '</pre><div class="foundation-api-flow">' +
+        ex.steps.map(function (step) { return '<section><h2>' + h(step[0]) + '</h2><p>' + h(step[1]) + '</p></section>'; }).join('') +
+        '</div><p class="foundation-api-case">' + h(ex.case) + '</p></section>';
+    }
     out += '<div class="foundation-impact"><strong>' + h(s.impactLabel || '我们的交付') + '</strong><p>' + h(s.implication) + '</p></div>';
     out += details(b,s);
     out += '<details class="foundation-speaker-notes"><summary>讲解备注与详细约定</summary>' + s.notes.map(function (p) { return '<p>' + h(p) + '</p>'; }).join('') + '</details>';
