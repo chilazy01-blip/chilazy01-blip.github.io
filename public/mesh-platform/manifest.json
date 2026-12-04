@@ -12,9 +12,9 @@
     {
       "id": "2026-12-04",
       "date": "2026-12-04",
-      "title": "基础层数据组织与完整接口交付",
+      "title": "基础层数据组织与公共接口草案",
       "kind": "briefing",
-      "summary": "四库内部组织与 L1–L4 落点；用三页解释公共数据交给谁、怎样使用，再给出五组接口与调用例子。"
+      "summary": "四库内部组织与 L1–L4 落点、L3 职责与覆盖缺口、三页数据交接，以及五组公共接口草案和调用例子。"
     },
     {
       "id": "2026-12-01",
@@ -40,7 +40,7 @@
     {
       "path": "assets/app.js",
       "bytes": 41013,
-      "sha256": "f5273254bd6f93ee7fcc8ac8d82fcad28bb59da03291024ede449f6d5b289c7a"
+      "sha256": "fe676900eb34b88f5159928311b80094cb49f5284e1a9c434f044010395eefb9"
     },
     {
       "path": "assets/briefing.css",
@@ -54,8 +54,8 @@
     },
     {
       "path": "assets/data.js",
-      "bytes": 442451,
-      "sha256": "73c511b476ae14ca8352ef8b831722b25154eac32965ee9e125fcca91777b8de"
+      "bytes": 453308,
+      "sha256": "60153af3fc4dd061bd8703388676f6f7002e1c0524a4126195c49282ee800e64"
     },
     {
       "path": "assets/favicon.svg",
@@ -64,13 +64,13 @@
     },
     {
       "path": "assets/foundation-v2.css",
-      "bytes": 15800,
-      "sha256": "2e7289aa6558dbee9266e2ed4711291f35b76fc521b7cbe2f92764d5081ffd8c"
+      "bytes": 16073,
+      "sha256": "f994216a2fe264adf67448870720d985ba46c40d5e794fd2f5f7d5af960011cc"
     },
     {
       "path": "assets/foundation-v2.js",
-      "bytes": 17862,
-      "sha256": "776f63bcc39e4093d0c8d1a557f474c68189109b9dfec11552b8b2792c4f8573"
+      "bytes": 18289,
+      "sha256": "850e08517638b323f29dc603acd95af1348fb11e96b367e7779b0fc670f569be"
     },
     {
       "path": "assets/reports/2026-12-04/cgal.svg",
@@ -110,7 +110,7 @@
     {
       "path": "assets/reports/2026-12-04-v2/integration.svg",
       "bytes": 2532,
-      "sha256": "8542e2a8cb87fc150d60f1e3c1c1b61c47a527a0b00ed817ad27ba9daa0842aa"
+      "sha256": "9ce4b2949d811211235d4f1a4eb9c7c8f75547fc1cb79e246c1a5b15f5fb06c1"
     },
     {
       "path": "assets/reports/2026-12-04-v2/occt.svg",
@@ -159,8 +159,8 @@
     },
     {
       "path": "downloads/foundation-catalog-20261204.json",
-      "bytes": 93080,
-      "sha256": "e6a8e501599adbc118a2fa98083ed507dad1c44c8b8fc7f844c45c8ea995f178"
+      "bytes": 93417,
+      "sha256": "1fd5a68511ac61008ed2b1af214db8fa46d6dfcea044c7bd92a799e69bb6562d"
     },
     {
       "path": "downloads/foundation-content-review-20261204.md",
@@ -254,13 +254,13 @@
     },
     {
       "path": "downloads/foundation-guide-v2-20261204.md",
-      "bytes": 18542,
-      "sha256": "83a5c3dc09dcde0e1386ab70138b4f9c18c3887b8bcb32489eef4145e66d0732"
+      "bytes": 23794,
+      "sha256": "1cd5183d5ea04de4c030172e4998017b9d5f93c9fadd2a03305943f341dbce65"
     },
     {
       "path": "downloads/foundation-reading-v2-20261204.zip",
-      "bytes": 1297695,
-      "sha256": "50cbd45b3dc389a749b889da214cead813c725bee982592082506d6320abf892"
+      "bytes": 1299865,
+      "sha256": "bf3334433ed1afbf78a1f10ba032f89f959157d90ca13e5604281cdc3746cfe3"
     },
     {
       "path": "downloads/foundation-repositories.json",
@@ -294,8 +294,8 @@
     },
     {
       "path": "downloads/foundation-review-v2-20261204.md",
-      "bytes": 2069,
-      "sha256": "f812868008ccc23d28dc836ea9c126120c200761137b2b96db9571f696d5d368"
+      "bytes": 2600,
+      "sha256": "792f9070ed4df7ab4c7c6866aa1c5a26d663ede44c5e65e16348b498bd75b6a1"
     },
     {
       "path": "downloads/foundation-source-index-20261204.json",
@@ -334,8 +334,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 5249,
-      "sha256": "7abaa044ceed1e2a82b3fceeb5a4838d566aff68a5d527684938ca09fe09f253"
+      "bytes": 5299,
+      "sha256": "bf2d5bb9168197e683734adbf5910ef163e7e2b84d7afeb7c2180a9fe0cd1894"
     }
   ]
 }

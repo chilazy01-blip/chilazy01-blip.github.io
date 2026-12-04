@@ -53,6 +53,8 @@
 .foundation-org-table th:first-child{width:29%}
 .foundation-detail-intro{margin-top:16px;font-size:16px}
 .foundation-catalog{max-width:1200px;margin:auto}
+.foundation-catalog-scope{font-size:16px!important;line-height:1.85!important;border-left:3px solid #8fbeb3;background:#edf5f3;padding:13px 16px;margin-top:16px}
+.foundation-catalog-scope a{color:#006b64;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .catalog-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px}
 .catalog-tabs a{display:inline-block;font-size:15px;padding:8px 12px;border:1px solid #cfdee5;border-radius:8px;background:#fff;color:#42687a}
 .catalog-tabs a[aria-current]{background:#e5f1ed;border-color:#a0cbbf;color:#006b64;font-weight:700}

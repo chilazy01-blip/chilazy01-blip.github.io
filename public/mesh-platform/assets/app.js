@@ -207,7 +207,7 @@
       document.title = (briefing ? MB.data.slides.find(function (s) { return s.id === current.page; }).label + ' · ' + r.title : architecture ? pageNames[current.page] + ' · ' + r.title : r.title) + ' | AI 原生网格平台';
     } else {
       html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : current.area === 'catalog' ? MB.catalog(current.catalogType,current.catalogFocus) : currentSources() + sources();
-      document.title = (current.area === 'catalog' ? (current.catalogType === 'data' ? '27 组完整数据清单' : '58 个完整接口清单') : { plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
+      document.title = (current.area === 'catalog' ? (current.catalogType === 'data' ? '27 组本轮数据草案' : '58 项本轮接口草案') : { plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
     }
     main.innerHTML = html;
     updatePresentation();
