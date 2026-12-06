@@ -1,0 +1,58 @@
+{
+  "record_id": "rec_conventional_oven_with_dropdown_door_680e366b469a4c62910de3d4c86613cd",
+  "source": {
+    "author": "Zhaomou Song",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_conventional_oven_with_dropdown_door_680e366b469a4c62910de3d4c86613cd"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "9adfafed5eb4723c1777316f6c969747c0f637a6e53394d1c4058940714ef722",
+    "PHYSICS.json": "9e08fbcb58c809748be0008501328b941027ffd9088d5578502078060742dbcb",
+    "MATERIAL_DOMAINS.json": "e463abb88f743f70bc8bffd4eaf237923cab1b7c64896cd3d54c7bd7a6aaf03c",
+    "SOFT_BODY_MATERIAL_MESH.npz": "96ec0d1b28aaf2387e22f3c4fa5e682d5f797ed47bf25c06567201432420a9ee",
+    "model.png": "c138d6c1bc4d374cf2181b5dc279808899605de410c76aac3c477ddcba0a488b",
+    "domains.png": "d5726c83f5e31a4b5cac51ad9a68668122c1b1c1edfac236a2ffafb5242bf38c",
+    "tetra-section.png": "0d1023ecdfa6508cca89b177dc98c4f85673b209c19b71daea77bfbc0c5a5a36"
+  },
+  "files": {},
+  "images": [
+    "model.png",
+    "domains.png",
+    "tetra-section.png"
+  ],
+  "model": {
+    "extent_m": [
+      0.6660000000000001,
+      0.629,
+      0.81
+    ],
+    "triangles": 828
+  },
+  "domains": {
+    "domain_count": 11,
+    "family_mass_kg": {
+      "rubber_unidentified_compound": 0.14520000000000005,
+      "steel": 363.54525158207815,
+      "glass": 4.70655
+    },
+    "interpretation": "Dots mark CAD domain centres; masses are nominal."
+  },
+  "section": {
+    "domain_id": 1,
+    "body": "body",
+    "material": "rubber_unidentified_compound__ownership_100",
+    "section_axis": "z",
+    "section_position_m": 0.0057737229880882035,
+    "crossed_cells": 211,
+    "domain_cells": 230,
+    "total_cells": 829
+  }
+}
