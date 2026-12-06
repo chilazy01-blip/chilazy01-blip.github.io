@@ -13,6 +13,18 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_air_fryer_with_pullout_basket_bb7aef48b7e5422ab4eee42a953ad927",
+      "category": "air_fryer_with_pullout_basket",
+      "file": "assets/rec_air_fryer_with_pullout_basket_bb7aef48b7e5422ab4eee42a953ad927.zip",
+      "sha256": "b22993c23956f3df0909968cb8116406de2c1aa1cbedd2616cdc53a836ac8fcf",
+      "bytes": 258801,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_air_fryer_with_pullout_basket_bb7aef48b7e5422ab4eee42a953ad927",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_air_purifier_with_filter_door_0008",
       "category": "air_purifier_with_filter_door",
       "file": "assets/rec_air_purifier_with_filter_door_0008.zip",
@@ -97,6 +109,18 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_articulated_task_lamp_6bf6f6cd53254d98b2f5dae048a7f762",
+      "category": "articulated_task_lamp",
+      "file": "assets/rec_articulated_task_lamp_6bf6f6cd53254d98b2f5dae048a7f762.zip",
+      "sha256": "bcc8e77d02a312be354cef2fff01d81975015656db5f26277b5f138fad3d1069",
+      "bytes": 19075,
+      "soft_mesh": false,
+      "new_delivery": false,
+      "author": "Zhaomou Song",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_articulated_task_lamp_6bf6f6cd53254d98b2f5dae048a7f762",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_articulated_task_lamp_9b48b4a0694e48ee98188cf4f074ab02",
       "category": "articulated_task_lamp",
       "file": "assets/rec_articulated_task_lamp_9b48b4a0694e48ee98188cf4f074ab02.zip",
@@ -130,6 +154,18 @@
       "new_delivery": true,
       "author": "Zhaomou Song",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_bench_vise_with_prismatic_jaw_0005",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_bench_vise_with_prismatic_jaw_20b476fff0274a2ab363809af970b95e",
+      "category": "bench_vise_with_prismatic_jaw",
+      "file": "assets/rec_bench_vise_with_prismatic_jaw_20b476fff0274a2ab363809af970b95e.zip",
+      "sha256": "bc0d9b661257639843c1ed77f53733a956134488e10f195ff6674edbd4afac67",
+      "bytes": 105537,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_bench_vise_with_prismatic_jaw_20b476fff0274a2ab363809af970b95e",
       "license": "CC BY 4.0"
     },
     {
@@ -190,6 +226,54 @@
       "new_delivery": false,
       "author": "RuiningLi",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_bench_vise_with_prismatic_jaw_d70a987ac802416cb23ad1ad4bf81644",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_branching_tree_with_two_independent_rotary_branches_eb60c26ca4b94beaad24c1535448cdbb",
+      "category": "branching_tree_with_two_independent_rotary_branches",
+      "file": "assets/rec_branching_tree_with_two_independent_rotary_branches_eb60c26ca4b94beaad24c1535448cdbb.zip",
+      "sha256": "674dcc605075eb8191e2602ca7a7a27b394609759ccb981ea31cc82d10e649e4",
+      "bytes": 22278,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_branching_tree_with_two_independent_rotary_branches_eb60c26ca4b94beaad24c1535448cdbb",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_ceiling_fan_dc4be6cc7298467aba2cddb349615fb8",
+      "category": "ceiling_fan",
+      "file": "assets/rec_ceiling_fan_dc4be6cc7298467aba2cddb349615fb8.zip",
+      "sha256": "eae3bf3797f064e4fafc96e2058c59ec697f5b44f4853cfd7ede4abddecd1e5e",
+      "bytes": 181300,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_ceiling_fan_dc4be6cc7298467aba2cddb349615fb8",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_clamp_meter_with_hinged_jaw_and_rotary_selector_7b21fc68b2cf41da8cfae7bd25b50ced",
+      "category": "clamp_meter_with_hinged_jaw_and_rotary_selector",
+      "file": "assets/rec_clamp_meter_with_hinged_jaw_and_rotary_selector_7b21fc68b2cf41da8cfae7bd25b50ced.zip",
+      "sha256": "8d8c17188ca9755ece30488f6e9da69b75f683bd3ba92d5820ee044e28a78816",
+      "bytes": 56112,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_clamp_meter_with_hinged_jaw_and_rotary_selector_7b21fc68b2cf41da8cfae7bd25b50ced",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_coaxial_rotary_stack_7536956746ff4394be38dad2302ceed1",
+      "category": "coaxial_rotary_stack",
+      "file": "assets/rec_coaxial_rotary_stack_7536956746ff4394be38dad2302ceed1.zip",
+      "sha256": "c07286c378d64016b24760ffca4d57c6f6c98707583c3b7015e14c54a984a161",
+      "bytes": 91804,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_coaxial_rotary_stack_7536956746ff4394be38dad2302ceed1",
       "license": "CC BY 4.0"
     },
     {
@@ -397,6 +481,18 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_dishwasher_with_dropdown_door_and_sliding_racks_0b608912a6bd4b2f98e422d35eaf4d96",
+      "category": "dishwasher_with_dropdown_door_and_sliding_racks",
+      "file": "assets/rec_dishwasher_with_dropdown_door_and_sliding_racks_0b608912a6bd4b2f98e422d35eaf4d96.zip",
+      "sha256": "90c3ddcb63ffc5d579db283c1e710e172d60c556928fe537103173c5895ebd41",
+      "bytes": 45994,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_dishwasher_with_dropdown_door_and_sliding_racks_0b608912a6bd4b2f98e422d35eaf4d96",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_dishwasher_with_dropdown_door_and_sliding_racks_11149fda5e9f4bc48c6a31d416e25a14",
       "category": "dishwasher_with_dropdown_door_and_sliding_racks",
       "file": "assets/rec_dishwasher_with_dropdown_door_and_sliding_racks_11149fda5e9f4bc48c6a31d416e25a14.zip",
@@ -481,6 +577,18 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_dual_independent_finger_chains_b21d8c92db7447048b343c79d723c132",
+      "category": "dual_independent_finger_chains",
+      "file": "assets/rec_dual_independent_finger_chains_b21d8c92db7447048b343c79d723c132.zip",
+      "sha256": "4e11797e0018b0ca9add26eedcaa4246ef6d7efc1d7af041ffecfdb32e888b2a",
+      "bytes": 41143,
+      "soft_mesh": true,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_dual_independent_finger_chains_b21d8c92db7447048b343c79d723c132",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_easel_14379944377a405091aee6101d4378d2",
       "category": "easel",
       "file": "assets/rec_easel_14379944377a405091aee6101d4378d2.zip",
@@ -505,6 +613,30 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_easel_479494b54cfe443784ec6311796b76b9",
+      "category": "easel",
+      "file": "assets/rec_easel_479494b54cfe443784ec6311796b76b9.zip",
+      "sha256": "1413f98a673c46f23bdfb71b07700af1b261fe19b8d48eb368eeab5e932665d9",
+      "bytes": 59013,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_easel_479494b54cfe443784ec6311796b76b9",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_easel_b213a0b4f3db4327ba2d687ef3e5fd3a",
+      "category": "easel",
+      "file": "assets/rec_easel_b213a0b4f3db4327ba2d687ef3e5fd3a.zip",
+      "sha256": "d36c3c3ef53494956526557fc3defb3c8855dee40db2803f2ed14e6f58983ed5",
+      "bytes": 21733,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_easel_b213a0b4f3db4327ba2d687ef3e5fd3a",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_easel_cf9070a8adc742a18802962bd238b67c",
       "category": "easel",
       "file": "assets/rec_easel_cf9070a8adc742a18802962bd238b67c.zip",
@@ -526,6 +658,18 @@
       "new_delivery": true,
       "author": "RuiningLi",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_espresso_machine_with_articulated_components_149338a1042e48f4be68d8ffda49fe12",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_faucet_with_side_handle_294280f0c5664dbd930902ffe71da4b2",
+      "category": "faucet_with_side_handle",
+      "file": "assets/rec_faucet_with_side_handle_294280f0c5664dbd930902ffe71da4b2.zip",
+      "sha256": "dd534a8e4fff888f1f33b380d145feb621a4f260f08195c47c295ad54af26955",
+      "bytes": 57332,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "Zhaomou Song",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_faucet_with_side_handle_294280f0c5664dbd930902ffe71da4b2",
       "license": "CC BY 4.0"
     },
     {
@@ -565,6 +709,18 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_faucet_with_side_handle_aada375619074e9a94fccd3fc2cefecc",
+      "category": "faucet_with_side_handle",
+      "file": "assets/rec_faucet_with_side_handle_aada375619074e9a94fccd3fc2cefecc.zip",
+      "sha256": "da296236ee68f4d772c432ad187981c8ec26126d363978e0be5e53cd8d3c018b",
+      "bytes": 388791,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_faucet_with_side_handle_aada375619074e9a94fccd3fc2cefecc",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_faucet_with_side_handle_cc45ddf8a7bd476293c403eed29f56fa",
       "category": "faucet_with_side_handle",
       "file": "assets/rec_faucet_with_side_handle_cc45ddf8a7bd476293c403eed29f56fa.zip",
@@ -598,6 +754,18 @@
       "new_delivery": true,
       "author": "mattzh72",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_fidget_toy_6f39297c955846d7a9b7b9373a8b9749",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_fingerlike_phalanx_chain_0004",
+      "category": "fingerlike_phalanx_chain",
+      "file": "assets/rec_fingerlike_phalanx_chain_0004.zip",
+      "sha256": "1c8b5127f465a4cbc90341bd64766f51e46e083cf0cae90d4e3d8f2d2e06f55d",
+      "bytes": 187315,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_fingerlike_phalanx_chain_0004",
       "license": "CC BY 4.0"
     },
     {
@@ -697,6 +865,18 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_food_processor_with_feed_pusher_c0683263546a4a48ad440a73f4a403b9",
+      "category": "food_processor_with_feed_pusher",
+      "file": "assets/rec_food_processor_with_feed_pusher_c0683263546a4a48ad440a73f4a403b9.zip",
+      "sha256": "ea85d726474a68f41801a9ff31439f504a471e9f79120453e33dd6a4ec21727a",
+      "bytes": 336050,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_food_processor_with_feed_pusher_c0683263546a4a48ad440a73f4a403b9",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_hinged_window_or_hatch_0a930fd9bedb4c4399a9162cc5a02162",
       "category": "hinged_window_or_hatch",
       "file": "assets/rec_hinged_window_or_hatch_0a930fd9bedb4c4399a9162cc5a02162.zip",
@@ -706,6 +886,18 @@
       "new_delivery": true,
       "author": "RuiningLi",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_hinged_window_or_hatch_0a930fd9bedb4c4399a9162cc5a02162",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_hinged_window_or_hatch_1df0400b5fdd4d94858e45f6ccff821e",
+      "category": "hinged_window_or_hatch",
+      "file": "assets/rec_hinged_window_or_hatch_1df0400b5fdd4d94858e45f6ccff821e.zip",
+      "sha256": "5648c2a7b928092369156306a0bd39b52c8c030759a951437f23d3aa75657a7c",
+      "bytes": 67768,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_hinged_window_or_hatch_1df0400b5fdd4d94858e45f6ccff821e",
       "license": "CC BY 4.0"
     },
     {
@@ -730,6 +922,18 @@
       "new_delivery": false,
       "author": "mattzh72",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_hingeddoor_cabinet_29e52396e3fe496c9b851a10ffc1f45f",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_hingeddoor_cabinet_2d6fa6b83b9347849d672c5bad1990dc",
+      "category": "hingeddoor_cabinet",
+      "file": "assets/rec_hingeddoor_cabinet_2d6fa6b83b9347849d672c5bad1990dc.zip",
+      "sha256": "7b91ca9ab047f03d69a660bcbc4036b46d99ef9b6eba384c5e8bf127c3850026",
+      "bytes": 23899,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_hingeddoor_cabinet_2d6fa6b83b9347849d672c5bad1990dc",
       "license": "CC BY 4.0"
     },
     {
@@ -829,6 +1033,18 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_louvered_shutter_assembly_d2759605eb0f4d49bdb825400e4fb507",
+      "category": "louvered_shutter_assembly",
+      "file": "assets/rec_louvered_shutter_assembly_d2759605eb0f4d49bdb825400e4fb507.zip",
+      "sha256": "a14e183d69cbdd87c9e4d9372d3832d468a97d5f695ca1856008736f52c422d4",
+      "bytes": 30311,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_louvered_shutter_assembly_d2759605eb0f4d49bdb825400e4fb507",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_mastmounted_fork_carriage_08403335d18448a6985c8c07dc4b0135",
       "category": "mastmounted_fork_carriage",
       "file": "assets/rec_mastmounted_fork_carriage_08403335d18448a6985c8c07dc4b0135.zip",
@@ -886,6 +1102,30 @@
       "new_delivery": true,
       "author": "mattzh72",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_opposed_twinslide_gripper_982fd2d661e74041b5ee0f0ac4052010",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_orthogonal_xy_stage_ef91c1fb4f60488b997e007291ce9ac6",
+      "category": "orthogonal_xy_stage",
+      "file": "assets/rec_orthogonal_xy_stage_ef91c1fb4f60488b997e007291ce9ac6.zip",
+      "sha256": "68017d9f20fb855c062bb0d6aa3584dd81a538df63df4a5ba1d8243d41542617",
+      "bytes": 22004,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_orthogonal_xy_stage_ef91c1fb4f60488b997e007291ce9ac6",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_overshot_waterwheel_9dce3fb362a54131881f7ae8bc32a471",
+      "category": "overshot_waterwheel",
+      "file": "assets/rec_overshot_waterwheel_9dce3fb362a54131881f7ae8bc32a471.zip",
+      "sha256": "e070ace67367476d0e38db8691a24271a40abfe3e5a22770eef248982f3fc96b",
+      "bytes": 53785,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_overshot_waterwheel_9dce3fb362a54131881f7ae8bc32a471",
       "license": "CC BY 4.0"
     },
     {
@@ -985,6 +1225,18 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_pushpull_plunger_chain_813da5de81434fbd994b9b766271e5bb",
+      "category": "pushpull_plunger_chain",
+      "file": "assets/rec_pushpull_plunger_chain_813da5de81434fbd994b9b766271e5bb.zip",
+      "sha256": "de477bbd293b5c29f092b1b9925c63575759401b029479e5f9d620fd8f1ab9cf",
+      "bytes": 24697,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_pushpull_plunger_chain_813da5de81434fbd994b9b766271e5bb",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_pushpull_plunger_chain_c89fe24895d849879d484ce4d5c86e6d",
       "category": "pushpull_plunger_chain",
       "file": "assets/rec_pushpull_plunger_chain_c89fe24895d849879d484ce4d5c86e6d.zip",
@@ -1006,6 +1258,18 @@
       "new_delivery": true,
       "author": "RuiningLi",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_range_hood_with_articulated_controls_043699cc00104920a12e324de17e4d5c",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_range_hood_with_articulated_controls_edc3903f43544ba0b02b3837c8225bbf",
+      "category": "range_hood_with_articulated_controls",
+      "file": "assets/rec_range_hood_with_articulated_controls_edc3903f43544ba0b02b3837c8225bbf.zip",
+      "sha256": "9073cccc3cb5d9eea60bb3008429e3a866febc3db47277225c1d01125b93dcf4",
+      "bytes": 147013,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_range_hood_with_articulated_controls_edc3903f43544ba0b02b3837c8225bbf",
       "license": "CC BY 4.0"
     },
     {
@@ -1093,6 +1357,30 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_revoluteprismatic_chain_6d0102257fa745f7b121294fa43e3814",
+      "category": "revoluteprismatic_chain",
+      "file": "assets/rec_revoluteprismatic_chain_6d0102257fa745f7b121294fa43e3814.zip",
+      "sha256": "364c6595c5f8afbd43a70cf55fd25f6eb478b75e49aeb550219e7ad1f176a2ec",
+      "bytes": 15975,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_revoluteprismatic_chain_6d0102257fa745f7b121294fa43e3814",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_revoluterevoluteprismatic_chain_0004",
+      "category": "revoluterevoluteprismatic_chain",
+      "file": "assets/rec_revoluterevoluteprismatic_chain_0004.zip",
+      "sha256": "c4dd0903c4e63a694a7defd2cf055537d317454a85736ba9bacf880f1a0c1867",
+      "bytes": 35599,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_revoluterevoluteprismatic_chain_0004",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_revolving_door_e607561ffb4b4ed28ca75486bcb4b67f",
       "category": "revolving_door",
       "file": "assets/rec_revolving_door_e607561ffb4b4ed28ca75486bcb4b67f.zip",
@@ -1114,6 +1402,18 @@
       "new_delivery": true,
       "author": "shawlyu",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_roof_vent_tower_with_hinged_flap_4d05d48043b14047bfef7911d5c8513d",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_rotary_base_with_vertical_slide_e0f6d0662427403b92747c937523566e",
+      "category": "rotary_base_with_vertical_slide",
+      "file": "assets/rec_rotary_base_with_vertical_slide_e0f6d0662427403b92747c937523566e.zip",
+      "sha256": "8f15152633d7fd3546413298935ef9aeb2f7063483a9097e5b66e08af208b4b4",
+      "bytes": 53753,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_rotary_base_with_vertical_slide_e0f6d0662427403b92747c937523566e",
       "license": "CC BY 4.0"
     },
     {
@@ -1213,6 +1513,30 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_simple_drying_rack_da39b4897695482caeec2c1ddb18c74e",
+      "category": "simple_drying_rack",
+      "file": "assets/rec_simple_drying_rack_da39b4897695482caeec2c1ddb18c74e.zip",
+      "sha256": "4393a0f830e634b66cc09f58fb6d70afcaddf7e25150e2fd9702cf14a275bee5",
+      "bytes": 116903,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "shawlyu",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_simple_drying_rack_da39b4897695482caeec2c1ddb18c74e",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_single_continuous_rotary_shaft_e3238f1c90e44ff49791fd92e7ba91d2",
+      "category": "single_continuous_rotary_shaft",
+      "file": "assets/rec_single_continuous_rotary_shaft_e3238f1c90e44ff49791fd92e7ba91d2.zip",
+      "sha256": "7cb0c38434be15db5714d4d155110a22dba67b838b95a099fe8be23664d92d7a",
+      "bytes": 51651,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_single_continuous_rotary_shaft_e3238f1c90e44ff49791fd92e7ba91d2",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_single_prismatic_slider_c54d9aed2a934cc8afdffa6bdce42101",
       "category": "single_prismatic_slider",
       "file": "assets/rec_single_prismatic_slider_c54d9aed2a934cc8afdffa6bdce42101.zip",
@@ -1261,6 +1585,30 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_single_revolute_hinge_a4a37e53d64d4805a9889be13646cbc9",
+      "category": "single_revolute_hinge",
+      "file": "assets/rec_single_revolute_hinge_a4a37e53d64d4805a9889be13646cbc9.zip",
+      "sha256": "d144f81b4c8525618c43d91672c6ca1a325a4861125714f264b623ce1dba4c5c",
+      "bytes": 121463,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_single_revolute_hinge_a4a37e53d64d4805a9889be13646cbc9",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_single_revolute_hinge_e241c9554db44077983865297db66b8c",
+      "category": "single_revolute_hinge",
+      "file": "assets/rec_single_revolute_hinge_e241c9554db44077983865297db66b8c.zip",
+      "sha256": "03c8d0215bf03b008727daf9bc39293828cad7eb35b3db7835434b22a20fbe8b",
+      "bytes": 151931,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_single_revolute_hinge_e241c9554db44077983865297db66b8c",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_single_revolute_hinge_f5920d6dd45d4e21b22c248f1412b228",
       "category": "single_revolute_hinge",
       "file": "assets/rec_single_revolute_hinge_f5920d6dd45d4e21b22c248f1412b228.zip",
@@ -1270,6 +1618,18 @@
       "new_delivery": true,
       "author": "mattzh72",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_single_revolute_hinge_f5920d6dd45d4e21b22c248f1412b228",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_single_roll_axis_module_d95a9b43d56641ae89758f4aa4c48bf5",
+      "category": "single_roll_axis_module",
+      "file": "assets/rec_single_roll_axis_module_d95a9b43d56641ae89758f4aa4c48bf5.zip",
+      "sha256": "23614fa15dff9a1acb889959c3e2ae8e58997a1f69b1946e110d7d1f4f037512",
+      "bytes": 95079,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_single_roll_axis_module_d95a9b43d56641ae89758f4aa4c48bf5",
       "license": "CC BY 4.0"
     },
     {
@@ -1309,6 +1669,30 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_standing_desk_with_synchronous_telescoping_legs_and_articulated_controls_998e670229344a329b1b6255bb77dfc6",
+      "category": "standing_desk_with_synchronous_telescoping_legs_and_articulated_controls",
+      "file": "assets/rec_standing_desk_with_synchronous_telescoping_legs_and_articulated_controls_998e670229344a329b1b6255bb77dfc6.zip",
+      "sha256": "0da19a42871132313634208e99d96de9f64b07f575bf8bb786465dcd8503d523",
+      "bytes": 27828,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_standing_desk_with_synchronous_telescoping_legs_and_articulated_controls_998e670229344a329b1b6255bb77dfc6",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_threejoint_prismatic_chain_b567422b940b4ad6976622351285e812",
+      "category": "threejoint_prismatic_chain",
+      "file": "assets/rec_threejoint_prismatic_chain_b567422b940b4ad6976622351285e812.zip",
+      "sha256": "129c8cff967824eb69aaf3f5ec8cfa41675318256ea1a3381b0fb33b3f28579e",
+      "bytes": 26287,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_threejoint_prismatic_chain_b567422b940b4ad6976622351285e812",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_threestage_telescoping_slide_7b97ae7e76904a578cc73cb9f9cfa837",
       "category": "threestage_telescoping_slide",
       "file": "assets/rec_threestage_telescoping_slide_7b97ae7e76904a578cc73cb9f9cfa837.zip",
@@ -1321,6 +1705,18 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_threestage_telescoping_slide_807f1681f4424a39a63442168f45ba98",
+      "category": "threestage_telescoping_slide",
+      "file": "assets/rec_threestage_telescoping_slide_807f1681f4424a39a63442168f45ba98.zip",
+      "sha256": "99767f876b446dfc14e958216e1ed4ace527b5aada547a02cbb06d36b31726c9",
+      "bytes": 38264,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_threestage_telescoping_slide_807f1681f4424a39a63442168f45ba98",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_tilting_fan_121f11bc2661477b9da722dbe7606a6c",
       "category": "tilting_fan",
       "file": "assets/rec_tilting_fan_121f11bc2661477b9da722dbe7606a6c.zip",
@@ -1330,6 +1726,18 @@
       "new_delivery": true,
       "author": "shawlyu",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_tilting_fan_121f11bc2661477b9da722dbe7606a6c",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_twojoint_prismatic_chain_77481f162adc4f0ab9b62a417c7e951b",
+      "category": "twojoint_prismatic_chain",
+      "file": "assets/rec_twojoint_prismatic_chain_77481f162adc4f0ab9b62a417c7e951b.zip",
+      "sha256": "5c3324f47d9d06c6ee55e53408523e525690f60f265392ede837d8c4135b771d",
+      "bytes": 21018,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_twojoint_prismatic_chain_77481f162adc4f0ab9b62a417c7e951b",
       "license": "CC BY 4.0"
     },
     {
@@ -1357,6 +1765,18 @@
       "license": "CC BY 4.0"
     },
     {
+      "record_id": "rec_twostage_telescoping_slide_2e8223750d634889b60a67b324d7aa5b",
+      "category": "twostage_telescoping_slide",
+      "file": "assets/rec_twostage_telescoping_slide_2e8223750d634889b60a67b324d7aa5b.zip",
+      "sha256": "639da1594d4e121280e455952d6c7d90f4590eee36ac9069220387d1580cc007",
+      "bytes": 18328,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "RuiningLi",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_twostage_telescoping_slide_2e8223750d634889b60a67b324d7aa5b",
+      "license": "CC BY 4.0"
+    },
+    {
       "record_id": "rec_twostage_telescoping_slide_d17fb6235b2b4338a21d2924a29b6495",
       "category": "twostage_telescoping_slide",
       "file": "assets/rec_twostage_telescoping_slide_d17fb6235b2b4338a21d2924a29b6495.zip",
@@ -1379,7 +1799,31 @@
       "author": "shawlyu",
       "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_usb_drive_with_swivel_cover_68b82891d31544c1913bc62e72593762",
       "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_wall_thermostat_with_articulated_controls_57951fee217546d8911252ae6ebd7ea9",
+      "category": "wall_thermostat_with_articulated_controls",
+      "file": "assets/rec_wall_thermostat_with_articulated_controls_57951fee217546d8911252ae6ebd7ea9.zip",
+      "sha256": "fb6c8c0a58118eb0698fa7c15cc1d95390e03670295a17a15c5ce86e817b9ae9",
+      "bytes": 26667,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "shawlyu",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_wall_thermostat_with_articulated_controls_57951fee217546d8911252ae6ebd7ea9",
+      "license": "CC BY 4.0"
+    },
+    {
+      "record_id": "rec_zippo_lighter_a24ef00eca654271b56f60a12010a486",
+      "category": "zippo_lighter",
+      "file": "assets/rec_zippo_lighter_a24ef00eca654271b56f60a12010a486.zip",
+      "sha256": "4ccfc4e1089b6097b04843c7f955df63ee98d547bd74194bb9088922b4b95214",
+      "bytes": 30596,
+      "soft_mesh": false,
+      "new_delivery": true,
+      "author": "mattzh72",
+      "source": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_zippo_lighter_a24ef00eca654271b56f60a12010a486",
+      "license": "CC BY 4.0"
     }
   ],
-  "count": 115
+  "count": 152
 }

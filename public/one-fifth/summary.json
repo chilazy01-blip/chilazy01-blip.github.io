@@ -1,312 +1,275 @@
 {
   "denominator": 2158,
   "counts": {
-    "passed": 117,
-    "ran_failed": 1283,
+    "passed": 154,
+    "ran_failed": 64,
     "not_started": 28,
-    "interrupted": 730
+    "interrupted": 1912
   },
-  "pass_rate": 0.05421686746987952,
+  "pass_rate": 0.07136237256719184,
   "selected_ids_sha256": "2193a9d0ea8ce4d34b186e24c6d6c65f3b7e26ceb60c31cbea1158753dafbe3e",
   "population_sha256": "ffab9a29a6e90865c75cad08a08d9bc8fa82600d16a04da9e8d32af5cf2d80ea",
   "failure_types": {
-    "field_requirements": 1217,
-    "resource_limit": 37,
-    "geometry_failed": 25,
-    "tetra_failed": 1,
-    "field_evidence_failure": 1,
+    "resource_limit": 43,
+    "geometry_failed": 19,
     "compile_failed": 2
   },
   "unstarted_reasons": {
     "scope_hold": 28
   },
   "tetra": {
-    "unknown": 1543,
-    "required": 491,
-    "not_applicable": 99,
-    "passed": 25
+    "unknown": 1388,
+    "required": 606,
+    "not_applicable": 138,
+    "passed": 26
   },
-  "tetra_confirmed_required": 516,
-  "tetra_passed": 25,
-  "tetra_executed_failed": 1,
+  "tetra_confirmed_required": 632,
+  "tetra_passed": 26,
+  "tetra_executed_failed": 0,
   "agent": {
-    "ineligible": 985,
-    "insufficient_material_evidence": 232,
-    "none": 842,
-    "not_needed": 99
+    "ineligible": 1215,
+    "insufficient_material_evidence": 281,
+    "none": 517,
+    "not_needed": 131,
+    "component_review": 14
   },
-  "new_deliveries": 69,
+  "new_deliveries": 105,
   "verified_historical": 45,
-  "new_full_profile_deliveries": 72,
-  "upgraded_previous_references": 3,
+  "new_full_profile_deliveries": 109,
+  "upgraded_previous_references": 4,
   "started_utc": "2026-12-06T14:00:22.039074+00:00",
-  "measured_until_utc": "2026-12-06T15:34:19.594528+00:00",
-  "wall_seconds": 5637.56,
+  "measured_until_utc": "2026-12-06T17:05:10.398800+00:00",
+  "wall_seconds": 11088.36,
   "maximum_heavy_workers": 2,
   "usage": {
     "source_receipts": 2158,
-    "sdk_receipts": 1358,
-    "properties_receipts": 1353,
+    "sdk_receipts": 1758,
+    "properties_receipts": 1684,
     "downloaded_file_bytes": 30766326,
-    "compile_workers": 1266,
-    "compile_time_sdk_metadata_reads": 1142,
-    "metadata_workers": 166,
-    "verified_compile_cache": 92,
-    "verified_metadata_cache": 48,
-    "delivery_receipts": 72
+    "compile_workers": 1648,
+    "compile_time_sdk_metadata_reads": 1524,
+    "metadata_workers": 175,
+    "verified_compile_cache": 110,
+    "verified_metadata_cache": 57,
+    "delivery_receipts": 109
   },
-  "snapshot_utc": "2026-12-06T15:34:21.400378+00:00",
+  "snapshot_utc": "2026-12-06T17:05:19.698392+00:00",
   "native_new": 0,
   "FEM_new": 0,
   "completed_allowed_work": false,
-  "field_gaps_by_affected_asset": {
-    "material_ownership": 1217,
-    "representation": 1217,
-    "wall_thickness": 1217,
-    "density": 1217,
-    "elastic": 1217,
-    "material": 1217,
-    "structure": 1217
+  "budget_pending_assets": 0,
+  "component_accounting": {
+    "component_requests": 27,
+    "components_accepted": 53,
+    "components_agent_uncertain": 0,
+    "components_recheck_blocked": 0,
+    "components_not_assessed_budget": 0,
+    "components_packet_too_large": 0
   },
+  "agent_jobs_charged": 74.0,
+  "field_gaps_by_affected_asset": {},
   "categories": {
     "benchtop_monocular_laboratory_microscope": {
-      "ran_failed": 8,
-      "interrupted": 1
+      "interrupted": 9
     },
     "single_roll_axis_module": {
-      "ran_failed": 6,
-      "interrupted": 6
+      "interrupted": 11,
+      "passed": 1
     },
     "crane_tower": {
       "ran_failed": 8,
       "interrupted": 1
     },
     "toy_car": {
-      "ran_failed": 4,
-      "interrupted": 4
+      "interrupted": 8
     },
     "adjustable_weight_bench_with_hinged_backrest": {
-      "ran_failed": 6,
-      "interrupted": 3
+      "interrupted": 9
     },
     "air_conditioning_machine": {
-      "ran_failed": 4
+      "interrupted": 4
     },
     "air_fryer_with_pullout_basket": {
       "ran_failed": 2,
-      "passed": 1,
-      "interrupted": 1
+      "passed": 2
     },
     "air_pump_with_t_handle": {
-      "interrupted": 6,
-      "ran_failed": 2
+      "interrupted": 8
     },
     "air_purifier_with_filter_door": {
-      "interrupted": 3,
+      "interrupted": 6,
       "passed": 6,
-      "ran_failed": 4
+      "ran_failed": 1
     },
     "all_in_one_printer_with_scanner_lid_and_paper_tray": {
-      "interrupted": 1,
-      "ran_failed": 2
+      "interrupted": 3
     },
     "arcade_machine": {
       "interrupted": 5
     },
     "articulated_task_lamp": {
-      "interrupted": 4,
-      "passed": 3
+      "interrupted": 3,
+      "passed": 4
     },
     "astronomical_telescope_on_tripod": {
-      "interrupted": 9,
-      "ran_failed": 2
+      "interrupted": 11
     },
     "barrier_gate": {
-      "interrupted": 6,
-      "ran_failed": 8
+      "interrupted": 14
     },
     "bell_tower_with_swinging_bell": {
-      "interrupted": 3,
-      "ran_failed": 8
+      "interrupted": 11
     },
     "bench_vise_with_prismatic_jaw": {
-      "passed": 6,
-      "interrupted": 6
-    },
-    "bicycle_crankset_and_pedal_assembly": {
-      "interrupted": 3,
-      "ran_failed": 7
-    },
-    "bicycle_dropper_seatpost_assembly": {
-      "ran_failed": 6,
-      "interrupted": 1
-    },
-    "bicycle_fork_and_handlebar_assembly": {
-      "ran_failed": 8,
-      "interrupted": 3
-    },
-    "binoculars": {
-      "ran_failed": 5,
-      "interrupted": 4
-    },
-    "blender": {
-      "interrupted": 5,
-      "ran_failed": 11
-    },
-    "blimp": {
-      "ran_failed": 4,
+      "passed": 7,
       "interrupted": 5
     },
-    "box_fan_with_control_knob": {
-      "ran_failed": 10,
-      "interrupted": 4
+    "bicycle_crankset_and_pedal_assembly": {
+      "interrupted": 10
     },
-    "branching_tree_with_three_independent_rotary_branches": {
-      "ran_failed": 6,
-      "interrupted": 3
-    },
-    "branching_tree_with_two_independent_rotary_branches": {
-      "interrupted": 5,
-      "ran_failed": 4
-    },
-    "bread_maker_with_hinged_lid": {
-      "ran_failed": 4
-    },
-    "camcorder_with_flipout_screen": {
-      "ran_failed": 8,
-      "interrupted": 1
-    },
-    "camera_flash": {
-      "interrupted": 5,
-      "ran_failed": 5
-    },
-    "camera_lens": {
-      "ran_failed": 9,
+    "bicycle_dropper_seatpost_assembly": {
       "interrupted": 7
     },
+    "bicycle_fork_and_handlebar_assembly": {
+      "interrupted": 11
+    },
+    "binoculars": {
+      "interrupted": 9
+    },
+    "blender": {
+      "interrupted": 16
+    },
+    "blimp": {
+      "interrupted": 9
+    },
+    "box_fan_with_control_knob": {
+      "interrupted": 14
+    },
+    "branching_tree_with_three_independent_rotary_branches": {
+      "interrupted": 9
+    },
+    "branching_tree_with_two_independent_rotary_branches": {
+      "interrupted": 8,
+      "passed": 1
+    },
+    "bread_maker_with_hinged_lid": {
+      "interrupted": 4
+    },
+    "camcorder_with_flipout_screen": {
+      "interrupted": 9
+    },
+    "camera_flash": {
+      "interrupted": 10
+    },
+    "camera_lens": {
+      "interrupted": 16
+    },
     "candy_vending_machine": {
-      "ran_failed": 6,
-      "interrupted": 2
+      "interrupted": 8
     },
     "cannon": {
       "not_started": 10
     },
     "cantilever_articulated_arm": {
-      "interrupted": 5,
-      "ran_failed": 4
+      "interrupted": 9
     },
     "car_axles": {
-      "interrupted": 6,
-      "ran_failed": 5
+      "interrupted": 11
     },
     "car_sunroof_cassette": {
-      "ran_failed": 5,
-      "interrupted": 4
+      "interrupted": 9
     },
     "cash_register": {
-      "interrupted": 3,
-      "ran_failed": 2
+      "interrupted": 5
     },
     "casino_machine": {
-      "ran_failed": 5,
-      "interrupted": 3
+      "interrupted": 8
     },
     "cctv_mast_with_pantilt_camera_head": {
-      "ran_failed": 6,
-      "interrupted": 3
-    },
-    "ceiling_fan": {
-      "interrupted": 5,
-      "ran_failed": 3
-    },
-    "ceiling_light_fixture": {
-      "ran_failed": 10,
-      "interrupted": 7
-    },
-    "centrifugal_juicer_with_articulated_components": {
-      "ran_failed": 7,
-      "interrupted": 2
-    },
-    "chest_freezer_with_hinged_lid": {
-      "ran_failed": 7,
-      "interrupted": 2
-    },
-    "clamp_meter_with_hinged_jaw_and_rotary_selector": {
-      "ran_failed": 3,
-      "interrupted": 1
-    },
-    "clock_tower_with_rotating_hour_and_minute_hands": {
-      "interrupted": 5,
-      "ran_failed": 6
-    },
-    "coaxial_rotary_stack": {
       "interrupted": 8,
-      "ran_failed": 2
-    },
-    "conventional_oven_with_dropdown_door": {
-      "interrupted": 4,
-      "passed": 3,
-      "ran_failed": 2
-    },
-    "grill_with_hinged_lid": {
-      "interrupted": 5,
       "ran_failed": 1
     },
+    "ceiling_fan": {
+      "interrupted": 7,
+      "passed": 1
+    },
+    "ceiling_light_fixture": {
+      "interrupted": 17
+    },
+    "centrifugal_juicer_with_articulated_components": {
+      "interrupted": 9
+    },
+    "chest_freezer_with_hinged_lid": {
+      "interrupted": 9
+    },
+    "clamp_meter_with_hinged_jaw_and_rotary_selector": {
+      "interrupted": 3,
+      "passed": 1
+    },
+    "clock_tower_with_rotating_hour_and_minute_hands": {
+      "interrupted": 9,
+      "ran_failed": 2
+    },
+    "coaxial_rotary_stack": {
+      "interrupted": 9,
+      "passed": 1
+    },
+    "conventional_oven_with_dropdown_door": {
+      "interrupted": 6,
+      "passed": 3
+    },
+    "grill_with_hinged_lid": {
+      "interrupted": 6
+    },
     "keyboard": {
-      "ran_failed": 8,
-      "interrupted": 2
+      "ran_failed": 9,
+      "interrupted": 1
     },
     "treasure_chest_with_hinged_lid": {
       "passed": 1
     },
     "dehumidifier_with_pullout_water_bucket": {
-      "ran_failed": 2,
-      "interrupted": 2
+      "interrupted": 4
     },
     "desk_with_drawer": {
-      "ran_failed": 4,
+      "ran_failed": 2,
+      "interrupted": 2,
       "passed": 3
     },
     "desktop_hole_punch_with_articulated_components": {
-      "ran_failed": 9
+      "interrupted": 9
     },
     "desktop_monitor_with_tilt_swivel_stand": {
       "passed": 4,
-      "ran_failed": 3,
-      "interrupted": 2
+      "ran_failed": 1,
+      "interrupted": 4
     },
     "desktop_pc_tower": {
       "passed": 6,
-      "ran_failed": 2,
-      "interrupted": 1
-    },
-    "desktop_pencil_sharpener_with_hand_crank_and_drawer": {
-      "ran_failed": 3,
-      "interrupted": 4
-    },
-    "desktop_stapler_with_hinged_top_arm": {
-      "ran_failed": 3,
-      "interrupted": 1
-    },
-    "digital_multimeter_with_tilt_stand_and_rotary_selector": {
-      "ran_failed": 4,
-      "interrupted": 2
-    },
-    "dishwasher_with_dropdown_door_and_sliding_racks": {
-      "interrupted": 2,
-      "passed": 3,
       "ran_failed": 3
     },
+    "desktop_pencil_sharpener_with_hand_crank_and_drawer": {
+      "interrupted": 7
+    },
+    "desktop_stapler_with_hinged_top_arm": {
+      "interrupted": 4
+    },
+    "digital_multimeter_with_tilt_stand_and_rotary_selector": {
+      "interrupted": 6
+    },
+    "dishwasher_with_dropdown_door_and_sliding_racks": {
+      "passed": 4,
+      "interrupted": 3,
+      "ran_failed": 1
+    },
     "display_freezer_with_sliding_glass_lids": {
-      "ran_failed": 9
+      "interrupted": 9
     },
     "dj_equipment": {
-      "ran_failed": 11,
-      "interrupted": 1
+      "interrupted": 12
     },
     "dock_loading_ramp": {
-      "ran_failed": 5,
-      "interrupted": 3
+      "interrupted": 8
     },
     "drawer_cabinet_with_sliding_drawers": {
       "passed": 4,
@@ -314,445 +277,374 @@
       "ran_failed": 1
     },
     "drillpress_tilt_table": {
-      "interrupted": 5,
-      "ran_failed": 10
+      "interrupted": 15
     },
     "drone": {
-      "ran_failed": 8,
-      "interrupted": 4
+      "interrupted": 12
     },
     "dual_independent_finger_chains": {
-      "ran_failed": 6,
-      "interrupted": 4
+      "interrupted": 9,
+      "passed": 1
     },
     "dualcolumn_lift_carriage": {
-      "ran_failed": 9,
-      "interrupted": 1
+      "interrupted": 9,
+      "ran_failed": 1
     },
     "dualrail_gantry_axis": {
-      "interrupted": 3,
-      "ran_failed": 7
+      "interrupted": 10
     },
     "easel": {
-      "ran_failed": 8,
-      "passed": 3,
-      "interrupted": 4
+      "interrupted": 10,
+      "passed": 5
     },
     "electric_kettle_with_hinged_lid": {
       "interrupted": 1
     },
     "electrical_cabinet_door": {
-      "interrupted": 2,
-      "ran_failed": 6
+      "interrupted": 8
     },
     "elevator": {
-      "interrupted": 7,
-      "ran_failed": 4
+      "interrupted": 11
     },
     "espresso_machine_with_articulated_components": {
       "passed": 1,
-      "ran_failed": 5
+      "interrupted": 5
     },
     "extension_ladder": {
-      "ran_failed": 8,
-      "interrupted": 8
+      "interrupted": 16
     },
     "faucet_with_side_handle": {
-      "ran_failed": 3,
-      "interrupted": 5,
-      "passed": 4
+      "interrupted": 6,
+      "passed": 6
     },
     "fidget_toy": {
-      "ran_failed": 6,
-      "passed": 2,
-      "interrupted": 4
+      "interrupted": 10,
+      "passed": 2
     },
     "film_clapperboard_with_hinged_slate": {
-      "ran_failed": 2,
-      "interrupted": 3
+      "interrupted": 5
     },
     "fingerlike_phalanx_chain": {
-      "ran_failed": 2,
-      "interrupted": 7
+      "interrupted": 8,
+      "passed": 1
     },
     "flatbed_scanner_with_hinged_lid": {
-      "interrupted": 3,
-      "ran_failed": 5
+      "interrupted": 8
     },
     "flip_phone": {
-      "ran_failed": 5
+      "interrupted": 5
     },
     "floodlight_mast_with_tilt_head": {
-      "ran_failed": 6,
-      "interrupted": 5
+      "interrupted": 11
     },
     "floor_lamp": {
       "passed": 8,
-      "ran_failed": 4,
-      "interrupted": 1
+      "interrupted": 4,
+      "ran_failed": 1
     },
     "floor_standing_drafting_table": {
-      "interrupted": 5,
-      "ran_failed": 4
+      "interrupted": 9
     },
     "planar_revolute_chain": {
-      "ran_failed": 18
+      "interrupted": 18
     },
     "folding_kick_scooter": {
-      "interrupted": 3,
-      "ran_failed": 6
+      "interrupted": 9
     },
     "food_processor_with_feed_pusher": {
-      "interrupted": 2,
-      "ran_failed": 6
+      "interrupted": 7,
+      "passed": 1
     },
     "fourjoint_revolute_chain": {
-      "ran_failed": 6,
-      "interrupted": 3
+      "interrupted": 9
     },
     "frontload_dryer": {
-      "ran_failed": 6,
-      "interrupted": 2
+      "interrupted": 8
     },
     "frontload_washing_machine": {
-      "ran_failed": 6,
-      "interrupted": 5
+      "interrupted": 11
     },
     "garden_gate": {
-      "ran_failed": 9
+      "interrupted": 9
     },
     "gear_assemblies": {
-      "ran_failed": 9
+      "interrupted": 8,
+      "ran_failed": 1
     },
     "glasses": {
-      "interrupted": 2,
-      "ran_failed": 7
+      "interrupted": 9
     },
     "globe": {
-      "interrupted": 3,
-      "ran_failed": 5
+      "interrupted": 8
     },
     "glove_compartment_door": {
-      "ran_failed": 4,
-      "interrupted": 3
+      "interrupted": 7
     },
     "graphics_card_with_cooling_fans": {
-      "ran_failed": 6,
-      "interrupted": 1
+      "interrupted": 7
     },
     "hand_truck_dolly": {
-      "ran_failed": 9
+      "interrupted": 9
     },
     "hinged_window_or_hatch": {
-      "passed": 2,
-      "ran_failed": 3,
-      "interrupted": 3
+      "passed": 3,
+      "interrupted": 5
     },
     "hingeddoor_cabinet": {
-      "passed": 6,
-      "interrupted": 3
-    },
-    "instrument_case_with_hinged_lid": {
-      "ran_failed": 6,
+      "passed": 7,
       "interrupted": 2
     },
+    "instrument_case_with_hinged_lid": {
+      "interrupted": 8
+    },
     "internet_router": {
-      "ran_failed": 6,
-      "interrupted": 3
+      "interrupted": 9
     },
     "jet_engine": {
-      "ran_failed": 4,
-      "interrupted": 4
+      "interrupted": 8
     },
     "joystick_mechanism": {
-      "interrupted": 2,
-      "ran_failed": 6
+      "interrupted": 8
     },
     "kick_scooter": {
-      "interrupted": 4,
-      "ran_failed": 4
+      "interrupted": 8
     },
     "knee_scooter": {
-      "interrupted": 4,
-      "ran_failed": 4
+      "interrupted": 8
     },
     "laptop_clamshell": {
-      "ran_failed": 6
+      "ran_failed": 4,
+      "interrupted": 2
     },
     "laptop_stand_with_articulated_height_adjustment": {
-      "interrupted": 6,
-      "ran_failed": 1,
+      "interrupted": 7,
       "passed": 1
     },
     "lazy_susan": {
-      "ran_failed": 7,
-      "passed": 1,
-      "interrupted": 2
-    },
-    "lighthouse_with_rotating_beacon_assembly": {
-      "ran_failed": 6,
-      "interrupted": 3
-    },
-    "linear_carriage_with_independent_rotary_endeffector": {
-      "interrupted": 8,
-      "ran_failed": 2
-    },
-    "lounge_chair_with_independent_backrest_and_footrest": {
-      "ran_failed": 5,
-      "interrupted": 1
-    },
-    "louvered_shutter_assembly": {
-      "ran_failed": 5,
-      "interrupted": 3,
+      "interrupted": 9,
       "passed": 1
     },
+    "lighthouse_with_rotating_beacon_assembly": {
+      "ran_failed": 3,
+      "interrupted": 6
+    },
+    "linear_carriage_with_independent_rotary_endeffector": {
+      "interrupted": 10
+    },
+    "lounge_chair_with_independent_backrest_and_footrest": {
+      "interrupted": 6
+    },
+    "louvered_shutter_assembly": {
+      "interrupted": 7,
+      "passed": 2
+    },
     "mailbox_with_front_access_door": {
-      "interrupted": 6,
-      "ran_failed": 2
+      "interrupted": 8
     },
     "mastmounted_fork_carriage": {
-      "ran_failed": 7,
-      "passed": 1,
-      "interrupted": 2
+      "interrupted": 9,
+      "passed": 1
     },
     "metronome": {
       "passed": 1,
-      "interrupted": 4,
-      "ran_failed": 3
+      "interrupted": 7
     },
     "microwave_oven": {
       "passed": 2,
-      "ran_failed": 5,
-      "interrupted": 1
+      "ran_failed": 2,
+      "interrupted": 4
     },
     "missile_launcher": {
       "not_started": 9
     },
     "miter_saw_arm_assembly": {
-      "ran_failed": 5
+      "interrupted": 5
     },
     "monitor_mount": {
-      "ran_failed": 8
+      "interrupted": 8
     },
     "motherboard": {
-      "ran_failed": 5
+      "interrupted": 3,
+      "ran_failed": 2
     },
     "multisegment_foldout_arm": {
-      "ran_failed": 5,
-      "interrupted": 4
+      "interrupted": 9
     },
     "uncategorized": {
       "passed": 2
     },
     "observation_wheel": {
-      "ran_failed": 9
+      "ran_failed": 6,
+      "interrupted": 3
     },
     "office_chair": {
-      "ran_failed": 7,
-      "interrupted": 1
+      "interrupted": 7,
+      "ran_failed": 1
     },
     "offsetaxis_rotary_stack": {
-      "ran_failed": 4,
-      "interrupted": 6
+      "interrupted": 10
     },
     "opposed_twinslide_gripper": {
-      "ran_failed": 5,
-      "interrupted": 4,
+      "interrupted": 9,
       "passed": 1
     },
     "orchestra_style_music_stand": {
-      "ran_failed": 8,
-      "interrupted": 1
+      "interrupted": 9
     },
     "orthogonal_xy_stage": {
-      "interrupted": 6,
-      "ran_failed": 4
-    },
-    "orthogonal_xz_stage": {
-      "interrupted": 7,
-      "ran_failed": 3
-    },
-    "orthogonal_yz_stage": {
-      "ran_failed": 8,
-      "interrupted": 2
-    },
-    "overbed_table": {
-      "ran_failed": 6,
-      "interrupted": 4
-    },
-    "overear_headphones_with_folding_earcups": {
-      "ran_failed": 6,
-      "interrupted": 2
-    },
-    "overshot_waterwheel": {
-      "ran_failed": 7,
-      "interrupted": 1,
+      "interrupted": 9,
       "passed": 1
     },
+    "orthogonal_xz_stage": {
+      "interrupted": 10
+    },
+    "orthogonal_yz_stage": {
+      "interrupted": 10
+    },
+    "overbed_table": {
+      "interrupted": 10
+    },
+    "overear_headphones_with_folding_earcups": {
+      "interrupted": 8
+    },
+    "overshot_waterwheel": {
+      "interrupted": 7,
+      "passed": 2
+    },
     "padlock_with_shackle": {
-      "interrupted": 2,
-      "ran_failed": 2
+      "interrupted": 4
     },
     "palm_with_multiple_uncoupled_finger_chains": {
-      "interrupted": 2,
-      "ran_failed": 4
+      "interrupted": 5,
+      "ran_failed": 1
     },
     "panini_press_with_clamshell_lid": {
-      "ran_failed": 3,
-      "interrupted": 3
+      "interrupted": 6
     },
     "paper_cutter_guillotine": {
-      "ran_failed": 6
+      "interrupted": 6
     },
     "paper_shredder_with_pullout_bin": {
       "interrupted": 4
     },
     "parabolic_dish_on_azimuth_elevation_mount": {
-      "interrupted": 5,
-      "ran_failed": 5
+      "interrupted": 10
     },
     "pedal_trash_bin_with_hinged_lid": {
       "passed": 4,
-      "ran_failed": 4
+      "interrupted": 4
     },
     "pet_door_flap": {
-      "ran_failed": 4,
-      "interrupted": 2,
+      "interrupted": 6,
       "passed": 1
     },
     "pickup_tailgate": {
-      "ran_failed": 4,
-      "interrupted": 5
+      "interrupted": 9
     },
     "pitchroll_module": {
-      "interrupted": 2,
-      "ran_failed": 7
+      "interrupted": 9
     },
     "platform_cart": {
-      "ran_failed": 4,
-      "interrupted": 4
+      "interrupted": 8
     },
     "playground_swing": {
-      "ran_failed": 3,
-      "interrupted": 6
+      "interrupted": 9
     },
     "portable_speaker_with_articulated_controls": {
-      "ran_failed": 7,
-      "interrupted": 2
+      "interrupted": 9
     },
     "portal_gantry_with_vertical_slide": {
-      "ran_failed": 5,
-      "interrupted": 4
+      "interrupted": 9
     },
     "prismaticrevolute_chain": {
-      "ran_failed": 7,
-      "passed": 1,
-      "interrupted": 1
+      "interrupted": 8,
+      "passed": 1
     },
     "prismaticrevoluteprismatic_chain": {
-      "ran_failed": 7,
-      "interrupted": 2
+      "interrupted": 9
     },
     "prismaticrevoluterevolute_chain": {
-      "ran_failed": 5,
-      "interrupted": 4
+      "interrupted": 9
     },
     "pump_bottle": {
       "ran_failed": 3,
-      "passed": 1,
-      "interrupted": 1
+      "interrupted": 1,
+      "passed": 1
     },
     "pushpull_plunger_chain": {
-      "ran_failed": 8,
-      "passed": 1
+      "interrupted": 7,
+      "passed": 2
     },
     "radial_arm_with_sliding_carriage": {
-      "interrupted": 5,
-      "ran_failed": 4
+      "interrupted": 9
     },
     "range_hood_with_articulated_controls": {
-      "ran_failed": 5,
-      "interrupted": 14,
-      "passed": 1
+      "interrupted": 18,
+      "passed": 2
     },
     "refrigerator_with_hinged_doors": {
-      "ran_failed": 2,
-      "passed": 6,
-      "interrupted": 1
+      "interrupted": 3,
+      "passed": 6
     },
     "remote": {
-      "ran_failed": 9,
-      "interrupted": 5,
+      "interrupted": 14,
       "passed": 1
     },
     "remote_weapon_station": {
       "not_started": 9
     },
     "retractable_bollard": {
-      "ran_failed": 7,
-      "interrupted": 1
+      "interrupted": 8
     },
     "retractable_utility_knife": {
-      "interrupted": 6,
-      "ran_failed": 3
+      "interrupted": 9
     },
     "revoluteprismatic_chain": {
-      "ran_failed": 7,
-      "interrupted": 2
+      "interrupted": 8,
+      "passed": 1
     },
     "revoluteprismaticrevolute_chain": {
-      "ran_failed": 7,
-      "interrupted": 2
+      "interrupted": 9
     },
     "revoluterevoluteprismatic_chain": {
-      "interrupted": 4,
-      "ran_failed": 5
+      "passed": 1,
+      "interrupted": 8
     },
     "revolving_door": {
-      "ran_failed": 5,
-      "interrupted": 2,
+      "interrupted": 7,
       "passed": 1
     },
     "rice_cooker": {
-      "interrupted": 3,
-      "ran_failed": 5
+      "interrupted": 8
     },
     "ring_light_on_stand": {
-      "interrupted": 2,
-      "ran_failed": 4
+      "interrupted": 6
     },
     "robotic_arms": {
-      "ran_failed": 6,
-      "interrupted": 5
+      "interrupted": 11
     },
     "robotic_leg": {
-      "interrupted": 5,
-      "ran_failed": 6
+      "interrupted": 11
     },
     "rolling_toolbox_with_telescoping_handle": {
-      "ran_failed": 3,
-      "interrupted": 4
+      "interrupted": 7
     },
     "rolling_walker": {
-      "interrupted": 2,
-      "ran_failed": 4
+      "interrupted": 6
     },
     "roof_vent_tower_with_hinged_flap": {
-      "ran_failed": 8,
-      "passed": 1,
-      "interrupted": 2
+      "interrupted": 10,
+      "passed": 1
     },
     "rotary_base_with_vertical_slide": {
-      "interrupted": 5,
-      "ran_failed": 5
+      "interrupted": 9,
+      "passed": 1
     },
     "rotary_table_with_tilting_trunnion": {
-      "ran_failed": 4,
-      "interrupted": 5
+      "interrupted": 9
     },
     "rotating_observatory_dome": {
-      "ran_failed": 4,
-      "interrupted": 1
+      "interrupted": 5
     },
     "screwcap_bottle": {
       "interrupted": 4,
@@ -760,274 +652,236 @@
       "ran_failed": 1
     },
     "screwin_light_bulb_with_socket": {
-      "ran_failed": 6,
-      "interrupted": 5
+      "interrupted": 11
     },
     "searchlight_tower": {
-      "interrupted": 4,
-      "ran_failed": 6
+      "interrupted": 10
     },
     "seesaw_teeter_totter": {
-      "ran_failed": 1
-    },
-    "serial_elbow_arm": {
-      "ran_failed": 8,
       "interrupted": 1
     },
+    "serial_elbow_arm": {
+      "interrupted": 9
+    },
     "service_access_panel": {
-      "ran_failed": 4,
-      "interrupted": 3
+      "interrupted": 7
     },
     "sewing_box_with_simple_hinged_lid": {
       "passed": 4,
-      "ran_failed": 2,
-      "interrupted": 4
+      "interrupted": 6
     },
     "shoulderelbowwrist_arm": {
-      "interrupted": 5,
-      "ran_failed": 4
+      "interrupted": 9
     },
     "simple_aframe_step_ladder": {
-      "interrupted": 4,
-      "ran_failed": 4,
+      "interrupted": 8,
       "passed": 2
     },
     "simple_drying_rack": {
-      "ran_failed": 6,
-      "interrupted": 3
+      "interrupted": 8,
+      "passed": 1
     },
     "simple_ironing_board": {
-      "ran_failed": 5,
-      "interrupted": 2
-    },
-    "single_continuous_rotary_shaft": {
-      "ran_failed": 6,
-      "interrupted": 6
-    },
-    "single_pitch_axis_module": {
-      "ran_failed": 7,
       "interrupted": 7
     },
+    "single_continuous_rotary_shaft": {
+      "interrupted": 11,
+      "passed": 1
+    },
+    "single_pitch_axis_module": {
+      "interrupted": 14
+    },
     "single_prismatic_slider": {
-      "interrupted": 4,
-      "ran_failed": 9,
+      "interrupted": 13,
       "passed": 3
     },
     "single_revolute_hinge": {
-      "interrupted": 8,
-      "ran_failed": 6,
-      "passed": 2
+      "interrupted": 12,
+      "passed": 4
     },
     "single_rotor_helicopter": {
-      "ran_failed": 4,
-      "interrupted": 1
+      "interrupted": 5
     },
     "single_yaw_axis_module": {
-      "ran_failed": 10,
-      "interrupted": 4,
+      "interrupted": 14,
       "passed": 2
     },
     "singleleaf_drawbridge": {
-      "ran_failed": 9,
-      "interrupted": 2
+      "interrupted": 11
     },
     "skateboard": {
-      "interrupted": 5,
-      "ran_failed": 5
+      "interrupted": 10
     },
     "sliding_security_gate": {
-      "ran_failed": 9,
-      "interrupted": 1
+      "interrupted": 10
     },
     "sliding_window": {
-      "ran_failed": 10,
+      "ran_failed": 1,
+      "interrupted": 9,
       "passed": 1
     },
     "sluice_gate_with_vertical_lift_panel": {
-      "ran_failed": 8
+      "interrupted": 8
     },
     "stand_mixer": {
-      "ran_failed": 6,
-      "interrupted": 11
+      "interrupted": 17
     },
     "standing_desk_with_synchronous_telescoping_legs_and_articulated_controls": {
-      "interrupted": 5,
-      "ran_failed": 2
+      "interrupted": 6,
+      "passed": 1
     },
     "stationary_exercise_bike": {
-      "ran_failed": 7,
-      "interrupted": 1
+      "interrupted": 8
     },
     "stick_vacuum_with_folding_joint": {
-      "ran_failed": 10
+      "interrupted": 10
     },
     "stove_top": {
-      "interrupted": 5,
-      "ran_failed": 13
+      "interrupted": 18
     },
     "studio_spotlight_on_yoke": {
-      "ran_failed": 11,
-      "interrupted": 2
+      "interrupted": 13
     },
     "swivel_bar_stool": {
-      "ran_failed": 8,
-      "interrupted": 4
+      "interrupted": 12
     },
     "syringe": {
-      "ran_failed": 8,
-      "interrupted": 2
+      "interrupted": 10
     },
     "tackle_box_with_simple_hinged_lid": {
-      "ran_failed": 8
+      "interrupted": 8
     },
     "telescoping_boom": {
-      "interrupted": 6,
-      "ran_failed": 3
+      "interrupted": 9
     },
     "telescoping_mast_with_pan_head": {
-      "ran_failed": 7,
-      "interrupted": 2
+      "interrupted": 9
     },
     "threejoint_prismatic_chain": {
-      "ran_failed": 5,
-      "interrupted": 5
+      "interrupted": 9,
+      "passed": 1
     },
     "threejoint_revolute_chain": {
-      "interrupted": 4,
-      "ran_failed": 5
+      "interrupted": 9
     },
     "threestage_telescoping_slide": {
-      "ran_failed": 5,
-      "interrupted": 4,
-      "passed": 1
+      "interrupted": 8,
+      "passed": 2
     },
     "tilting_fan": {
-      "interrupted": 5,
+      "interrupted": 7,
       "passed": 1,
-      "ran_failed": 3
+      "ran_failed": 1
     },
     "toaster_oven": {
-      "ran_failed": 7,
-      "interrupted": 5
+      "interrupted": 12
     },
     "top_load_washing_machine_with_hinged_lid": {
-      "ran_failed": 6,
-      "interrupted": 2
+      "interrupted": 8
     },
     "tower_fan_with_rotary_controls": {
-      "ran_failed": 7
+      "interrupted": 7
     },
     "toy_model_planes": {
-      "interrupted": 3,
-      "ran_failed": 4
+      "interrupted": 7
     },
     "traditional_windmill": {
-      "interrupted": 5,
-      "ran_failed": 4
+      "interrupted": 8,
+      "ran_failed": 1
     },
     "tripodmounted_device": {
-      "interrupted": 11,
-      "ran_failed": 3
+      "interrupted": 14
     },
     "turnstile_gates": {
-      "interrupted": 6,
-      "ran_failed": 4
+      "interrupted": 10
     },
     "turntable": {
-      "interrupted": 4,
-      "ran_failed": 8
+      "interrupted": 12
     },
     "tv_wall_mount": {
-      "interrupted": 2,
-      "ran_failed": 7
+      "interrupted": 9
     },
     "twojoint_prismatic_chain": {
-      "ran_failed": 5,
-      "interrupted": 4,
-      "passed": 1
+      "interrupted": 8,
+      "passed": 2
     },
     "twojoint_revolute_chain": {
-      "ran_failed": 7,
+      "interrupted": 7,
       "passed": 1
     },
     "twostage_telescoping_slide": {
-      "ran_failed": 7,
-      "interrupted": 3,
-      "passed": 1
+      "interrupted": 9,
+      "passed": 2
     },
     "undershot_waterwheel": {
-      "ran_failed": 4,
-      "interrupted": 5
+      "interrupted": 8,
+      "ran_failed": 1
     },
     "usb_drive_with_swivel_cover": {
-      "ran_failed": 8,
+      "interrupted": 8,
       "passed": 1
     },
     "vacuum_cleaner_with_articulated_wand": {
-      "ran_failed": 9
+      "interrupted": 9
     },
     "vane_array_with_independent_pivots": {
-      "ran_failed": 8,
-      "interrupted": 2
+      "interrupted": 10
     },
     "vertical_slide_with_wrist_hinge": {
-      "ran_failed": 9
+      "interrupted": 9
     },
     "waffle_maker": {
-      "interrupted": 5,
-      "ran_failed": 1
+      "interrupted": 6
     },
     "wall_safe_with_hinged_door_and_dial": {
-      "ran_failed": 7
+      "interrupted": 7
     },
     "wall_thermostat_with_articulated_controls": {
-      "ran_failed": 10,
-      "interrupted": 4
+      "interrupted": 13,
+      "passed": 1
     },
     "watch_winder_box_with_hinged_lid": {
-      "interrupted": 4,
-      "ran_failed": 4
+      "interrupted": 8
     },
     "wheelbarrow": {
-      "ran_failed": 5,
-      "interrupted": 4
+      "interrupted": 9
     },
     "wheelchair": {
-      "ran_failed": 4,
-      "interrupted": 3
+      "ran_failed": 1,
+      "interrupted": 6
     },
     "wheelie_bin_with_hinged_lid": {
-      "interrupted": 7,
-      "ran_failed": 2
+      "interrupted": 8,
+      "ran_failed": 1
     },
     "wind_turbine": {
-      "ran_failed": 5,
-      "interrupted": 2
+      "interrupted": 7
     },
     "windshield_sun_visor": {
-      "ran_failed": 6,
-      "interrupted": 2
+      "interrupted": 8
     },
     "windshield_wiper_assembly": {
-      "ran_failed": 9
+      "interrupted": 9
     },
     "xyz_cartesian_stage": {
-      "ran_failed": 9
+      "interrupted": 9
     },
     "yawpitch_module": {
-      "ran_failed": 9,
-      "interrupted": 2
+      "interrupted": 10,
+      "ran_failed": 1
     },
     "yawpitchroll_wrist": {
-      "ran_failed": 8,
-      "interrupted": 1
+      "interrupted": 9
     },
     "zippo_lighter": {
-      "ran_failed": 6,
-      "interrupted": 3
+      "interrupted": 8,
+      "passed": 1
     }
   },
-  "agent_requests_with_receipt": 0,
-  "agent_assisted_passed": 0,
-  "public_results_sha256": "60aa392d1ea1174c4653a061ce1654bc5fb7b0f2ec2cda278eab0967b5d0380f"
+  "numeric_timeouts": {
+    "component_review_queued": 2
+  },
+  "agent_requests_with_receipt": 14,
+  "agent_assisted_passed": 14,
+  "public_results_sha256": "1130f8297b6725c081b0a8310706ffbee34f5f589111f5f421d95eb375f01892"
 }
