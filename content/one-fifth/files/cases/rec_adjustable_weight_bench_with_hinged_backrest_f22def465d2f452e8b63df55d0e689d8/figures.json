@@ -1,0 +1,37 @@
+{
+  "record_id": "rec_adjustable_weight_bench_with_hinged_backrest_f22def465d2f452e8b63df55d0e689d8",
+  "source": {
+    "author": "RuiningLi",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_adjustable_weight_bench_with_hinged_backrest_f22def465d2f452e8b63df55d0e689d8"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "aee49ee23470a1e6a87ab833c27d4149b94930bd22def9ab6f1dcbb7c650cd0d",
+    "model.png": "7873c47cc9796f3be02973f2f1e1460fda75ac1a2850e6711f641e53f38d1881"
+  },
+  "files": {
+    "assets/meshes/backrest_pad.obj": "9bcdb69bc8c6591b6ff7632bfda47351a33250a85a3732ce4845dc4ffa65baa8",
+    "assets/meshes/seat_pad.obj": "01a9eae5abdc9ff3acee1384ca822f9f968db44dc34d2e8b30ad7df585febe41",
+    "assets/meshes/transport_wheel_tire.obj": "1ea5264e49a88733c1a91e12bf29640aacd6931ebe8b14fdba4ceee1c02607b7",
+    "assets/meshes/transport_wheel_hub.obj": "7d69ab6e21c0ce6b426ef8fc4cf7912e4c6f2a3a5c762c7bc4c2aa028829a86c"
+  },
+  "images": [
+    "model.png"
+  ],
+  "model": {
+    "extent_m": [
+      2.0949999999999998,
+      0.883,
+      0.5805
+    ],
+    "triangles": 45488
+  }
+}

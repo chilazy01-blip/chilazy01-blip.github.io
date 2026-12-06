@@ -1,73 +1,92 @@
 {
   "denominator": 2158,
   "counts": {
-    "passed": 154,
-    "ran_failed": 64,
+    "passed": 181,
+    "ran_failed": 114,
     "not_started": 28,
-    "interrupted": 1912
+    "interrupted": 1835
   },
-  "pass_rate": 0.07136237256719184,
+  "pass_rate": 0.08387395736793327,
   "selected_ids_sha256": "2193a9d0ea8ce4d34b186e24c6d6c65f3b7e26ceb60c31cbea1158753dafbe3e",
   "population_sha256": "ffab9a29a6e90865c75cad08a08d9bc8fa82600d16a04da9e8d32af5cf2d80ea",
   "failure_types": {
-    "resource_limit": 43,
-    "geometry_failed": 19,
+    "resource_limit": 46,
+    "field_requirements": 17,
+    "geometry_failed": 47,
+    "tetra_failed": 1,
+    "field_evidence_failure": 1,
     "compile_failed": 2
   },
   "unstarted_reasons": {
     "scope_hold": 28
   },
   "tetra": {
-    "unknown": 1388,
-    "required": 606,
-    "not_applicable": 138,
-    "passed": 26
+    "unknown": 1201,
+    "required": 759,
+    "not_applicable": 164,
+    "passed": 34
   },
-  "tetra_confirmed_required": 632,
-  "tetra_passed": 26,
-  "tetra_executed_failed": 0,
+  "tetra_confirmed_required": 793,
+  "tetra_passed": 34,
+  "tetra_executed_failed": 1,
   "agent": {
-    "ineligible": 1215,
-    "insufficient_material_evidence": 281,
-    "none": 517,
-    "not_needed": 131,
-    "component_review": 14
+    "not_called_budget": 1832,
+    "none": 121,
+    "component_review": 40,
+    "not_needed": 165
   },
-  "new_deliveries": 105,
+  "new_deliveries": 130,
   "verified_historical": 45,
-  "new_full_profile_deliveries": 109,
-  "upgraded_previous_references": 4,
+  "new_full_profile_deliveries": 136,
+  "upgraded_previous_references": 6,
   "started_utc": "2026-12-06T14:00:22.039074+00:00",
-  "measured_until_utc": "2026-12-06T17:05:10.398800+00:00",
-  "wall_seconds": 11088.36,
+  "measured_until_utc": "2026-12-06T17:33:39.765328+00:00",
+  "wall_seconds": 12797.73,
   "maximum_heavy_workers": 2,
   "usage": {
     "source_receipts": 2158,
-    "sdk_receipts": 1758,
-    "properties_receipts": 1684,
+    "sdk_receipts": 2085,
+    "properties_receipts": 2083,
     "downloaded_file_bytes": 30766326,
-    "compile_workers": 1648,
-    "compile_time_sdk_metadata_reads": 1524,
-    "metadata_workers": 175,
-    "verified_compile_cache": 110,
-    "verified_metadata_cache": 57,
-    "delivery_receipts": 109
+    "compile_workers": 1954,
+    "compile_time_sdk_metadata_reads": 1830,
+    "metadata_workers": 181,
+    "verified_compile_cache": 131,
+    "verified_metadata_cache": 72,
+    "delivery_receipts": 136
   },
-  "snapshot_utc": "2026-12-06T17:05:19.698392+00:00",
+  "snapshot_utc": "2026-12-06T17:33:39.765328+00:00",
   "native_new": 0,
   "FEM_new": 0,
   "completed_allowed_work": false,
-  "budget_pending_assets": 0,
-  "component_accounting": {
-    "component_requests": 27,
-    "components_accepted": 53,
-    "components_agent_uncertain": 0,
-    "components_recheck_blocked": 0,
-    "components_not_assessed_budget": 0,
-    "components_packet_too_large": 0
+  "resumed_main": {
+    "passed_at_pause": 140,
+    "additional_complete_deliveries": 41,
+    "verified_pilot_deliveries_adopted": 13,
+    "newly_calculated_complete_deliveries": 28,
+    "formerly_failed_now_passed": 16,
+    "formerly_pending_now_passed": 25
   },
-  "agent_jobs_charged": 74.0,
-  "field_gaps_by_affected_asset": {},
+  "budget_pending_assets": 1835,
+  "component_accounting": {
+    "component_requests": 98,
+    "components_accepted": 195,
+    "components_agent_uncertain": 28,
+    "components_recheck_blocked": 0,
+    "components_not_assessed_budget": 26318,
+    "components_packet_too_large": 0,
+    "components_invalid_response": 3
+  },
+  "agent_jobs_charged": 100.0,
+  "field_gaps_by_affected_asset": {
+    "density": 17,
+    "elastic": 17,
+    "material": 17,
+    "material_ownership": 17,
+    "representation": 17,
+    "structure": 17,
+    "wall_thickness": 17
+  },
   "categories": {
     "benchtop_monocular_laboratory_microscope": {
       "interrupted": 9
@@ -84,7 +103,8 @@
       "interrupted": 8
     },
     "adjustable_weight_bench_with_hinged_backrest": {
-      "interrupted": 9
+      "interrupted": 8,
+      "ran_failed": 1
     },
     "air_conditioning_machine": {
       "interrupted": 4
@@ -97,8 +117,8 @@
       "interrupted": 8
     },
     "air_purifier_with_filter_door": {
-      "interrupted": 6,
-      "passed": 6,
+      "passed": 8,
+      "interrupted": 4,
       "ran_failed": 1
     },
     "all_in_one_printer_with_scanner_lid_and_paper_tray": {
@@ -121,8 +141,8 @@
       "interrupted": 11
     },
     "bench_vise_with_prismatic_jaw": {
-      "passed": 7,
-      "interrupted": 5
+      "passed": 11,
+      "ran_failed": 1
     },
     "bicycle_crankset_and_pedal_assembly": {
       "interrupted": 10
@@ -134,7 +154,8 @@
       "interrupted": 11
     },
     "binoculars": {
-      "interrupted": 9
+      "interrupted": 8,
+      "ran_failed": 1
     },
     "blender": {
       "interrupted": 16
@@ -143,13 +164,16 @@
       "interrupted": 9
     },
     "box_fan_with_control_knob": {
-      "interrupted": 14
+      "interrupted": 13,
+      "ran_failed": 1
     },
     "branching_tree_with_three_independent_rotary_branches": {
-      "interrupted": 9
+      "ran_failed": 1,
+      "interrupted": 8
     },
     "branching_tree_with_two_independent_rotary_branches": {
-      "interrupted": 8,
+      "ran_failed": 1,
+      "interrupted": 7,
       "passed": 1
     },
     "bread_maker_with_hinged_lid": {
@@ -171,7 +195,8 @@
       "not_started": 10
     },
     "cantilever_articulated_arm": {
-      "interrupted": 9
+      "interrupted": 8,
+      "ran_failed": 1
     },
     "car_axles": {
       "interrupted": 11
@@ -190,14 +215,16 @@
       "ran_failed": 1
     },
     "ceiling_fan": {
-      "interrupted": 7,
-      "passed": 1
+      "interrupted": 6,
+      "passed": 2
     },
     "ceiling_light_fixture": {
-      "interrupted": 17
+      "interrupted": 16,
+      "passed": 1
     },
     "centrifugal_juicer_with_articulated_components": {
-      "interrupted": 9
+      "interrupted": 8,
+      "passed": 1
     },
     "chest_freezer_with_hinged_lid": {
       "interrupted": 9
@@ -215,15 +242,15 @@
       "passed": 1
     },
     "conventional_oven_with_dropdown_door": {
-      "interrupted": 6,
-      "passed": 3
+      "interrupted": 4,
+      "passed": 4,
+      "ran_failed": 1
     },
     "grill_with_hinged_lid": {
       "interrupted": 6
     },
     "keyboard": {
-      "ran_failed": 9,
-      "interrupted": 1
+      "ran_failed": 10
     },
     "treasure_chest_with_hinged_lid": {
       "passed": 1
@@ -232,8 +259,8 @@
       "interrupted": 4
     },
     "desk_with_drawer": {
-      "ran_failed": 2,
-      "interrupted": 2,
+      "ran_failed": 3,
+      "interrupted": 1,
       "passed": 3
     },
     "desktop_hole_punch_with_articulated_components": {
@@ -241,8 +268,8 @@
     },
     "desktop_monitor_with_tilt_swivel_stand": {
       "passed": 4,
-      "ran_failed": 1,
-      "interrupted": 4
+      "ran_failed": 2,
+      "interrupted": 3
     },
     "desktop_pc_tower": {
       "passed": 6,
@@ -272,9 +299,8 @@
       "interrupted": 8
     },
     "drawer_cabinet_with_sliding_drawers": {
-      "passed": 4,
-      "interrupted": 2,
-      "ran_failed": 1
+      "passed": 5,
+      "ran_failed": 2
     },
     "drillpress_tilt_table": {
       "interrupted": 15
@@ -294,8 +320,9 @@
       "interrupted": 10
     },
     "easel": {
-      "interrupted": 10,
-      "passed": 5
+      "interrupted": 8,
+      "passed": 6,
+      "ran_failed": 1
     },
     "electric_kettle_with_hinged_lid": {
       "interrupted": 1
@@ -311,22 +338,25 @@
       "interrupted": 5
     },
     "extension_ladder": {
-      "interrupted": 16
+      "interrupted": 15,
+      "passed": 1
     },
     "faucet_with_side_handle": {
-      "interrupted": 6,
-      "passed": 6
+      "ran_failed": 2,
+      "passed": 8,
+      "interrupted": 2
     },
     "fidget_toy": {
-      "interrupted": 10,
+      "ran_failed": 1,
+      "interrupted": 9,
       "passed": 2
     },
     "film_clapperboard_with_hinged_slate": {
       "interrupted": 5
     },
     "fingerlike_phalanx_chain": {
-      "interrupted": 8,
-      "passed": 1
+      "interrupted": 6,
+      "passed": 3
     },
     "flatbed_scanner_with_hinged_lid": {
       "interrupted": 8
@@ -339,8 +369,8 @@
     },
     "floor_lamp": {
       "passed": 8,
-      "interrupted": 4,
-      "ran_failed": 1
+      "interrupted": 3,
+      "ran_failed": 2
     },
     "floor_standing_drafting_table": {
       "interrupted": 9
@@ -349,20 +379,23 @@
       "interrupted": 18
     },
     "folding_kick_scooter": {
-      "interrupted": 9
+      "interrupted": 8,
+      "ran_failed": 1
     },
     "food_processor_with_feed_pusher": {
       "interrupted": 7,
       "passed": 1
     },
     "fourjoint_revolute_chain": {
-      "interrupted": 9
+      "interrupted": 8,
+      "ran_failed": 1
     },
     "frontload_dryer": {
       "interrupted": 8
     },
     "frontload_washing_machine": {
-      "interrupted": 11
+      "ran_failed": 1,
+      "interrupted": 10
     },
     "garden_gate": {
       "interrupted": 9
@@ -375,24 +408,28 @@
       "interrupted": 9
     },
     "globe": {
-      "interrupted": 8
+      "ran_failed": 1,
+      "interrupted": 7
     },
     "glove_compartment_door": {
       "interrupted": 7
     },
     "graphics_card_with_cooling_fans": {
-      "interrupted": 7
+      "interrupted": 6,
+      "ran_failed": 1
     },
     "hand_truck_dolly": {
       "interrupted": 9
     },
     "hinged_window_or_hatch": {
       "passed": 3,
-      "interrupted": 5
+      "interrupted": 3,
+      "ran_failed": 2
     },
     "hingeddoor_cabinet": {
       "passed": 7,
-      "interrupted": 2
+      "interrupted": 1,
+      "ran_failed": 1
     },
     "instrument_case_with_hinged_lid": {
       "interrupted": 8
@@ -413,16 +450,17 @@
       "interrupted": 8
     },
     "laptop_clamshell": {
-      "ran_failed": 4,
-      "interrupted": 2
+      "ran_failed": 5,
+      "interrupted": 1
     },
     "laptop_stand_with_articulated_height_adjustment": {
-      "interrupted": 7,
-      "passed": 1
+      "interrupted": 6,
+      "passed": 2
     },
     "lazy_susan": {
-      "interrupted": 9,
-      "passed": 1
+      "interrupted": 8,
+      "passed": 1,
+      "ran_failed": 1
     },
     "lighthouse_with_rotating_beacon_assembly": {
       "ran_failed": 3,
@@ -432,14 +470,17 @@
       "interrupted": 10
     },
     "lounge_chair_with_independent_backrest_and_footrest": {
-      "interrupted": 6
+      "interrupted": 5,
+      "ran_failed": 1
     },
     "louvered_shutter_assembly": {
-      "interrupted": 7,
-      "passed": 2
+      "interrupted": 6,
+      "passed": 2,
+      "ran_failed": 1
     },
     "mailbox_with_front_access_door": {
-      "interrupted": 8
+      "interrupted": 7,
+      "passed": 1
     },
     "mastmounted_fork_carriage": {
       "interrupted": 9,
@@ -451,8 +492,8 @@
     },
     "microwave_oven": {
       "passed": 2,
-      "ran_failed": 2,
-      "interrupted": 4
+      "ran_failed": 3,
+      "interrupted": 3
     },
     "missile_launcher": {
       "not_started": 9
@@ -492,7 +533,8 @@
       "interrupted": 9
     },
     "orthogonal_xy_stage": {
-      "interrupted": 9,
+      "interrupted": 8,
+      "ran_failed": 1,
       "passed": 1
     },
     "orthogonal_xz_stage": {
@@ -539,7 +581,8 @@
       "passed": 1
     },
     "pickup_tailgate": {
-      "interrupted": 9
+      "ran_failed": 1,
+      "interrupted": 8
     },
     "pitchroll_module": {
       "interrupted": 9
@@ -579,12 +622,13 @@
       "interrupted": 9
     },
     "range_hood_with_articulated_controls": {
-      "interrupted": 18,
-      "passed": 2
+      "interrupted": 16,
+      "passed": 2,
+      "ran_failed": 2
     },
     "refrigerator_with_hinged_doors": {
-      "interrupted": 3,
-      "passed": 6
+      "interrupted": 2,
+      "passed": 7
     },
     "remote": {
       "interrupted": 14,
@@ -608,10 +652,12 @@
     },
     "revoluterevoluteprismatic_chain": {
       "passed": 1,
-      "interrupted": 8
+      "interrupted": 7,
+      "ran_failed": 1
     },
     "revolving_door": {
-      "interrupted": 7,
+      "interrupted": 6,
+      "ran_failed": 1,
       "passed": 1
     },
     "rice_cooker": {
@@ -647,9 +693,9 @@
       "interrupted": 5
     },
     "screwcap_bottle": {
-      "interrupted": 4,
-      "passed": 2,
-      "ran_failed": 1
+      "interrupted": 2,
+      "passed": 3,
+      "ran_failed": 2
     },
     "screwin_light_bulb_with_socket": {
       "interrupted": 11
@@ -667,8 +713,9 @@
       "interrupted": 7
     },
     "sewing_box_with_simple_hinged_lid": {
-      "passed": 4,
-      "interrupted": 6
+      "passed": 6,
+      "interrupted": 3,
+      "ran_failed": 1
     },
     "shoulderelbowwrist_arm": {
       "interrupted": 9
@@ -678,7 +725,8 @@
       "passed": 2
     },
     "simple_drying_rack": {
-      "interrupted": 8,
+      "interrupted": 7,
+      "ran_failed": 1,
       "passed": 1
     },
     "simple_ironing_board": {
@@ -696,15 +744,16 @@
       "passed": 3
     },
     "single_revolute_hinge": {
-      "interrupted": 12,
-      "passed": 4
+      "passed": 7,
+      "interrupted": 9
     },
     "single_rotor_helicopter": {
       "interrupted": 5
     },
     "single_yaw_axis_module": {
-      "interrupted": 14,
-      "passed": 2
+      "interrupted": 13,
+      "passed": 2,
+      "ran_failed": 1
     },
     "singleleaf_drawbridge": {
       "interrupted": 11
@@ -727,8 +776,9 @@
       "interrupted": 17
     },
     "standing_desk_with_synchronous_telescoping_legs_and_articulated_controls": {
-      "interrupted": 6,
-      "passed": 1
+      "interrupted": 5,
+      "passed": 1,
+      "ran_failed": 1
     },
     "stationary_exercise_bike": {
       "interrupted": 8
@@ -743,10 +793,12 @@
       "interrupted": 13
     },
     "swivel_bar_stool": {
-      "interrupted": 12
+      "interrupted": 11,
+      "ran_failed": 1
     },
     "syringe": {
-      "interrupted": 10
+      "interrupted": 9,
+      "ran_failed": 1
     },
     "tackle_box_with_simple_hinged_lid": {
       "interrupted": 8
@@ -769,9 +821,9 @@
       "passed": 2
     },
     "tilting_fan": {
-      "interrupted": 7,
+      "interrupted": 6,
       "passed": 1,
-      "ran_failed": 1
+      "ran_failed": 2
     },
     "toaster_oven": {
       "interrupted": 12
@@ -790,7 +842,8 @@
       "ran_failed": 1
     },
     "tripodmounted_device": {
-      "interrupted": 14
+      "interrupted": 13,
+      "ran_failed": 1
     },
     "turnstile_gates": {
       "interrupted": 10
@@ -806,8 +859,8 @@
       "passed": 2
     },
     "twojoint_revolute_chain": {
-      "interrupted": 7,
-      "passed": 1
+      "interrupted": 6,
+      "passed": 2
     },
     "twostage_telescoping_slide": {
       "interrupted": 9,
@@ -861,7 +914,8 @@
       "interrupted": 8
     },
     "windshield_wiper_assembly": {
-      "interrupted": 9
+      "interrupted": 7,
+      "ran_failed": 2
     },
     "xyz_cartesian_stage": {
       "interrupted": 9
@@ -871,17 +925,19 @@
       "ran_failed": 1
     },
     "yawpitchroll_wrist": {
-      "interrupted": 9
+      "interrupted": 8,
+      "ran_failed": 1
     },
     "zippo_lighter": {
-      "interrupted": 8,
+      "interrupted": 6,
+      "ran_failed": 2,
       "passed": 1
     }
   },
   "numeric_timeouts": {
-    "component_review_queued": 2
+    "geometry_failed": 2
   },
-  "agent_requests_with_receipt": 14,
-  "agent_assisted_passed": 14,
-  "public_results_sha256": "1130f8297b6725c081b0a8310706ffbee34f5f589111f5f421d95eb375f01892"
+  "agent_requests_with_receipt": 40,
+  "agent_assisted_passed": 16,
+  "public_results_sha256": "82045c8cfe390ff7f5c1a050b8cd5e548cadc288d9b4be29a0fed3e22030309a"
 }

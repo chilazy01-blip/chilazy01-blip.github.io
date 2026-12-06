@@ -1,0 +1,68 @@
+{
+  "record_id": "rec_air_purifier_with_filter_door_0001",
+  "source": {
+    "author": "mattzh72",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_air_purifier_with_filter_door_0001"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "f6dc0a35d44c41983fbe34ac653a0ded0c5d4f2e620c897e0c1e25fdf9d2df44",
+    "PHYSICS.json": "95bb97168bb6880a908bbe8943a74f02f75ffaddcd5fd55168b1729fb151e1c5",
+    "MATERIAL_DOMAINS.json": "6a7a7972adec28852e9f6c408b251a968b654f334bd885ed84d91f162eac2b51",
+    "SOFT_BODY_MATERIAL_MESH.npz": "1d1f2a869e7999cba82e625f583bed66b3aad95aad7a8e3fcf6da09b16591807",
+    "model.png": "f88968c547663d934164a0c950304da107966b529c665d51cb72c0f946765032",
+    "domains.png": "2f9e348acb27ab41d926bd2edc153632ed5e82fec536bb91e86c8fdf19b21d2e",
+    "tetra-section.png": "ee88df815aa8f997ec410691757358dc47954e7905c5c136955c97bccb8658be"
+  },
+  "files": {
+    "assets/meshes/body_shell.obj": "416ee794fe0d057e1a721169f3082d7b07a62f5e8703f635616d23dc6d088f2a",
+    "assets/meshes/front_intake.obj": "9dac417b27b2001434d3f1d684d5c0d0a2981981a63335e237c3e414315421ca",
+    "assets/meshes/top_grille.obj": "7688d84c2d256df3f9f547ea4e960b2796cfbb89ea320669b1d1e384d3e167b3",
+    "assets/meshes/control_pod.obj": "23e1b1b81465ae359c6691eca19e78a5f32c039cd12db4dbd731f39ce7637a0b",
+    "assets/meshes/filter_door.obj": "8d5ee73eaeecb2966dfc0088d94be9b710a96085576bdccf8eaf4f1a723f195f",
+    "assets/meshes/filter_insert.obj": "a6bb9249e39e8fd77214db657d7190660f6182c4068be3c6ca927b6928f3b15c",
+    "assets/meshes/selector_dial.obj": "e9fb58a35c84af46a92d3b4e202cd55089a49c8896610dbfec85522397007cc1",
+    "assets/meshes/power_rocker.obj": "754e1f95f4e35b010036cab557799c5781c1bf21621d95c01743f402d680f2b4"
+  },
+  "images": [
+    "model.png",
+    "domains.png",
+    "tetra-section.png"
+  ],
+  "model": {
+    "extent_m": [
+      0.32,
+      0.22349999999999998,
+      0.5901000000000001
+    ],
+    "triangles": 5604
+  },
+  "domains": {
+    "domain_count": 15,
+    "family_mass_kg": {
+      "rubber_unidentified_compound": 0.016580948508721095,
+      "abs": 34.64470110360643,
+      "glass": 0.32151475371098426,
+      "steel": 0.04843541439678622
+    },
+    "interpretation": "Dots mark CAD domain centres; masses are nominal."
+  },
+  "section": {
+    "domain_id": 3,
+    "body": "body_shell",
+    "material": "rubber_unidentified_compound__ownership_100",
+    "section_axis": "y",
+    "section_position_m": 0.05483189699229945,
+    "crossed_cells": 618,
+    "domain_cells": 3944,
+    "total_cells": 15181
+  }
+}
