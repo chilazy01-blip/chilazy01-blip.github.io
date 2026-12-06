@@ -1,0 +1,62 @@
+{
+  "record_id": "rec_desktop_pc_tower_918f49a52c2f458da57824c915ab04bd",
+  "source": {
+    "author": "mattzh72",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_desktop_pc_tower_918f49a52c2f458da57824c915ab04bd"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "a01d7c0cd6ec360746f2e962998045086b772fc61c15bc13e2633dbe07f1d96f",
+    "PHYSICS.json": "7cbce2bc6e5345529817f015fbaf4879643ec1257002e9868ec343037da7c631",
+    "MATERIAL_DOMAINS.json": "2c72a6c4a9a15cab7db1d6c7e7e379ec92b7f2f99ad5548b17cfaf43f7b11dc5",
+    "SOFT_BODY_MATERIAL_MESH.npz": "ae0e433129e3d7c5bd603b3126054fc53bb9bad7eff5153b7872f625f3b96452",
+    "model.png": "3ace398967b9456b0e663d3e5763f3804b6539e33bf5e2d7c7363605d7d51e19",
+    "domains.png": "759c67406cc1ba0f37de9f8156ac56dbef0105a39c58003d4be69a517471630e",
+    "tetra-section.png": "11effc273a9228f995e32c1ab67f6dec6263ef66c88ffc9de8d171f93d518d5c"
+  },
+  "files": {
+    "assets/meshes/top_lid_slot_panel.obj": "df6b528bb6af68a2deb7efe830d3400a39255dbd31fbeae235b97599c56d88e0"
+  },
+  "images": [
+    "model.png",
+    "domains.png",
+    "tetra-section.png"
+  ],
+  "model": {
+    "extent_m": [
+      0.374,
+      0.29650000000000004,
+      0.124
+    ],
+    "triangles": 35312
+  },
+  "domains": {
+    "domain_count": 14,
+    "family_mass_kg": {
+      "rubber_unidentified_compound": 0.024871103109261463,
+      "aluminum": 6.501039428079274,
+      "steel": 0.14929018880532205,
+      "abs": 0.07103309204642247,
+      "glass": 0.0001608495438637975
+    },
+    "interpretation": "Dots mark CAD domain centres; masses are nominal."
+  },
+  "section": {
+    "domain_id": 2,
+    "body": "chassis",
+    "material": "rubber_unidentified_compound__ownership_100",
+    "section_axis": "z",
+    "section_position_m": -0.003999999810010195,
+    "crossed_cells": 787,
+    "domain_cells": 4843,
+    "total_cells": 18889
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "record_id": "rec_a-benchtop-monocular-laboratory-microscope-a-hea_20260331_230942_552800_6c80d18c",
+  "source": {
+    "author": "mattzh72",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_a-benchtop-monocular-laboratory-microscope-a-hea_20260331_230942_552800_6c80d18c"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "8aec896180634a8e2a1f10257b345457de86eb5857e46098f1939dad6c225821",
+    "model.png": "bce2d20618db86d35622efd0bb2512c907efb7dfabe48be61c2f7c1ddba9ce58"
+  },
+  "files": {
+    "assets/meshes/microscope_base_shell.obj": "00d0d7ffd478eb2b41f3deb6b28e1889020dee7bd71f72a72e81e2bb8bfa0dd0",
+    "assets/meshes/microscope_guide_rail.obj": "19d62fdbc041236989548a1ced20144596e2c87cd215f34c8e5e66651fbccef5",
+    "assets/meshes/microscope_stage_plate.obj": "1632d8ff0ca0514131225f5d276284188e5c49c66b3c417441b7daca8b998317",
+    "assets/meshes/microscope_carriage_sleeve.obj": "51142a2dbe0177e5d39f3bc82448c55965a343cd4b780a17ef5f98c50b388d9d",
+    "assets/meshes/microscope_focus_bearing.obj": "6f960e1421f8b9c2c5104fffa2b944b4c22a384e475c62e03cb58c3a82f07e73"
+  },
+  "images": [
+    "model.png"
+  ],
+  "model": {
+    "extent_m": [
+      0.22021,
+      0.185,
+      0.32
+    ],
+    "triangles": 9729
+  }
+}

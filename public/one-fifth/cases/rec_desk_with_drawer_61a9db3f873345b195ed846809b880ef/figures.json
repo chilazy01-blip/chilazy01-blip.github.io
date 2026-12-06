@@ -1,0 +1,34 @@
+{
+  "record_id": "rec_desk_with_drawer_61a9db3f873345b195ed846809b880ef",
+  "source": {
+    "author": "Zhaomou Song",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_desk_with_drawer_61a9db3f873345b195ed846809b880ef"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "358b11f9b421968234a0a28242fe010df371c59039699f2224b9f261ce490753",
+    "model.png": "c197929324e9adc399a928d8ced3c6eb71639075a78268de76fd308ffb31c588"
+  },
+  "files": {
+    "assets/meshes/tapered_square_leg.obj": "39924732f27d092d02df833020181c52b192feb1200ac907dc4dd4f56da1c943"
+  },
+  "images": [
+    "model.png"
+  ],
+  "model": {
+    "extent_m": [
+      1.2,
+      0.65,
+      0.76
+    ],
+    "triangles": 20212
+  }
+}

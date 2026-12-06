@@ -1,0 +1,55 @@
+{
+  "verified_records": 2130,
+  "matching_manifest_hashes": {
+    "model_py_sha256": 2130,
+    "prompt_sha256": 2127
+  },
+  "commit": "677ca9722427dce500873730255874c8c3f07eb2",
+  "upstream_prompt_hash_discrepancies": [
+    {
+      "record_id": "rec_elevator_9cd45bcb1f0448cbba2cf3974d12ca11",
+      "revision": "rev_000001",
+      "upstream_prompt_sha256": "1e66e2ac7dd1981b5552bac2e8ad47c14ce5a4e8fb7bb79808a62bc6a72923b0",
+      "prompt": {
+        "git_blob": "ccccad8aa123046312b977646ab132c0add57dcd",
+        "file_sha256": "8ba0fc14c365db014a22675ddb68bc82fb86845145fcef86af21a6c269c53fce",
+        "url": "https://api.github.com/repos/articraftresearch/Articraft-10K/contents/records/rec_elevator_9cd45bcb1f0448cbba2cf3974d12ca11/revisions/rev_000001/prompt.txt?ref=677ca9722427dce500873730255874c8c3f07eb2"
+      },
+      "record": {
+        "git_blob": "b13476d998987841bfc962cec29689274a3950bf",
+        "file_sha256": "913a1fbf0c0c6d9a897e0b7603841eaaba65b956f0d3b131e7cd1605b3e02f7a",
+        "url": "https://api.github.com/repos/articraftresearch/Articraft-10K/contents/records/rec_elevator_9cd45bcb1f0448cbba2cf3974d12ca11/record.json?ref=677ca9722427dce500873730255874c8c3f07eb2"
+      }
+    },
+    {
+      "record_id": "rec_wall_thermostat_with_articulated_controls_f6df1279d0af4841bdca33fe5ea95747",
+      "revision": "rev_000001",
+      "upstream_prompt_sha256": "0992686801c805cd722b337e85617deb4142e634758f7647be638fa176f68ae5",
+      "prompt": {
+        "git_blob": "6d25ca8be98ac3faeb10d9f2209bc884732c24eb",
+        "file_sha256": "c4c127edec0d9729fcd9cced39acbc5f6d530db078b59a2103048a6194be7683",
+        "url": "https://api.github.com/repos/articraftresearch/Articraft-10K/contents/records/rec_wall_thermostat_with_articulated_controls_f6df1279d0af4841bdca33fe5ea95747/revisions/rev_000001/prompt.txt?ref=677ca9722427dce500873730255874c8c3f07eb2"
+      },
+      "record": {
+        "git_blob": "62253afd614bceda5e462bfb3fb266f2447ff092",
+        "file_sha256": "ae93a5fca27489e897033e94c1c88560ba96e5407a24bb764302e0ccec6e6af5",
+        "url": "https://api.github.com/repos/articraftresearch/Articraft-10K/contents/records/rec_wall_thermostat_with_articulated_controls_f6df1279d0af4841bdca33fe5ea95747/record.json?ref=677ca9722427dce500873730255874c8c3f07eb2"
+      }
+    },
+    {
+      "record_id": "rec_wall_thermostat_with_articulated_controls_8ff2cbde2ba045318c24f7a8ab8f684c",
+      "revision": "rev_000001",
+      "upstream_prompt_sha256": "27f2f8bb956406540643e83de56e299bd08a86d0b56ea18d28d582be16068cd1",
+      "prompt": {
+        "git_blob": "e8596b367d54dbb2e88bf922d3f64720e66ed90d",
+        "file_sha256": "558da2d8af8f66538ca98809d5a8fe3413ddab0f361b702f66bdc1c7d1c36b42",
+        "url": "https://api.github.com/repos/articraftresearch/Articraft-10K/contents/records/rec_wall_thermostat_with_articulated_controls_8ff2cbde2ba045318c24f7a8ab8f684c/revisions/rev_000001/prompt.txt?ref=677ca9722427dce500873730255874c8c3f07eb2"
+      },
+      "record": {
+        "git_blob": "aaa0c105b1cc3aa495daab3a38bcda724d863f4a",
+        "file_sha256": "c1840ec078b6b4ec64ce1f464042e3300b6847fa1ee58efb8a8f80e6ab703c10",
+        "url": "https://api.github.com/repos/articraftresearch/Articraft-10K/contents/records/rec_wall_thermostat_with_articulated_controls_8ff2cbde2ba045318c24f7a8ab8f684c/record.json?ref=677ca9722427dce500873730255874c8c3f07eb2"
+      }
+    }
+  ]
+}

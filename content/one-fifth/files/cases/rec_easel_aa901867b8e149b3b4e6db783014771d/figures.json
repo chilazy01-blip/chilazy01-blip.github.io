@@ -1,0 +1,38 @@
+{
+  "record_id": "rec_easel_aa901867b8e149b3b4e6db783014771d",
+  "source": {
+    "author": "Zhaomou Song",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_easel_aa901867b8e149b3b4e6db783014771d"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "8f6b25a331d9e33772746fcd0c9e4214d64ec514218264d9bf77fe2a53ec3dd4",
+    "model.png": "e1743332270505be49581b5ae05ef5258615048b1f6e937608d06c602e34cd71"
+  },
+  "files": {
+    "assets/meshes/crown_plate.obj": "c943b349dc88e2f5ee7cdd48488acde1fba079a9a447a42000d40ae2fcf226d2",
+    "assets/meshes/upper_leg_tube.obj": "a16ba43c7623b50351e56fc3bedf9a77d129dd2cf247bbe30fb4c14a412acfc1",
+    "assets/meshes/hinge_sleeve.obj": "23ad91b1a4ca186d6916e1c21219ef96824148071ee9cd76fa978f3df9c0004a",
+    "assets/meshes/guide_sleeve.obj": "13976d4e8ed5135f1d8c500ca46e51fbe794aa0de69ef94cccc17f6a26663bf4",
+    "assets/meshes/clip_hinge_sleeve.obj": "5c1b11a2e7c11451487f4ee64cee9deed1dfb7ac366acc3e2a2ac5d7d250dcf5"
+  },
+  "images": [
+    "model.png"
+  ],
+  "model": {
+    "extent_m": [
+      0.9678361320847533,
+      0.7729359387606901,
+      1.2460466688849146
+    ],
+    "triangles": 5100
+  }
+}
