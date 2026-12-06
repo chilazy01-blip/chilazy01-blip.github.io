@@ -1,0 +1,59 @@
+{
+  "record_id": "rec_hinged_window_or_hatch_0a930fd9bedb4c4399a9162cc5a02162",
+  "source": {
+    "author": "RuiningLi",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_hinged_window_or_hatch_0a930fd9bedb4c4399a9162cc5a02162"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "100fd7bc13c41b5dd08b6a0a5cc464332c778d2bc26027601b237fcb869eee7d",
+    "PHYSICS.json": "6de04ef04688d818974e5b579d0561217afbea8aa2be87311b979b2c2d4912f6",
+    "MATERIAL_DOMAINS.json": "01b133c9d1515e55d38766887a3d1f76122daaacdf783396ffaba53ce6436657",
+    "SOFT_BODY_MATERIAL_MESH.npz": "bfc2ccf9095611a7ce4ade88401f0038935df4900b340ff723b0b626f1473e98",
+    "model.png": "f86bf038629552a3bd3ecb09ec6f4491d3271ba7a1e0ffc4f300dac1acda09ac",
+    "domains.png": "b54b0091c8797c1474345baa5c6278820f3fd6616e7140a53c366a4114fe77ed",
+    "tetra-section.png": "6f9c029d63ecd42ac7c850a6590d8e4d699f004ae9a1d1db39bfb749221a878e"
+  },
+  "files": {},
+  "images": [
+    "model.png",
+    "domains.png",
+    "tetra-section.png"
+  ],
+  "model": {
+    "extent_m": [
+      1.415,
+      1.105,
+      0.37050000000000005
+    ],
+    "triangles": 1736
+  },
+  "domains": {
+    "domain_count": 10,
+    "family_mass_kg": {
+      "steel": 30.860256271961465,
+      "rubber_unidentified_compound": 1.9522799999999993,
+      "aluminum": 221.77570581309058,
+      "glass": 162.54000000000002
+    },
+    "interpretation": "Dots mark CAD domain centres; masses are nominal."
+  },
+  "section": {
+    "domain_id": 1,
+    "body": "curb_frame",
+    "material": "rubber_unidentified_compound__ownership_100",
+    "section_axis": "z",
+    "section_position_m": 0.25600000005215406,
+    "crossed_cells": 1143,
+    "domain_cells": 1143,
+    "total_cells": 1143
+  }
+}

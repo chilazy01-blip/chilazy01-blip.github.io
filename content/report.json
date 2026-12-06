@@ -1081,8 +1081,9 @@
     {
       "id": "current-report",
       "label": "本期汇报",
-      "entry": "asset-physics-20261204",
+      "entry": "asset-library-one-fifth",
       "pages": [
+        ["asset-library-one-fifth", "资产物性与四面体化"],
         [
           "asset-physics-20261204",
           "处理规模与成果"

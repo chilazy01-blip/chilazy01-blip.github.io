@@ -5,6 +5,7 @@ import hashlib
 import html
 import json
 import re
+import shutil
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -149,6 +150,9 @@ def generate():
     update_evidence = ''.join(f'''<div><h4>{e(r['title'])}</h4><p>{e(r['summary'])}</p></div>''' for r in update['evidence'])
     template = (HERE/'content/page.html').read_text()
     replacements = {'metrics': metrics,'stages': stages,'papers': papers,'comparisons': comparisons,'plans': plans,'evidence': evidence_items,'frames': frames,'evidence_count':str(len(DATA['evidence']))}
+    dossier = HERE/'content/one-fifth'
+    replacements['one_fifth_report'] = (dossier/'section.html').read_text()
+    shutil.copytree(dossier/'files', OUT/'one-fifth', dirs_exist_ok=True)
     replacements.update({k:e(DATA[k]) for k in ['date','updated_date','version','title','goal','summary','literature_date']})
     replacements.update({
         'plan_update_progress': update_progress,

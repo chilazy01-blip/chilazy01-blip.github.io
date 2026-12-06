@@ -1,0 +1,46 @@
+{
+  "record_id": "rec_single_revolute_hinge_f5920d6dd45d4e21b22c248f1412b228",
+  "source": {
+    "author": "mattzh72",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_single_revolute_hinge_f5920d6dd45d4e21b22c248f1412b228"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "76140b65bc21f704f90fa2b04d7dc5a88a4b253f6e5f0a7e3d406228e91c3385",
+    "PHYSICS.json": "f7f224b3371a98da3c4b7c3d19f029c2397d4010d6fcc37355210ac30e5337e9",
+    "MATERIAL_DOMAINS.json": "ec82c591415164bddd2a7e07775ec9c15a04f8ae573fbb06a21e7a6f5cb52ff5",
+    "model.png": "c8cc1b9f77c070a79f9773fd320d0af90a9d583273fd0b11b6caaa68f480aee1",
+    "domains.png": "620cf5bfe574461ed727dcf313ded2c48c29f1f1d8bd454f27f112434abb0159"
+  },
+  "files": {
+    "assets/meshes/back_leaf_body.obj": "32cde32c33f827a1d4408aaf0e308e05849d1f1b97b68bad56a9111f2eb563eb",
+    "assets/meshes/moving_leaf_body.obj": "f58dc359fb6a9ad56f7b1990d81d5f97a918fb351dec3c6e0793e9bb82aa84a0"
+  },
+  "images": [
+    "model.png",
+    "domains.png"
+  ],
+  "model": {
+    "extent_m": [
+      0.238,
+      0.028,
+      0.26
+    ],
+    "triangles": 8236
+  },
+  "domains": {
+    "domain_count": 2,
+    "family_mass_kg": {
+      "steel": 4.053648397771346
+    },
+    "interpretation": "Dots mark CAD domain centres; masses are nominal."
+  }
+}

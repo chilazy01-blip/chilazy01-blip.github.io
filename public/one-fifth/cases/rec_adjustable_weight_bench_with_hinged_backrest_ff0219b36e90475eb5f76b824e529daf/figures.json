@@ -1,0 +1,36 @@
+{
+  "record_id": "rec_adjustable_weight_bench_with_hinged_backrest_ff0219b36e90475eb5f76b824e529daf",
+  "source": {
+    "author": "RuiningLi",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_adjustable_weight_bench_with_hinged_backrest_ff0219b36e90475eb5f76b824e529daf"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "89b4b7e87d313bf4ee0eac4b513af007052e9b52c2e2687c5efce0cce04caa55",
+    "model.png": "b734336c4ee106dc0fad0cbecdceb3396b50a71f662493defea96d3e3989b3eb"
+  },
+  "files": {
+    "assets/meshes/selector_rail.obj": "cd785a36ee5e4dceae2b8ece30a4c79b90e50d93c44717a0adbac2d34c1aff3a",
+    "assets/meshes/backrest_pad.obj": "e9112fa5e477b47ca6774b9ee3b31c49b227c0d816239d0089e48aafeb2271a3",
+    "assets/meshes/seat_pad.obj": "750cf9392506c6283cef9fa192a1385888d1ca6ed6f52c7fc8367d0941ae2050"
+  },
+  "images": [
+    "model.png"
+  ],
+  "model": {
+    "extent_m": [
+      1.83,
+      0.666,
+      0.48
+    ],
+    "triangles": 23976
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "denominator": 2158,
+  "counts": {
+    "passed": 49,
+    "ran_failed": 82,
+    "not_started": 426,
+    "interrupted": 1601
+  },
+  "pass_rate": 0.022706209453197405,
+  "selected_ids_sha256": "2193a9d0ea8ce4d34b186e24c6d6c65f3b7e26ceb60c31cbea1158753dafbe3e",
+  "population_sha256": "ffab9a29a6e90865c75cad08a08d9bc8fa82600d16a04da9e8d32af5cf2d80ea",
+  "failure_types": {
+    "field_requirements": 80,
+    "resource_limit": 2
+  },
+  "unstarted_reasons": {
+    "queued": 398,
+    "scope_hold": 28
+  },
+  "tetra": {
+    "unknown": 2091,
+    "required": 18,
+    "not_applicable": 38,
+    "passed": 11
+  },
+  "tetra_confirmed_required": 29,
+  "tetra_passed": 11,
+  "tetra_executed_failed": 0,
+  "agent": {
+    "none": 2074,
+    "ineligible": 63,
+    "insufficient_material_evidence": 17,
+    "not_needed": 4
+  },
+  "new_deliveries": 4,
+  "verified_historical": 45,
+  "started_utc": "2026-12-06T14:00:22.039074+00:00",
+  "measured_until_utc": "2026-12-06T14:11:34.647777+00:00",
+  "wall_seconds": 672.61,
+  "maximum_heavy_workers": 2,
+  "usage": {
+    "source_receipts": 1732,
+    "downloaded_file_bytes": 24568933,
+    "sdk_receipts": 88,
+    "properties_receipts": 86,
+    "compile_workers": 90,
+    "metadata_workers": 88,
+    "delivery_receipts": 4
+  },
+  "snapshot_utc": "2026-12-06T14:11:34.941674+00:00",
+  "native_new": 0,
+  "FEM_new": 0,
+  "completed_allowed_work": false,
+  "public_results_sha256": "74def196fac8a969e4dd9631cd7354ce84e0dc244a987a2f5a2c5bdcab695b3f"
+}

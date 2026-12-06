@@ -1,0 +1,45 @@
+{
+  "record_id": "rec_air_purifier_with_filter_door_0008",
+  "source": {
+    "author": "Zhaomou Song",
+    "dataset": "Articraft-10K",
+    "license": "CC BY 4.0",
+    "credit": "Articraft Data, Matt Zhou et al.; visualisation derived from the source model.",
+    "paper": "https://arxiv.org/abs/2605.15187",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/articraftresearch/Articraft-10K/tree/677ca9722427dce500873730255874c8c3f07eb2/records/rec_air_purifier_with_filter_door_0008"
+  },
+  "units": {
+    "length": "m",
+    "mass": "kg"
+  },
+  "sha256": {
+    "urdf": "71fd0363c7a89fd093f5a4c35c7e5d8a19aa83a2616ac12566e9d2e7d2345447",
+    "PHYSICS.json": "9fe2e2b2ffded83e1603ba1359190278ff185bac4e0d5246437aaf4c51c2221d",
+    "MATERIAL_DOMAINS.json": "62148b4c1e6740b42022d1128f701ce44acba6bcd62c3c9fd26e840c771193da",
+    "model.png": "c277b059e6204f8ac9124998673544b928bcd9d890f2f96adc91ea12f14b7512",
+    "domains.png": "c20ecfec6e71fa20eec757823759d8eef8ccbece09056d298cec1367a23c28bf"
+  },
+  "files": {},
+  "images": [
+    "model.png",
+    "domains.png"
+  ],
+  "model": {
+    "extent_m": [
+      0.62,
+      0.84,
+      0.18
+    ],
+    "triangles": 1588
+  },
+  "domains": {
+    "domain_count": 9,
+    "family_mass_kg": {
+      "steel": 87.744823950603,
+      "abs": 10.846187040000013,
+      "glass": 18.943550000000002
+    },
+    "interpretation": "Dots mark CAD domain centres; masses are nominal."
+  }
+}
