@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RESEARCH = ROOT.parents[1] / '网格/分层调研报告-通俗重写版-20261206'
 ASSETS = ROOT / 'content/foundation-assets'
 DATE = '2026-12-08'
+if json.loads((ROOT/'content/briefings/2026-12-08.json').read_text()).get('edition')=='readable-workflow-v4':
+    raise SystemExit('This is the historical v3 generator. Use checks/rewrite_readable_report.py for the readable edition.')
 
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)

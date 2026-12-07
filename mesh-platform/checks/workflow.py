@@ -13,6 +13,10 @@ OUT=ROOT/'checks/workflow';OUT.mkdir(exist_ok=True)
 B=json.loads((ROOT/'content/briefings/2026-12-08.json').read_text())
 C=json.loads((ROOT/'content/foundation-assets/foundation-catalog-20261208.json').read_text())
 BASE=os.environ.get('MESH_SITE_URL')
+if B.get('edition')=='readable-workflow-v4':
+ from readable import main as readable_main
+ asyncio.run(readable_main())
+ raise SystemExit(0)
 
 async def main():
  global BASE

@@ -105,7 +105,7 @@ assert (OUT / 'downloads/foundation-guide-v2-20261204.md').read_bytes() == (ROOT
 source_files = {(x['key'], x['path']): x for x in sources['files']}
 workflow = json.loads((ROOT / 'content/briefings/2026-12-08.json').read_text())
 workflow_catalog = json.loads((ROOT / 'content/foundation-assets' / workflow['catalogFile']).read_text())
-assert workflow['edition'] == 'workflow-interfaces-v3' and len(workflow['slides']) == 11
+assert workflow['edition'] == 'readable-workflow-v4' and len(workflow['slides']) == 17
 assert len(workflow_catalog['interfaces']) == 56 and len(workflow_catalog['data']) == 30
 assert len(workflow_catalog['native']) == 98
 assert not any(a['group'] == 'OCT' for a in workflow_catalog['interfaces'])
@@ -115,6 +115,13 @@ for slide in workflow['slides']:
     assert set(slide.get('nativeNames', [])) <= {a['name'] for a in workflow_catalog['native']}
     assert set(slide.get('dataIds', [])) <= {d['id'] for d in workflow_catalog['data']}
     assert slide['notes'] and slide['takeaway']
+    assert len(slide['intro']) >= 2 and len(slide['context']) >= 40
+    for block in slide['sections']:
+        if block['type'] in ('flow','relations','choices'):
+            assert all(n['title'].endswith('。') and len(n['body']) >= 30 and n['transfer'].endswith('。') for n in block['nodes'])
+assert all(set(a['reader']) == {'purpose','input','output'} for a in workflow_catalog['interfaces'])
+assert all(set(d['reader']) == {'description','usage'} for d in workflow_catalog['data'])
+assert len(workflow['requirements']) == 8
 for category in ('data', 'interfaces', 'native'):
     assert all(record['flow_steps'] for record in workflow_catalog[category])
 for p in data['projects']:

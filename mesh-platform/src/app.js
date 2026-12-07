@@ -199,6 +199,7 @@
     document.getElementById('workspace').classList.toggle('briefing-workspace', briefing);
     document.body.classList.toggle('briefing-present', presenting && briefing);
     document.body.classList.toggle('workflow-current', r.edition === 'workflow-interfaces-v3');
+    document.body.classList.toggle('readable-current', r.edition === 'readable-workflow-v4');
     document.getElementById('report-sidebar').hidden = !architecture;
     document.querySelectorAll('[data-nav]').forEach(function (el) { if (el.dataset.nav === (current.area === 'catalog' ? 'appendix' : current.area)) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
     document.querySelector('[data-nav="report"]').href = reportURL(DB.reportIndex[0].id);
@@ -250,6 +251,7 @@
     var keys = brief ? MB.data.slides.map(function (s) { return s.id; }) : pageKeys;
     var i = keys.indexOf(current.page), total = r && ['architecture', 'briefing'].includes(r.kind) ? keys.length : 1;
     var title = brief ? MB.data.slides[Math.max(0,i)].label : r && r.kind === 'architecture' ? pageNames[current.page] : '进度汇报';
+    document.querySelector('#presentation-toolbar>div>span').textContent = r.edition === 'readable-workflow-v4' ? '本章可向下阅读 · 左右键切章 · Esc 退出' : '左右键翻页 · Esc 退出';
     document.getElementById('slide-position').textContent = title + ' · ' + (total === 1 ? 1 : i + 1) + ' / ' + total;
     document.getElementById('slide-prev').disabled = total === 1 || i <= 0;
     document.getElementById('slide-next').disabled = total === 1 || i >= total - 1;

@@ -55,16 +55,16 @@
     var s = B.slides.find(function (x) { return x.id === id; }) || B.slides[0];
     var key = (print ? 'print-' : 'view-') + s.id;
     var content = B.template === 'foundation' ? foundationPage(s) : s.kind === 'overview' ? overview() : s.kind === 'reference' ? reference(s, key) : s.kind === 'ours' ? ours(s, key) : s.kind === 'foundation' ? foundation() : next();
-    return '<article class="briefing-slide brief-kind-' + h(s.kind) + (B.template === 'foundation' ? ' foundation-slide' : '') + (B.edition === 'data-organization-v2' ? ' foundation-v2-slide' : '') + (B.edition === 'workflow-interfaces-v3' ? ' workflow-slide' : '') + '" data-brief-slide="' + h(s.id) + '"><header class="briefing-head"><div class="briefing-meta"><span class="briefing-context">' + h(s.subtitle) + '</span></div><div class="briefing-title"><h1>' + h(s.title) + '</h1>' + (s.refs.length ? '<button class="button button-quiet brief-source-button" type="button" data-brief-evidence="' + h(s.id) + '">依据与术语</button>' : '') + '</div><p class="brief-takeaway"><strong>本页结论</strong>' + h(s.takeaway) + '</p></header>' + content + '</article>';
+    return '<article class="briefing-slide brief-kind-' + h(s.kind) + (B.template === 'foundation' ? ' foundation-slide' : '') + (B.edition === 'data-organization-v2' ? ' foundation-v2-slide' : '') + (B.edition === 'workflow-interfaces-v3' ? ' workflow-slide' : '') + (B.edition === 'readable-workflow-v4' ? ' readable-slide' : '') + '" data-brief-slide="' + h(s.id) + '"><header class="briefing-head"><div class="briefing-meta"><span class="briefing-context">' + h(s.subtitle) + '</span></div><div class="briefing-title"><h1>' + h(s.title) + '</h1>' + (s.refs.length ? '<button class="button button-quiet brief-source-button" type="button" data-brief-evidence="' + h(s.id) + '">依据与术语</button>' : '') + '</div><p class="brief-takeaway"><strong>本页结论</strong>' + h(s.takeaway) + '</p></header>' + content + '</article>';
   }
-  function nav(id) { return '<nav class="briefing-nav" aria-label="本次汇报目录">' + B.slides.map(function (s, i) { return '<a href="' + route(s.id) + '"' + (id === s.id ? ' aria-current="page"' : '') + '><span>' + (i + 1) + '</span>' + h(s.label) + '</a>'; }).join('') + '</nav>'; }
+  function nav(id) { if (B.edition === 'readable-workflow-v4') return window.ReadableReport.nav(B,id); return '<nav class="briefing-nav" aria-label="本次汇报目录">' + B.slides.map(function (s, i) { return '<a href="' + route(s.id) + '"' + (id === s.id ? ' aria-current="page"' : '') + '><span>' + (i + 1) + '</span>' + h(s.label) + '</a>'; }).join('') + '</nav>'; }
   function pager(id) {
     var i = B.slides.findIndex(function (s) { return s.id === id; });
-    return '<nav class="briefing-pager" aria-label="汇报翻页"><button class="button" type="button" data-page-step="-1"' + (i <= 0 ? ' disabled' : '') + '>上一页</button><a href="' + guideURL + '" download>下载辅助讲解稿 · MD</a><a href="#appendix/' + B.id + '">查看本期备查</a><span>' + (i + 1) + ' / ' + B.slides.length + '</span><button class="button button-dark" type="button" data-page-step="1"' + (i === B.slides.length - 1 ? ' disabled' : '') + '>下一页</button></nav>' + (B.template === 'foundation' ? downloadBar() : '');
+    return '<nav class="briefing-pager" aria-label="汇报翻页"><button class="button" type="button" data-page-step="-1"' + (i <= 0 ? ' disabled' : '') + '>上一页</button><a href="' + guideURL + '" download>下载辅助讲解稿 · MD</a><a href="#appendix/' + B.id + '">查看本期备查</a><span>' + (i + 1) + ' / ' + B.slides.length + '</span><button class="button button-dark" type="button" data-page-step="1"' + (i === B.slides.length - 1 ? ' disabled' : '') + '>下一页</button></nav>' + (B.template === 'foundation' && B.edition !== 'readable-workflow-v4' ? downloadBar() : '');
   }
   function evidence(id) {
     var s = B.slides.find(function (x) { return x.id === id; });
-    return '<div class="evidence-links">' + s.refs.map(function (id) { var r = B.sources.find(function (x) { return x.id === id; }); return link(r.url, r.title, 'evidence-item'); }).join('') + '</div>' + ((s.technical || []).length ? '<div class="brief-technical"><h3>中文职责对应的技术名字</h3>' + s.technical.map(function (r) { return '<p><strong>' + h(r[0]) + '</strong>' + h(r[1]) + '</p>'; }).join('') + '</div>' : '') + '<p class="evidence-note">' + h(B.template === 'foundation' ? '资料核查基线：2026.12.01；网页整理：2026.12.04。' : '查阅与整理：2026.12.01。') + h(s.evidenceNote || '开源架构沿用 11.28 固定提交；Prime 只核对官方 API。主图为职责示意，未做整套引擎运行或性能基准。') + '</p>';
+    return '<div class="evidence-links">' + s.refs.map(function (id) { var r = B.sources.find(function (x) { return x.id === id; }); return link(r.url, r.title, 'evidence-item'); }).join('') + '</div>' + ((s.technical || []).length ? '<div class="brief-technical"><h3>中文职责对应的技术名字</h3>' + s.technical.map(function (r) { return '<p><strong>' + h(r[0]) + '</strong>' + h(r[1]) + '</p>'; }).join('') + '</div>' : '') + '<p class="evidence-note">' + h(B.edition === 'readable-workflow-v4' ? '分层调研基线：2026.12.06；正文与阅读方式复核：2026.12.08。' : B.template === 'foundation' ? '资料核查基线：2026.12.01；网页整理：2026.12.04。' : '查阅与整理：2026.12.01。') + h(s.evidenceNote || '开源架构沿用 11.28 固定提交；Prime 只核对官方 API。主图为职责示意，未做整套引擎运行或性能基准。') + '</p>';
   }
   function comparison() { return '<div class="brief-comparison-wrap" tabindex="0" role="region" aria-label="架构机制比较表，可横向滚动"><table class="brief-comparison"><thead><tr><th>维度</th><th>Gmsh</th><th>SMESH</th><th>Prime 公开接口</th><th>我们的目标</th></tr></thead><tbody>' + B.comparison.map(function (r) { return '<tr>' + r.map(function (v,i) { return '<' + (i ? 'td' : 'th') + '>' + h(v) + '</' + (i ? 'td' : 'th') + '>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
   function layerCorrespondence() {
@@ -97,6 +97,7 @@
     }).join('') + '</tbody></table></div>';
   }
   function foundationPage(s) {
+    if (B.edition === 'readable-workflow-v4') return window.ReadableReport.page(B,s);
     if (B.edition === 'workflow-interfaces-v3') return window.WorkflowReport.page(B,s);
     if (B.edition === 'data-organization-v2' && !s.pipeline) return window.FoundationResearch.page(B,s);
     var body = '';
@@ -112,16 +113,18 @@
     return body;
   }
   function foundationAppendix() {
+    if (B.edition === 'readable-workflow-v4') return window.ReadableReport.appendix(B);
     if (B.edition === 'workflow-interfaces-v3') return window.WorkflowReport.appendix(B);
     if (B.edition === 'data-organization-v2') return window.FoundationResearch.appendix(B);
     return '<div class="page-intro"><span class="eyebrow">12.04 本期备查</span><h1>基础层接口与调研资料</h1><p>与本期 8 页主讲配套；架构和 API 已核对，接口与组合方案仍为待验证草案。</p></div>' + downloadBar() + '<section class="brief-appendix-block"><h2>会议要求内容复核</h2><p>已覆盖本人应说明的数据结构、公共计算、几何适配、接口草案及近期交付。接口定稿、四库集成、性能和工程规模验证仍属后续工作。</p><div class="foundation-appendix-grid">' + B.review.map(function (r) { return '<article><h3>' + h(r[0]) + '</h3><p>' + h(r[1]) + '</p></article>'; }).join('') + '</div></section><section class="brief-appendix-block"><h2>当前需要共同确定</h2><ul class="foundation-questions">' + B.openQuestions.map(function (q) { return '<li>' + h(q) + '</li>'; }).join('') + '</ul></section><section class="brief-appendix-block"><h2>版本与证据范围</h2><p>' + h(B.evidenceScope) + '</p><div class="foundation-version-grid">' + B.versions.map(function (v) { return '<div><strong>' + h(v[0]) + '</strong><span>' + h(v[1]) + '</span><code>' + h(v[2]) + '</code></div>'; }).join('') + '</div></section><section class="brief-appendix-block"><h2>历史汇报</h2><p>保留各期当时的结论与边界，查阅时以对应日期为准。</p><div class="brief-downloads"><a class="button" href="#report/2026-12-01/overview">12.01 架构参照</a><a class="button" href="#appendix/2026-12-01">12.01 备查材料</a><a class="button" href="#report/2026-11-28/overview">11.28 首次调研</a></div></section>';
   }
   function foundationPlan(legacy) {
+    if (B.edition === 'readable-workflow-v4') return '<article class="readable-slide briefing-slide"><h1>从具体工作验证公共服务</h1>' + window.ReadableReport.page(B,B.slides[B.slides.length-1]) + '</article>';
     if (B.edition === 'workflow-interfaces-v3') return '<div class="page-intro"><span class="eyebrow">本期设计与验证</span><h1>先验证接口怎样组合工作</h1><p>以带孔 CAD、共享表面与候选修改为主线。以下为待验证方案。</p></div>' + window.WorkflowReport.page(B,B.slides[B.slides.length-1]);
     var s = B.slides[B.slides.length-1];
     return '<div class="page-intro"><span class="eyebrow">依据 12.01 新纪要 · 12.04 整理</span><h1>基础层近期设计与验证</h1><p>先复用现有 CAD 内核，统一几何和网格数据接口，再通过小模型验证交接。以下为计划与设计建议。</p></div>' + foundationPage(s) + '<section class="brief-appendix-block"><h2>本轮范围</h2><p>覆盖 CAD 访问、调用内核完成有限修复、网格与半边/体数据、公共计算、索引与八叉树基础结构。完整动态 AMR 等按会议安排暂缓。</p></section><details class="brief-legacy-plan"><summary>查看 11.28 历史九层构想与阶段路线</summary>' + legacy + '</details>';
   }
-  window.MeshBriefing = { data:B, use:use, graph:graph, slide:slide, nav:nav, pager:pager, evidence:evidence, appendix:appendix, plan:plan, comparison:comparison, catalog:function (type,focus,step) { return B.edition === 'workflow-interfaces-v3' ? window.WorkflowReport.catalog(B,type,focus,step) : window.FoundationResearch.catalog(B,type,focus); } };
+  window.MeshBriefing = { data:B, use:use, graph:graph, slide:slide, nav:nav, pager:pager, evidence:evidence, appendix:appendix, plan:plan, comparison:comparison, catalog:function (type,focus,step) { return ['workflow-interfaces-v3','readable-workflow-v4'].includes(B.edition) ? window.WorkflowReport.catalog(B,type,focus,step) : window.FoundationResearch.catalog(B,type,focus); } };
   document.addEventListener('click', function (event) {
     var button=event.target.closest('[data-reading-step]');
     if (!button) return;
