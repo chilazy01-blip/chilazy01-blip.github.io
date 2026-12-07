@@ -55,7 +55,7 @@
     "verified_metadata_cache": 72,
     "delivery_receipts": 136
   },
-  "snapshot_utc": "2026-12-06T17:33:39.765328+00:00",
+  "snapshot_utc": "2026-12-07T01:27:18.013923+00:00",
   "native_new": 0,
   "FEM_new": 0,
   "completed_allowed_work": false,
@@ -67,17 +67,17 @@
     "formerly_failed_now_passed": 16,
     "formerly_pending_now_passed": 25
   },
-  "budget_pending_assets": 1835,
+  "budget_pending_assets": 0,
   "component_accounting": {
-    "component_requests": 98,
-    "components_accepted": 195,
-    "components_agent_uncertain": 28,
+    "component_requests": 101,
+    "components_accepted": 203,
+    "components_agent_uncertain": 29,
     "components_recheck_blocked": 0,
-    "components_not_assessed_budget": 26318,
+    "components_not_assessed_budget": 26309,
     "components_packet_too_large": 0,
     "components_invalid_response": 3
   },
-  "agent_jobs_charged": 100.0,
+  "agent_jobs_charged": 104.0,
   "field_gaps_by_affected_asset": {
     "density": 17,
     "elastic": 17,
@@ -939,5 +939,5 @@
   },
   "agent_requests_with_receipt": 40,
   "agent_assisted_passed": 16,
-  "public_results_sha256": "82045c8cfe390ff7f5c1a050b8cd5e548cadc288d9b4be29a0fed3e22030309a"
+  "public_results_sha256": "43366dc2e3a05fb202c93dcefe161d0311397e399e1bff12c9ad5c58b0aad8c1"
 }
