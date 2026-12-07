@@ -5,4 +5,6 @@ checks/*-results.json
 checks/deployment.json
 *.zip
 !content/foundation-assets/foundation-reading-v2-20261204.zip
+!content/foundation-assets/layer-research-20261206.zip
 dist/
+content/foundation-assets/research-20261206/

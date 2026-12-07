@@ -61,9 +61,10 @@ for case in proof['cases']:
 assert proof['cases'][0]['c_fast_determinant'] == 0
 assert proof['cases'][0]['exact_integer_determinant'] == proof['cases'][0]['c_adaptive_determinant'] == 1
 assert (OUT / 'downloads/predicate-counterexample.py').read_bytes() == (ROOT / 'checks/research/predicate_counterexample.py').read_bytes()
-assert len(manifest['reports']) == 3
+assert len(manifest['reports']) == 4
 current = json.loads((ROOT / 'content/briefings/2026-12-04.json').read_text())
-assert manifest['reports'][0]['id'] == current['id']
+assert current['id'] in [r['id'] for r in manifest['reports']]
+assert manifest['reports'][0]['id'] == '2026-12-08'
 assert [s['id'] for s in current['slides']] == ['overview', 'cgal', 'geogram', 'occt', 'smlib', 'integration', 'l3-scope', 'data-delivery', 'data-geometry-mesh', 'data-octree', 'interface-summary', 'interfaces', 'validation']
 current_refs = {s['id'] for s in current['sources']}
 assert len(current_refs) == len(current['sources']) == 68
@@ -102,6 +103,20 @@ assert (OUT / 'downloads/foundation-guide-20261204.md').read_bytes() == (ROOT / 
 assert (OUT / 'downloads/foundation-catalog-20261204.json').read_bytes() == (ROOT / 'content/foundation-assets/foundation-catalog-20261204.json').read_bytes()
 assert (OUT / 'downloads/foundation-guide-v2-20261204.md').read_bytes() == (ROOT / 'content/foundation-assets/foundation-guide-v2-20261204.md').read_bytes()
 source_files = {(x['key'], x['path']): x for x in sources['files']}
+workflow = json.loads((ROOT / 'content/briefings/2026-12-08.json').read_text())
+workflow_catalog = json.loads((ROOT / 'content/foundation-assets' / workflow['catalogFile']).read_text())
+assert workflow['edition'] == 'workflow-interfaces-v3' and len(workflow['slides']) == 11
+assert len(workflow_catalog['interfaces']) == 56 and len(workflow_catalog['data']) == 30
+assert len(workflow_catalog['native']) == 98
+assert not any(a['group'] == 'OCT' for a in workflow_catalog['interfaces'])
+assert '八叉树' not in json.dumps(workflow['slides'], ensure_ascii=False)
+for slide in workflow['slides']:
+    assert set(slide.get('apiNames', [])) <= {a['name'] for a in workflow_catalog['interfaces']}
+    assert set(slide.get('nativeNames', [])) <= {a['name'] for a in workflow_catalog['native']}
+    assert set(slide.get('dataIds', [])) <= {d['id'] for d in workflow_catalog['data']}
+    assert slide['notes'] and slide['takeaway']
+for category in ('data', 'interfaces', 'native'):
+    assert all(record['flow_steps'] for record in workflow_catalog[category])
 for p in data['projects']:
     ids = [n[0] for n in p['graph']['nodes']]
     assert len(ids) == len(set(ids)), p['id']

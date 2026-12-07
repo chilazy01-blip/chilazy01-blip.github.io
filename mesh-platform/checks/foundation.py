@@ -22,10 +22,10 @@ async def main():
         for label, width, height in [('desktop', 1440, 900), ('projector', 1366, 768), ('mobile', 390, 844)]:
             page = await browser.new_page(viewport={'width': width, 'height': height})
             page.on('pageerror', lambda e: result['errors'].append(str(e)))
-            await page.goto(BASE, wait_until='load')
+            await page.goto(BASE + '#report/2026-12-04/overview', wait_until='load')
             await page.locator('[data-brief-slide="overview"]').wait_for()
             assert await page.locator('.briefing-nav a').count() == len(B['slides'])
-            assert await page.locator('.report-switch a').count() == 3
+            assert await page.locator('.report-switch a').count() == 4
             assert '27 组公共数据' in await page.locator('.foundation-catalog-links').inner_text()
             assert await page.evaluate('''() => [...document.querySelectorAll('.foundation-catalog-links a')].every(a=>a.getBoundingClientRect().bottom<=innerHeight)'''), (label,'Full catalog links are below first screen')
             await page.locator('.foundation-speaker-notes summary').click()
@@ -143,7 +143,7 @@ async def main():
             await page.screenshot(path=str(OUT/f'{label}-catalog-D09.png'),full_page=False)
             await page.goto(BASE + '#reports')
             await page.locator('.archive-card').first.wait_for()
-            assert await page.locator('.archive-card').count() == 3
+            assert await page.locator('.archive-card').count() == 4
             await page.goto(BASE + '#report/2026-12-01/overview')
             await page.locator('[data-brief-slide="overview"]').wait_for()
             assert await page.locator('.briefing-nav a').count() == 7
@@ -162,7 +162,7 @@ async def main():
                     assert all(len(p.get_text()) > 150 for p in pdf), ('empty print page', report_id)
                 await page.goto(BASE + '#sources')
                 await page.locator('.foundation-all-sources summary').click()
-                assert await page.locator('.foundation-all-sources a').count() == len(B['sources'])
+                assert await page.locator('.foundation-all-sources a').count() == await page.evaluate('window.MeshBriefing.data.sources.length')
                 pdf=pymupdf.open(ROOT/'dist/downloads/foundation-research-20261204.pdf')
                 assert len(pdf)==81
                 assert not any(l.get('kind') in [pymupdf.LINK_LAUNCH,pymupdf.LINK_GOTOR] for p in pdf for l in p.get_links())

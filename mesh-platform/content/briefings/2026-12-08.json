@@ -1,0 +1,1046 @@
+{
+  "id": "2026-12-08",
+  "date": "2026-12-08",
+  "kind": "briefing",
+  "template": "foundation",
+  "edition": "workflow-interfaces-v3",
+  "shortTitle": "流程与接口",
+  "title": "从一次具体工作理解基础层数据与接口",
+  "summary": "以 CAD 读入、共享三角网格、查询与修改为主线，展开数据、公共接口、原生入口及待验证规则。",
+  "guideURL": "downloads/workflow-guide-20261208.md",
+  "catalogFile": "foundation-catalog-20261208.json",
+  "slides": [
+    {
+      "id": "overview",
+      "label": "总流程",
+      "title": "沿一次具体工作，说明基础层要交付什么",
+      "takeaway": "例子：读入带孔 CAD 零件，得到共享三角网格，再查询并修改一个表面点。",
+      "active": "all",
+      "kind": "overview",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [],
+      "notes": [
+        "先说清任务：为后续算法提供一份能读、能查、能改的网格。这里展示的是计划中的接入过程。",
+        "沿总图读一遍：CAD 模型、共享网格、局部数据、查询结果、候选与新版本。线程和内存服务贯穿全程。",
+        "后面每页回到这条主线。库的真实入口与平台拟议接口分别标明。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "例子：读入带孔 CAD 零件，得到共享三角网格，再查询并修改一个表面点。",
+      "intro": "图中每个方框是一组拟提供的公共接口；箭头下方写交接的数据。点击步骤可以进入对应说明。"
+    },
+    {
+      "id": "load",
+      "label": "读入模型",
+      "title": "第一步：CAD 读进来后，库里保存了什么？",
+      "takeaway": "CAD 面由支撑曲面和真实边界共同定义；算法还需要知道面、边界环和边怎样关联。",
+      "active": "load",
+      "kind": "contract",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [
+        "R-o-brep-tool",
+        "R-o-reader",
+        "R-s-queries"
+      ],
+      "notes": [
+        "先指零件的一张面和孔边界，再指对象图。曲面表示形状，边界环规定这张面哪些地方有效。",
+        "平台返回可检查的模型和实体引用，调用者不直接持有后端私有指针。",
+        "修复先保留原模型；无法建立的新旧实体对应必须标为未知。",
+        "过渡：模型可以查询以后，下一步把边界离散成后续算法共用的数据。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "CAD 面由支撑曲面和真实边界共同定义；算法还需要知道面、边界环和边怎样关联。",
+      "visual": "cad",
+      "contract": {
+        "input": "STEP 文件、单位约定与允许的修复范围。",
+        "operation": "读入 → 检查；确需修复时在副本上处理并重新检查。",
+        "output": "GeometryRef：模型编号和版本；面、环、边及方向；导入和检查报告。",
+        "consumer": "后续离散、沿边布点与表面几何查询。"
+      },
+      "apiNames": [
+        "load_geometry",
+        "inspect_geometry",
+        "get_topology",
+        "heal_geometry"
+      ],
+      "dataIds": [
+        "D06",
+        "D07",
+        "D11",
+        "D12",
+        "D13"
+      ],
+      "nativeNames": [
+        "STEPControl_Reader::ReadFile",
+        "STEPControl_Reader::TransferRoots",
+        "BRep_Tool::Surface",
+        "SmApiFaceGetBoundaryLoops"
+      ],
+      "facts": [
+        [
+          "OCCT 怎样组织",
+          "TopoDS 保存形状关系；BRep_Tool 访问曲线、曲面及其参数。"
+        ],
+        [
+          "SMLib 的对应",
+          "BRep 与有序边界环组织模型；本轮原生文件入口读取 .smb。"
+        ]
+      ]
+    },
+    {
+      "id": "surface",
+      "label": "转换网格",
+      "title": "第二步：CAD 的三角化，怎样交成共享网格？",
+      "takeaway": "离散后要交出坐标、三角形连接和来源关联，并检查它们是否完整对应。",
+      "active": "surface",
+      "kind": "contract",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [
+        "R-o-poly",
+        "R-o-tess",
+        "R-s-tess"
+      ],
+      "notes": [
+        "这一步是本次接口复核最需要补齐的交接。两张面各自离散，公共边不一定能靠数组下标直接拼接。",
+        "先指出三份输出：坐标、连接、几何来源。来源关联使网格修改后还能够返回原几何。",
+        "UV 是曲面上的二维地址；一个空间点可以在两张面上各有一组地址。",
+        "CAD 自带边界离散不代表体网格已经生成，也不自动证明输出满足所有算法要求。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "离散后要交出坐标、三角形连接和来源关联，并检查它们是否完整对应。",
+      "visual": "conversion",
+      "contract": {
+        "input": "确定版本的几何模型，以及线性、角度离散参数。",
+        "operation": "调用 CAD 三角化 → 转换坐标与连接 → 对齐共享边和面方向 → 建立 CAD 关联。",
+        "output": "网格编号与版本（MeshRef）、坐标表、三角形连接、CAD 来源关联与转换报告。",
+        "consumer": "表面和体网格算法读取边界；修改点时仍能找到原 CAD 面或边。"
+      },
+      "apiNames": [
+        "tessellate_boundary",
+        "create_mesh"
+      ],
+      "dataIds": [
+        "D14",
+        "D15",
+        "D16",
+        "D22"
+      ],
+      "nativeNames": [
+        "BRepMesh_IncrementalMesh::Perform",
+        "Poly_Triangulation::Node",
+        "Poly_Triangulation::Triangle",
+        "SmApiTessellate"
+      ],
+      "facts": [
+        [
+          "本期补入转换规则",
+          "按 CAD 共享边和参数关系配对；共享点可保留不同面内 UV。"
+        ],
+        [
+          "仍需样例验证",
+          "核对变换、朝向和共享边；关联不完整时单列未解决项。"
+        ]
+      ]
+    },
+    {
+      "id": "read",
+      "label": "读取网格",
+      "title": "第三步：算法怎样读点、读面、找相邻面？",
+      "takeaway": "同一份坐标被不同三角形引用；连接和邻接让算法找到需要操作的局部区域。",
+      "active": "read",
+      "kind": "mesh",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [
+        "R-c-surface",
+        "R-g-mesh"
+      ],
+      "notes": [
+        "先读两行连接：F0=[0,1,2]，F1=[0,2,3]。两个面共用编号 0 和 2，因此共用这条边。",
+        "Geogram 的 Mesh 把顶点、面连接、面角点、体单元和各自属性组织在一起；表中是其中三个真实访问入口的简写。",
+        "CGAL 的 Surface_mesh 可通过半边沿面或跨面遍历；它是另一种组织方式，不等于 Geogram 内部也使用同样的半边对象。",
+        "平台还需保证读取期间版本和数组位置有效。体单元的读取入口在备查中补列，不能用两张三角形证明全部体网格能力。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "同一份坐标被不同三角形引用；连接和邻接让算法找到需要操作的局部区域。",
+      "visual": "mesh",
+      "apiNames": [
+        "read_surface_view",
+        "build_halfedge_view",
+        "get_geometry_association"
+      ],
+      "dataIds": [
+        "D15",
+        "D16",
+        "D17",
+        "D22"
+      ],
+      "nativeNames": [
+        "GEO::MeshVertices::point",
+        "GEO::MeshFacets::vertex",
+        "GEO::MeshFacets::adjacent",
+        "CGAL::Surface_mesh::opposite"
+      ],
+      "rows": [
+        [
+          "读取顶点 0 的位置",
+          "vertices.point(0)",
+          "得到它的三维坐标。"
+        ],
+        [
+          "读取面 0 的第三个顶点",
+          "facets.vertex(0,2)",
+          "得到顶点编号 2。"
+        ],
+        [
+          "沿面 0 的 2→0 边找邻居",
+          "facets.adjacent(0,2)",
+          "建立邻接后得到面 1。"
+        ]
+      ]
+    },
+    {
+      "id": "query",
+      "label": "查询几何",
+      "title": "第四步：移动后的点，应放回哪一个表面位置？",
+      "takeaway": "最近位置必须属于目标的真实有效区域；带孔面上的孔洞不能被当作可用表面。",
+      "active": "query",
+      "kind": "contract",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [
+        "R-o-distance",
+        "R-o-project",
+        "R-s-queries"
+      ],
+      "notes": [
+        "指红点：它在整张支撑曲面上，却落在孔里。绿色点示意真实面允许使用的位置。",
+        "公共接口必须先说明求最近位置，还是沿给定方向投影，两种问题不可静默混用。",
+        "查询 CAD 面通过 CAD 内核；查询三角表面时再复用 L2。统一的是目标和结果含义。",
+        "SMLib 成功码为 SM_SUCCESS=1000；具体分类值按接口语义翻译。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "最近位置必须属于目标的真实有效区域；带孔面上的孔洞不能被当作可用表面。",
+      "visual": "hole",
+      "contract": {
+        "input": "原 CAD 面的引用、待查询点，以及“真实面最近点”模式。",
+        "operation": "L3 找到目标面，调用对应内核，并检查结果是否有效。",
+        "output": "有效位置、距离、命中信息和逐点状态；UV 等字段仅在可取得时返回。",
+        "consumer": "调用算法决定是否采用该位置，再将修改写入候选网格。"
+      },
+      "apiNames": [
+        "project_on_face",
+        "closest_on_edge",
+        "register_triangle_geometry",
+        "nearest_on_geometry"
+      ],
+      "dataIds": [
+        "D09",
+        "D22",
+        "D31"
+      ],
+      "nativeNames": [
+        "GeomAPI_ProjectPointOnSurf::NearestPoint",
+        "BRepExtrema_DistShapeShape::IsDone",
+        "SmApiFaceClosestPoint"
+      ],
+      "facts": [
+        [
+          "CAD 分支",
+          "可组合 OCCT 真实面距离查询，或调用 SMLib 裁剪面最近点。"
+        ],
+        [
+          "输入只有三角形时",
+          "L3 登记来源版本，L2 计算表面最近点；接入草案仍待验证。"
+        ]
+      ]
+    },
+    {
+      "id": "intersections",
+      "label": "检查相交",
+      "title": "还要问：拟修改的三角形，会与哪些面相交？",
+      "takeaway": "先筛选可能相关的面，再计算真实交集；把交集交回算法解释。",
+      "active": "query",
+      "kind": "intersections",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [
+        "R-c-functions3",
+        "R-c-intersect",
+        "R-g-aabb"
+      ],
+      "notes": [
+        "沿同一个移动点的例子，调用算法构造拟修改的局部三角形，并按其策略选择要查询的区域。",
+        "共边或共点可能是正常连接，不能把任何接触都自动判成碰撞；基础层返回交集，算法解释是否允许。",
+        "精确谓词为方向和圆球内外判断提供基础。容差和几何构造精度分别约定。",
+        "CGAL all_intersected_primitives 是真实相交编号，不直接当作只筛包围盒的接口。索引查询必须绑定来源版本。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "先筛选可能相关的面，再计算真实交集；把交集交回算法解释。",
+      "visual": "intersection",
+      "apiNames": [
+        "build_spatial_index",
+        "query_candidates",
+        "intersect_triangles",
+        "orient2d",
+        "orient3d",
+        "incircle",
+        "insphere"
+      ],
+      "dataIds": [
+        "D24",
+        "D27",
+        "D02"
+      ],
+      "nativeNames": [
+        "GEO::MeshFacetsAABB::compute_bbox_facet_bbox_intersections",
+        "CGAL::intersection",
+        "CGAL::orientation"
+      ],
+      "rows": [
+        [
+          "建立或使用索引",
+          "来源网格版本与三角形",
+          "返回可复用索引；数据改变后重新验证或重建。"
+        ],
+        [
+          "筛选候选",
+          "待查询三角形的包围盒",
+          "得到可能相关的面编号；还没有求出交集。"
+        ],
+        [
+          "计算真实交集",
+          "候选面与待查三角形坐标",
+          "得到空、点、线段或重合区域及调用状态。"
+        ]
+      ]
+    },
+    {
+      "id": "edit",
+      "label": "修改候选",
+      "title": "第五步：怎样修改，并保留正确的标签和关联？",
+      "takeaway": "在独立候选上修改；结构和约定质量验收通过后，再登记为新版本。",
+      "active": "edit",
+      "kind": "edit",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [
+        "R-g-attributes",
+        "R-g-mesh"
+      ],
+      "notes": [
+        "候选是尚未发布的修改副本。Geogram copy 可以复制网格与属性，平台外存的关联和版本记录仍需处理。",
+        "本期将原先泛泛的 EditPatch 补为新增、删除和更新记录，返回临时编号映射与未解决项。",
+        "L4 检查结构，L6 负责约定质量验收；发布凭据必须绑定刚刚检查的准确候选。",
+        "原 CAD 修复后引用发生变化，也需要更新或作废网格关联。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "在独立候选上修改；结构和约定质量验收通过后，再登记为新版本。",
+      "visual": "edit",
+      "apiNames": [
+        "begin_edit",
+        "apply_patch",
+        "finish_candidate",
+        "validate_mesh_structure",
+        "publish_candidate",
+        "discard_candidate"
+      ],
+      "dataIds": [
+        "D20",
+        "D21",
+        "D22",
+        "D23",
+        "D26"
+      ],
+      "nativeNames": [
+        "GEO::Mesh::copy",
+        "GEO::Attribute<T>"
+      ],
+      "facts": [
+        [
+          "补丁要明确写什么",
+          "新增、删除或更新哪些实体；临时编号怎样变成正式编号；哪些属性、分组和 CAD 关联随之变化。"
+        ],
+        [
+          "继承规则要能检查",
+          "同一父面的壁面标签可按明确规则继承；归属不明时要求补充。坐标或连接改变后，旧查询索引需更新或作废。"
+        ]
+      ]
+    },
+    {
+      "id": "runtime",
+      "label": "运行支持",
+      "title": "整条流程运行时，谁管资源、临时数据和停止？",
+      "takeaway": "L1 贯穿各步：分配实际额度，让临时数据按时结束使用，并报告真实退出状态。",
+      "active": "runtime",
+      "kind": "runtime",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [
+        "R-runtime-G02",
+        "R-runtime-O01",
+        "R-runtime-O04",
+        "R-runtime-O06"
+      ],
+      "notes": [
+        "这不是完成五个步骤后才调用的第六步，L1 在整个处理期间提供运行条件。",
+        "本期补入执行额度、范围计算、临时区和逻辑块随机流四个公共入口草案。",
+        "Geogram 有进程共享配置；OCCT 线程与临时内存可作参照；SMLib 通用入口按独立进程组织并发。",
+        "release 和 end_job 处理持有与任务私有资源，已经移交的发布网格继续有效。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "L1 贯穿各步：分配实际额度，让临时数据按时结束使用，并报告真实退出状态。",
+      "apiNames": [
+        "create_job",
+        "acquire_execution_resources",
+        "parallel_for_blocks",
+        "create_scratch",
+        "get_random_stream",
+        "request_cancel",
+        "get_diagnostics",
+        "release",
+        "end_job"
+      ],
+      "dataIds": [
+        "D03",
+        "D04",
+        "D05",
+        "D28",
+        "D29",
+        "D30"
+      ],
+      "nativeNames": [
+        "GEO::parallel_for",
+        "OSD_ThreadPool::Launcher::Perform",
+        "NCollection_IncAllocator::Reset",
+        "Message_ProgressIndicator::UserBreak"
+      ],
+      "facts": [
+        [
+          "先分资源，再运行",
+          "记录请求量与实际授予量；固定工作块可并行执行，结果按约定顺序合并。"
+        ],
+        [
+          "临时数据有结束时刻",
+          "临时区提供申请、重置和关闭；旧引用在重置后失效，发布结果不能仍依赖临时区。"
+        ],
+        [
+          "收到停止请求后",
+          "等待后端检查并真正退出，再清理、归还额度。不能响应取消的入口明确说明。"
+        ]
+      ]
+    },
+    {
+      "id": "data",
+      "label": "数据交付",
+      "title": "沿着流程，各方向最终拿到哪些数据？",
+      "takeaway": "每份数据都要能说清来源、内容、用途和什么时候仍然有效。",
+      "active": "all",
+      "kind": "delivery",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [],
+      "notes": [
+        "这页是前面出现过的数据汇总。按产生者和使用者查清单，不需要背数据编号。",
+        "数据详细目录还列出表面、四面体、一般多面体交换和边界组等字段。哪些单元类型能实际支持仍按后端能力验证。",
+        "公共引用与内部数组下标分别解释；数组读取期间禁止底层悄悄重排。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "每份数据都要能说清来源、内容、用途和什么时候仍然有效。",
+      "rows": [
+        [
+          "可查询的原几何",
+          "模型与面边引用、单位、边界关系及参数范围。",
+          "沿边布点，查询表面位置，保护孔边界。"
+        ],
+        [
+          "共享网格与关联",
+          "坐标、表面/体连接、邻接、标签，以及原几何来源。",
+          "遍历和修改局部网格；修改点时找到正确的几何约束。"
+        ],
+        [
+          "计算结果与索引",
+          "最近位置、交集、逐点状态；索引绑定来源版本。",
+          "调用算法据结果决定下一步；拒绝使用过期查询数据。"
+        ],
+        [
+          "变更与运行记录",
+          "新旧编号对应、失效项、候选状态、线程额度和诊断。",
+          "知道改了什么、是否可发布，以及失败或取消发生在哪一步。"
+        ]
+      ],
+      "dataIds": [
+        "D01",
+        "D02",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D26",
+        "D27",
+        "D28",
+        "D29",
+        "D30",
+        "D31"
+      ]
+    },
+    {
+      "id": "interfaces",
+      "label": "接口交付",
+      "title": "这些数据，通过哪几组公共操作交给算法？",
+      "takeaway": "四组接口分别负责运行、计算、几何目标和网格状态；每组可展开查看具体输入输出。",
+      "active": "all",
+      "kind": "api-summary",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [],
+      "notes": [
+        "这里是平台要提供的服务，不是把四库函数直接拼成同名清单。",
+        "详细目录按组给出输入、输出、修改与错误规则；另一份原生接口目录解释库的真实入口与来源。",
+        "当前是接口草案。一个服务可能组合多个原生调用，也可以通过对象方法表达，不以函数数量衡量完整性。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "四组接口分别负责运行、计算、几何目标和网格状态；每组可展开查看具体输入输出。",
+      "rows": [
+        [
+          "运行支持 · L1",
+          "创建任务，取得资源，执行工作块，使用临时区和随机流，取消、诊断与清理。",
+          "算法知道怎样运行，以及何时真正完成。"
+        ],
+        [
+          "公共计算 · L2",
+          "方向与圆球内外判断，三角形求交，索引与候选，最近点和分类。",
+          "算法拿到含义明确的几何答案。"
+        ],
+        [
+          "几何适配 · L3",
+          "读入检查、有限修复、边面访问与求值、最近点、离散及三角模型登记。",
+          "不同模型成为可引用的查询目标。"
+        ],
+        [
+          "共享网格 · L4",
+          "创建导入，读连接与邻接，维护属性和关联，修改候选，检查、发布或丢弃。",
+          "各算法共同读取并受控修改同一类数据。"
+        ]
+      ]
+    },
+    {
+      "id": "coverage",
+      "label": "缺口与验证",
+      "title": "本次补到哪一步，接下来用什么验证？",
+      "takeaway": "已补充接口与交接规则；它们能否组合工作，需要用同一个小模型逐步验证。",
+      "active": "all",
+      "kind": "coverage",
+      "subtitle": "同一个带孔零件 · 按处理步骤看接口",
+      "refs": [],
+      "notes": [
+        "这页区分源码已有、公共接口设计、实际运行验证三个状态。",
+        "CAD 转共享网格要检查共享边、朝向和关联；候选修改要检查标签、编号和索引；运行支持要记录实际退出。",
+        "完整四面体闭环还需要生成方向参与，本期基础示例不替代四面体生成。",
+        "其他几何表示保留在 L3 范围中，具体实现等后续需求和资料验证。"
+      ],
+      "evidenceNote": "固定源码调研；公共服务与组合流程为设计草案，尚未集成运行。",
+      "implication": "已补充接口与交接规则；它们能否组合工作，需要用同一个小模型逐步验证。",
+      "rows": [
+        [
+          "本期补入草案",
+          "CAD 转换对应表；类型化修改补丁与标签继承；L1 执行和临时区；三角几何目标登记。",
+          "已有说明，尚未实现验收。"
+        ],
+        [
+          "先验证三条通路",
+          "带孔 CAD → 共享表面；表面点查询 → 修改候选；批量查询 → 取消和资源清理。",
+          "逐步记录输入、调用、输出、失败及释放。"
+        ],
+        [
+          "继续研究的覆盖",
+          "曲线参数和周期接缝的完整调用；体单元邻接对接；其他几何表示与隔离、缓存规则。",
+          "已有方向或部分入口，尚不能宣布完整。"
+        ]
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "load",
+      "name": "读入并检查 CAD",
+      "layer": "L3",
+      "apis": [
+        "load_geometry",
+        "inspect_geometry"
+      ],
+      "output": "可引用的几何模型",
+      "data": "模型编号、面边与单位",
+      "page": "load"
+    },
+    {
+      "id": "surface",
+      "name": "转成共享三角网格",
+      "layer": "L3 / L4",
+      "apis": [
+        "tessellate_boundary",
+        "create_mesh"
+      ],
+      "output": "共同可读的表面网格",
+      "data": "坐标、三角形与 CAD 关联",
+      "page": "surface"
+    },
+    {
+      "id": "read",
+      "name": "读取待修改区域",
+      "layer": "L4",
+      "apis": [
+        "read_surface_view",
+        "get_geometry_association"
+      ],
+      "output": "点、面、邻居及约束",
+      "data": "局部连接与原 CAD 面",
+      "page": "read"
+    },
+    {
+      "id": "query",
+      "name": "查询位置与相交",
+      "layer": "L3 / L2",
+      "apis": [
+        "project_on_face",
+        "intersect_triangles"
+      ],
+      "output": "算法可判断的查询结果",
+      "data": "有效位置、距离与交集",
+      "page": "query"
+    },
+    {
+      "id": "edit",
+      "name": "写候选并核对",
+      "layer": "L4",
+      "apis": [
+        "apply_patch",
+        "publish_candidate"
+      ],
+      "output": "经约定验收的新版本",
+      "data": "变更记录与新网格引用",
+      "page": "edit"
+    }
+  ],
+  "sources": [
+    {
+      "id": "R-c-epick",
+      "title": "cgal · Kernel_23/include/CGAL/Exact_predicates_inexact_constructions_kernel.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Kernel_23/include/CGAL/Exact_predicates_inexact_constructions_kernel.h"
+    },
+    {
+      "id": "R-c-epeck",
+      "title": "cgal · Kernel_23/include/CGAL/Exact_predicates_exact_constructions_kernel.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Kernel_23/include/CGAL/Exact_predicates_exact_constructions_kernel.h"
+    },
+    {
+      "id": "R-c-functions2",
+      "title": "cgal · Kernel_23/include/CGAL/Kernel/global_functions_2.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Kernel_23/include/CGAL/Kernel/global_functions_2.h"
+    },
+    {
+      "id": "R-c-functions3",
+      "title": "cgal · Kernel_23/include/CGAL/Kernel/global_functions_3.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Kernel_23/include/CGAL/Kernel/global_functions_3.h"
+    },
+    {
+      "id": "R-c-intersect",
+      "title": "cgal · Intersections_3/include/CGAL/Intersections_3/Triangle_3_Triangle_3.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Intersections_3/include/CGAL/Intersections_3/Triangle_3_Triangle_3.h"
+    },
+    {
+      "id": "R-c-intersect-impl",
+      "title": "cgal · Intersections_3/include/CGAL/Intersections_3/internal/Triangle_3_Triangle_3_intersection.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Intersections_3/include/CGAL/Intersections_3/internal/Triangle_3_Triangle_3_intersection.h"
+    },
+    {
+      "id": "R-c-aabb",
+      "title": "cgal · AABB_tree/include/CGAL/AABB_tree.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/AABB_tree/include/CGAL/AABB_tree.h"
+    },
+    {
+      "id": "R-c-surface",
+      "title": "cgal · Surface_mesh/include/CGAL/Surface_mesh/Surface_mesh.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Surface_mesh/include/CGAL/Surface_mesh/Surface_mesh.h"
+    },
+    {
+      "id": "R-c-side",
+      "title": "cgal · Polygon_mesh_processing/include/CGAL/Side_of_triangle_mesh.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Polygon_mesh_processing/include/CGAL/Side_of_triangle_mesh.h"
+    },
+    {
+      "id": "R-g-predicates",
+      "title": "geogram · src/lib/geogram/numerics/predicates.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/numerics/predicates.h"
+    },
+    {
+      "id": "R-g-aabb",
+      "title": "geogram · src/lib/geogram/mesh/mesh_AABB.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/mesh/mesh_AABB.h"
+    },
+    {
+      "id": "R-g-aabb-impl",
+      "title": "geogram · src/lib/geogram/mesh/mesh_AABB.cpp",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/mesh/mesh_AABB.cpp"
+    },
+    {
+      "id": "R-g-mesh",
+      "title": "geogram · src/lib/geogram/mesh/mesh.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/mesh/mesh.h"
+    },
+    {
+      "id": "R-g-attributes",
+      "title": "geogram · src/lib/geogram/basic/attributes.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/attributes.h"
+    },
+    {
+      "id": "R-g-io",
+      "title": "geogram · src/lib/geogram/mesh/mesh_io.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/mesh/mesh_io.h"
+    },
+    {
+      "id": "R-o-step",
+      "title": "OCCT · src/DataExchange/TKDESTEP/STEPControl/STEPControl_Reader.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/DataExchange/TKDESTEP/STEPControl/STEPControl_Reader.hxx"
+    },
+    {
+      "id": "R-o-reader",
+      "title": "OCCT · src/DataExchange/TKXSBase/XSControl/XSControl_Reader.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/DataExchange/TKXSBase/XSControl/XSControl_Reader.hxx"
+    },
+    {
+      "id": "R-o-check",
+      "title": "OCCT · src/ModelingAlgorithms/TKTopAlgo/BRepCheck/BRepCheck_Analyzer.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepCheck/BRepCheck_Analyzer.hxx"
+    },
+    {
+      "id": "R-o-heal",
+      "title": "OCCT · src/ModelingAlgorithms/TKShHealing/ShapeFix/ShapeFix_Shape.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKShHealing/ShapeFix/ShapeFix_Shape.hxx"
+    },
+    {
+      "id": "R-o-topology",
+      "title": "OCCT · src/ModelingData/TKBRep/TopoDS/TopoDS_Shape.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingData/TKBRep/TopoDS/TopoDS_Shape.hxx"
+    },
+    {
+      "id": "R-o-explorer",
+      "title": "OCCT · src/ModelingData/TKBRep/TopExp/TopExp_Explorer.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingData/TKBRep/TopExp/TopExp_Explorer.hxx"
+    },
+    {
+      "id": "R-o-brep-tool",
+      "title": "OCCT · src/ModelingData/TKBRep/BRep/BRep_Tool.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingData/TKBRep/BRep/BRep_Tool.hxx"
+    },
+    {
+      "id": "R-o-surface",
+      "title": "OCCT · src/ModelingData/TKG3d/Geom/Geom_Surface.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingData/TKG3d/Geom/Geom_Surface.hxx"
+    },
+    {
+      "id": "R-o-project",
+      "title": "OCCT · src/ModelingAlgorithms/TKGeomAlgo/GeomAPI/GeomAPI_ProjectPointOnSurf.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKGeomAlgo/GeomAPI/GeomAPI_ProjectPointOnSurf.hxx"
+    },
+    {
+      "id": "R-o-face-class",
+      "title": "OCCT · src/ModelingAlgorithms/TKTopAlgo/BRepClass/BRepClass_FaceClassifier.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepClass/BRepClass_FaceClassifier.hxx"
+    },
+    {
+      "id": "R-o-distance",
+      "title": "OCCT · src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepExtrema/BRepExtrema_DistShapeShape.hxx"
+    },
+    {
+      "id": "R-o-tess",
+      "title": "OCCT · src/ModelingAlgorithms/TKMesh/BRepMesh/BRepMesh_IncrementalMesh.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKMesh/BRepMesh/BRepMesh_IncrementalMesh.hxx"
+    },
+    {
+      "id": "R-o-tess-params",
+      "title": "OCCT · src/ModelingAlgorithms/TKMesh/IMeshTools/IMeshTools_Parameters.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKMesh/IMeshTools/IMeshTools_Parameters.hxx"
+    },
+    {
+      "id": "R-o-poly",
+      "title": "OCCT · src/FoundationClasses/TKMath/Poly/Poly_Triangulation.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKMath/Poly/Poly_Triangulation.hxx"
+    },
+    {
+      "id": "R-o-solid-class",
+      "title": "OCCT · src/ModelingAlgorithms/TKTopAlgo/BRepClass3d/BRepClass3d_SolidClassifier.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepClass3d/BRepClass3d_SolidClassifier.hxx"
+    },
+    {
+      "id": "R-s-queries",
+      "title": "usd-brep · source/SM_API/inc/SmApiQueries.h",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiQueries.h"
+    },
+    {
+      "id": "R-s-tess",
+      "title": "usd-brep · source/SM_API/inc/SmApiBrep.h",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiBrep.h"
+    },
+    {
+      "id": "R-s-import",
+      "title": "usd-brep · source/SM_API/inc/SmApiImportExport.h",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiImportExport.h"
+    },
+    {
+      "id": "R-s-heal",
+      "title": "usd-brep · source/SM_API/inc/SmApiHeal.h",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiHeal.h"
+    },
+    {
+      "id": "R-s-face",
+      "title": "usd-brep · source/SMLib/inc/SmFace.h",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/inc/SmFace.h"
+    },
+    {
+      "id": "R-s-brep",
+      "title": "usd-brep · source/SMLib/inc/SmBrep.h",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/inc/SmBrep.h"
+    },
+    {
+      "id": "R-s-tess-params",
+      "title": "usd-brep · source/SM_API/inc/SmApiTessellationParams.h",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiTessellationParams.h"
+    },
+    {
+      "id": "R-runtime-C01",
+      "title": "cgal · STL_Extension/include/CGAL/tags.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/STL_Extension/include/CGAL/tags.h"
+    },
+    {
+      "id": "R-runtime-C02",
+      "title": "cgal · STL_Extension/include/CGAL/for_each.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/STL_Extension/include/CGAL/for_each.h"
+    },
+    {
+      "id": "R-runtime-C03",
+      "title": "cgal · Random_numbers/include/CGAL/Random.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Random_numbers/include/CGAL/Random.h"
+    },
+    {
+      "id": "R-runtime-C04",
+      "title": "cgal · Random_numbers/include/CGAL/Random_impl.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Random_numbers/include/CGAL/Random_impl.h"
+    },
+    {
+      "id": "R-runtime-G01",
+      "title": "geogram · src/lib/geogram/basic/common.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/common.h"
+    },
+    {
+      "id": "R-runtime-G02",
+      "title": "geogram · src/lib/geogram/basic/process.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/process.h"
+    },
+    {
+      "id": "R-runtime-G03",
+      "title": "geogram · src/lib/geogram/basic/process.cpp",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/process.cpp"
+    },
+    {
+      "id": "R-runtime-G04",
+      "title": "geogram · src/lib/geogram/basic/memory.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/memory.h"
+    },
+    {
+      "id": "R-runtime-G05",
+      "title": "geogram · src/lib/geogram/basic/progress.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/progress.h"
+    },
+    {
+      "id": "R-runtime-G06",
+      "title": "geogram · src/lib/geogram/basic/progress.cpp",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/progress.cpp"
+    },
+    {
+      "id": "R-runtime-G07",
+      "title": "geogram · src/lib/geogram/basic/logger.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/logger.h"
+    },
+    {
+      "id": "R-runtime-G09",
+      "title": "geogram · src/lib/geogram/basic/numeric.h",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/numeric.h"
+    },
+    {
+      "id": "R-runtime-G10",
+      "title": "geogram · src/lib/geogram/basic/numeric.cpp",
+      "url": "https://github.com/BrunoLevy/geogram/blob/4a80bf36d5c0662931c95c69b787868d5c419138/src/lib/geogram/basic/numeric.cpp"
+    },
+    {
+      "id": "R-runtime-O01",
+      "title": "OCCT · src/FoundationClasses/TKernel/OSD/OSD_ThreadPool.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKernel/OSD/OSD_ThreadPool.hxx"
+    },
+    {
+      "id": "R-runtime-O02",
+      "title": "OCCT · src/FoundationClasses/TKernel/OSD/OSD_Parallel.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKernel/OSD/OSD_Parallel.hxx"
+    },
+    {
+      "id": "R-runtime-O04",
+      "title": "OCCT · src/FoundationClasses/TKernel/NCollection/NCollection_IncAllocator.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKernel/NCollection/NCollection_IncAllocator.hxx"
+    },
+    {
+      "id": "R-runtime-O06",
+      "title": "OCCT · src/FoundationClasses/TKernel/Message/Message_ProgressIndicator.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKernel/Message/Message_ProgressIndicator.hxx"
+    },
+    {
+      "id": "R-runtime-O07",
+      "title": "OCCT · src/FoundationClasses/TKernel/Message/Message_ProgressRange.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKernel/Message/Message_ProgressRange.hxx"
+    },
+    {
+      "id": "R-runtime-O08",
+      "title": "OCCT · src/FoundationClasses/TKernel/Message/Message_ProgressScope.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKernel/Message/Message_ProgressScope.hxx"
+    },
+    {
+      "id": "R-runtime-O11",
+      "title": "OCCT · src/FoundationClasses/TKernel/Standard/Standard_Handle.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKernel/Standard/Standard_Handle.hxx"
+    },
+    {
+      "id": "R-runtime-O13",
+      "title": "OCCT · src/FoundationClasses/TKernel/Standard/Standard_Failure.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/FoundationClasses/TKernel/Standard/Standard_Failure.hxx"
+    },
+    {
+      "id": "R-runtime-S01",
+      "title": "usd-brep · source/SM_API/inc/SmApiGeneral.h",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/inc/SmApiGeneral.h"
+    },
+    {
+      "id": "R-runtime-S02",
+      "title": "usd-brep · source/SM_API/src/SmApiGeneral.cpp",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SM_API/src/SmApiGeneral.cpp"
+    },
+    {
+      "id": "R-runtime-S09",
+      "title": "usd-brep · source/SMLib/inc/SmMessages.h",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/inc/SmMessages.h"
+    },
+    {
+      "id": "R-runtime-S10",
+      "title": "usd-brep · .agents/operations/concurrency.md",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/.agents/operations/concurrency.md"
+    },
+    {
+      "id": "R-runtime-S11",
+      "title": "usd-brep · source/SMLib/src/SmMessages.cpp",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/src/SmMessages.cpp"
+    },
+    {
+      "id": "R-runtime-S12",
+      "title": "usd-brep · source/SMLib/inc/SmConfig.h",
+      "url": "https://github.com/NVIDIA-Omniverse/usd-brep/blob/9701dd0cf4b8f4fe379290b3032e9407deb220df/source/SMLib/inc/SmConfig.h"
+    },
+    {
+      "id": "R-o-wire",
+      "title": "OCCT · src/ModelingData/TKBRep/BRepTools/BRepTools_WireExplorer.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingData/TKBRep/BRepTools/BRepTools_WireExplorer.hxx"
+    },
+    {
+      "id": "R-o-copy",
+      "title": "OCCT · src/ModelingAlgorithms/TKTopAlgo/BRepBuilderAPI/BRepBuilderAPI_Copy.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepBuilderAPI/BRepBuilderAPI_Copy.hxx"
+    },
+    {
+      "id": "R-o-vertex",
+      "title": "OCCT · src/ModelingAlgorithms/TKTopAlgo/BRepBuilderAPI/BRepBuilderAPI_MakeVertex.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepBuilderAPI/BRepBuilderAPI_MakeVertex.hxx"
+    },
+    {
+      "id": "R-o-face-class-base",
+      "title": "OCCT · src/ModelingAlgorithms/TKTopAlgo/BRepClass/BRepClass_FClassifier.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepClass/BRepClass_FClassifier.hxx"
+    },
+    {
+      "id": "R-o-solid-class-base",
+      "title": "OCCT · src/ModelingAlgorithms/TKTopAlgo/BRepClass3d/BRepClass3d_SClassifier.hxx",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/83f9abe9477af36e4ca218e1468068aed052779f/src/ModelingAlgorithms/TKTopAlgo/BRepClass3d/BRepClass3d_SClassifier.hxx"
+    },
+    {
+      "id": "R-c-kdtree",
+      "title": "cgal · Spatial_searching/include/CGAL/Kd_tree.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Spatial_searching/include/CGAL/Kd_tree.h"
+    },
+    {
+      "id": "R-c-knn",
+      "title": "cgal · Spatial_searching/include/CGAL/Orthogonal_k_neighbor_search.h",
+      "url": "https://github.com/CGAL/cgal/blob/28811b671a12b5caa9e3688569dadbc6b3728fe6/Spatial_searching/include/CGAL/Orthogonal_k_neighbor_search.h"
+    }
+  ],
+  "downloads": [
+    {
+      "label": "辅助讲解稿 · MD",
+      "url": "downloads/workflow-guide-20261208.md"
+    },
+    {
+      "label": "公共数据与接口草案 · JSON",
+      "url": "downloads/foundation-catalog-20261208.json"
+    },
+    {
+      "label": "公共接口 · CSV",
+      "url": "downloads/foundation-interfaces-20261208.csv"
+    },
+    {
+      "label": "公共数据 · CSV",
+      "url": "downloads/foundation-data-20261208.csv"
+    },
+    {
+      "label": "四份调研与附图 · ZIP",
+      "url": "downloads/layer-research-20261206.zip"
+    },
+    {
+      "label": "L1 调研 · PDF",
+      "url": "downloads/research-20261206/L1运行时基础.pdf"
+    },
+    {
+      "label": "L1 调研 · MD",
+      "url": "downloads/research-20261206/L1运行时基础.md"
+    },
+    {
+      "label": "L2 调研 · PDF",
+      "url": "downloads/research-20261206/L2公共几何计算与空间查询.pdf"
+    },
+    {
+      "label": "L2 调研 · MD",
+      "url": "downloads/research-20261206/L2公共几何计算与空间查询.md"
+    },
+    {
+      "label": "L3 调研 · PDF",
+      "url": "downloads/research-20261206/L3几何适配与模型查询.pdf"
+    },
+    {
+      "label": "L3 调研 · MD",
+      "url": "downloads/research-20261206/L3几何适配与模型查询.md"
+    },
+    {
+      "label": "L4 调研 · PDF",
+      "url": "downloads/research-20261206/L4共享网格数据与修改流程.pdf"
+    },
+    {
+      "label": "L4 调研 · MD",
+      "url": "downloads/research-20261206/L4共享网格数据与修改流程.md"
+    }
+  ],
+  "scopeNote": "本期目录是已列能力的设计草案，尚未完成库集成或运行验收。CAD 是 L3 当前重点；三角模型适配新增草案，其他几何表示仍需继续研究。",
+  "evidenceScope": "源码与资料调研支持所列原生入口；公共接口及组合过程为设计草案，未完成库集成、示例执行和性能测量。"
+}

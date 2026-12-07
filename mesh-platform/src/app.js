@@ -154,6 +154,8 @@
   }
   function parseRoute() {
     var hash = decodeURIComponent(location.hash.slice(1) || '');
+    var routeParts = hash.split('?'), routeOptions = new URLSearchParams(routeParts[1] || '');
+    hash = routeParts[0];
     var match = hash.match(/^report\/([^/]+)\/(.+)$/);
     if (match && DB.reportMap[match[1]]) {
       var report = DB.reportMap[match[1]];
@@ -162,11 +164,11 @@
       return { area: 'report', report: match[1], page: allowed.includes(match[2]) ? match[2] : firstPage(report) };
     }
     if (['plan', 'reports', 'sources', 'appendix'].includes(hash)) return { area: hash, report: DB.reportIndex[0].id, page: firstPage(DB.reportMap[DB.reportIndex[0].id]) };
-    var catalogMatch = hash.match(/^catalog\/([^/]+)\/(data|interfaces)(?:\/([A-Za-z0-9-]+))?$/);
-    if (catalogMatch && DB.reportMap[catalogMatch[1]] && DB.reportMap[catalogMatch[1]].catalog) {
+    var catalogMatch = hash.match(/^catalog\/([^/]+)\/(data|interfaces|native)(?:\/([A-Za-z0-9-]+))?$/);
+    if (catalogMatch && DB.reportMap[catalogMatch[1]] && DB.reportMap[catalogMatch[1]].catalog && Array.isArray(DB.reportMap[catalogMatch[1]].catalog[catalogMatch[2]])) {
       var catalogType = catalogMatch[2], catalogFocus = catalogMatch[3];
       if (catalogFocus && !DB.reportMap[catalogMatch[1]].catalog[catalogType].some(function (r) { return r.id === catalogFocus; })) catalogFocus = null;
-      return { area:'catalog', report:catalogMatch[1], page:firstPage(DB.reportMap[catalogMatch[1]]), catalogType:catalogType, catalogFocus:catalogFocus };
+      return { area:'catalog', report:catalogMatch[1], page:firstPage(DB.reportMap[catalogMatch[1]]), catalogType:catalogType, catalogFocus:catalogFocus, catalogStep:routeOptions.get('step') };
     }
     var appendixMatch = hash.match(/^appendix\/(foundation|layers)$/);
     if (appendixMatch) return { area: 'appendix', report: DB.briefing.id, page: 'overview', focus: appendixMatch[1] };
@@ -196,6 +198,7 @@
     document.getElementById('workspace').classList.toggle('wide', !architecture);
     document.getElementById('workspace').classList.toggle('briefing-workspace', briefing);
     document.body.classList.toggle('briefing-present', presenting && briefing);
+    document.body.classList.toggle('workflow-current', r.edition === 'workflow-interfaces-v3');
     document.getElementById('report-sidebar').hidden = !architecture;
     document.querySelectorAll('[data-nav]').forEach(function (el) { if (el.dataset.nav === (current.area === 'catalog' ? 'appendix' : current.area)) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
     document.querySelector('[data-nav="report"]').href = reportURL(DB.reportIndex[0].id);
@@ -206,8 +209,8 @@
       html = reportSwitch(current.report) + (briefing ? MB.nav(current.page) + MB.slide(current.page, false) + MB.pager(current.page) : architecture ? viewForPage(current.page, false) + pager(current.page) : genericReport(r));
       document.title = (briefing ? MB.data.slides.find(function (s) { return s.id === current.page; }).label + ' · ' + r.title : architecture ? pageNames[current.page] + ' · ' + r.title : r.title) + ' | AI 原生网格平台';
     } else {
-      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : current.area === 'catalog' ? MB.catalog(current.catalogType,current.catalogFocus) : currentSources() + sources();
-      document.title = (current.area === 'catalog' ? (current.catalogType === 'data' ? '27 组本轮数据草案' : '58 项本轮接口草案') : { plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
+      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : current.area === 'catalog' ? MB.catalog(current.catalogType,current.catalogFocus,current.catalogStep) : currentSources() + sources();
+      document.title = (current.area === 'catalog' ? (r.catalog[current.catalogType].length + ' 项' + ({data:'公共数据草案',interfaces:'公共接口草案',native:'原生接口说明'}[current.catalogType])) : { plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
     }
     main.innerHTML = html;
     updatePresentation();
