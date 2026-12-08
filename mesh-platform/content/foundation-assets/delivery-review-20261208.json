@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-08",
+  "basis": [
+    "12.01 会议纪要",
+    "四份 12.06 分层调研正文、图示与交付表",
+    "AI 原生网格生成架构第 2.1–2.4 节",
+    "现有公共接口和数据草案"
+  ],
+  "conclusion": "在本轮已调研且未暂缓的范围内，已列 56 项公共接口和 30 组数据全部对应到交付说明，会议要求的当前基础能力没有发现未归类的交付项。完整平台职责仍有明确待研究部分，不能据此声称接口永久无遗漏或已经实现。",
+  "requirements": [
+    {
+      "id": "runtime",
+      "source": "L1 报告第 2–6 节；原架构 2.1",
+      "requirement": "线程与执行额度、临时内存、随机复现、进度取消、诊断和清理。",
+      "rows": [
+        "l1-run-settings",
+        "l1-capabilities",
+        "l1-execution",
+        "l1-memory",
+        "l1-random",
+        "l1-end"
+      ],
+      "status": "已列入交付与接口约定；执行额度归还及随机状态恢复补充为明确契约。"
+    },
+    {
+      "id": "numeric",
+      "source": "12.01 纪要：精确几何谓词与鲁棒性；L2 报告第 2、6 节",
+      "requirement": "方向与圆球判断、精度和容差、退化、局部坐标与构造后复检。",
+      "rows": [
+        "l2-predicates",
+        "l2-numeric"
+      ],
+      "status": "纳入现有判断和求交的数值政策，不另造重复函数。"
+    },
+    {
+      "id": "queries",
+      "source": "12.01 纪要：三角形求交、空间索引和最近点；L2 报告第 3–6 节",
+      "requirement": "三角形真实交集、候选、点集与表面最近查询、分类前提和索引有效期。",
+      "rows": [
+        "l2-intersection",
+        "l2-index",
+        "l2-nearest-surface",
+        "l2-nearest-points",
+        "l2-classification"
+      ],
+      "status": "已列入本层交付；输入失败与合法空结果分别说明。"
+    },
+    {
+      "id": "cad-structure",
+      "source": "12.01 纪要：BRep、参数曲线；L3 报告第 3–4 节",
+      "requirement": "模型、面、环、边的引用关系，边界顺序方向、面内参数及查询对象生命周期。",
+      "rows": [
+        "l3-references",
+        "l3-boundary",
+        "l3-evaluation"
+      ],
+      "status": "复用已有内核；稳定编号、关系转换和有效期由平台约定。"
+    },
+    {
+      "id": "cad-loop",
+      "source": "12.01 纪要：复用 OCC，BRep 读入—简单修复—四面体最小闭环；L3 报告第 4–6、8 节",
+      "requirement": "读入、检查与有限修复、真实面/有限边查询、边界离散、CAD 到公共数据的交接及保存。",
+      "rows": [
+        "l3-references",
+        "l3-nearest",
+        "l3-healing",
+        "l3-tessellation",
+        "l3-save"
+      ],
+      "status": "基础层交付与生成方向衔接；不将边界三角化等同于体网格生成。"
+    },
+    {
+      "id": "other-geometry",
+      "source": "原架构 2.3；L3 报告第 7–8 节",
+      "requirement": "三角模型适配、其他表示的能力边界，以及隔离、缓存与失败说明。",
+      "rows": [
+        "l3-triangle",
+        "l3-other"
+      ],
+      "status": "三角模型目标已有草案；隐式、距离场、查询缓存及降级仍需进一步设计。"
+    },
+    {
+      "id": "mesh",
+      "source": "12.01 纪要：共享网格、半边及共同接口；L4 报告第 2–7 节",
+      "requirement": "坐标、表面和体连接、半边、属性分组、几何关联、编号宽度与交换表达。",
+      "rows": [
+        "l4-basics",
+        "l4-connectivity",
+        "l4-attributes",
+        "l4-association",
+        "l4-exchange"
+      ],
+      "status": "已列入当前交付；尺寸值可以存属性，尺寸生成策略仍按会议暂缓。"
+    },
+    {
+      "id": "versions",
+      "source": "原架构 2.4 与层间契约；L4 报告第 5、7–8 节",
+      "requirement": "独立候选、类型化修改、身份和标签继承、失效管理、结构检查、验收发布与读写。",
+      "rows": [
+        "l4-editing",
+        "l4-acceptance",
+        "l4-io"
+      ],
+      "status": "已列入当前交付；原报告表中未单列的读写完整性补成明确行。"
+    }
+  ],
+  "clarifications": [
+    "交付表补明实际执行与分块结果、随机状态、三角模型目标、网格读写和编号/失效规则。",
+    "执行额度归还通过现有 release/end_job 表达；随机状态导出恢复通过返回对象方法表达，不新增独立顶层函数。",
+    "数值局部化和构造复检、版本失效、标签继承等属于调用约定，按相关接口说明，不为每条规则另造接口。"
+  ],
+  "deferred": [
+    "共享空间树按用户既有范围暂不展开。",
+    "GPU、尺寸生成、自适应动态网格按会议或当前范围暂缓。",
+    "隐式/距离场、特征简化、几何缓存及失败降级保留待研究；不伪装成已选定和可运行接口。",
+    "写时复制、块布局、性能及硬件上的复现程度仍需原型与测量。",
+    "本轮执行接口支持独立计算块；跨任务依赖调度与 L7 的衔接还需通过原型明确。"
+  ],
+  "counts": {
+    "layers": 4,
+    "figures": 8,
+    "reused_figures": 7,
+    "delivery_rows": 30,
+    "explanation_points": 57,
+    "public_interfaces": 56,
+    "data_groups": 30
+  },
+  "runtime_integration_completed": false
+}

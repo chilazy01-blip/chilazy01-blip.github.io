@@ -6,6 +6,8 @@ ROOT=Path(__file__).resolve().parent.parent
 A=ROOT/'content/foundation-assets'
 BP=ROOT/'content/briefings/2026-12-08.json'
 B=json.loads(BP.read_text())
+if B.get('edition')=='two-figures-one-table-v5':
+ raise SystemExit('Use checks/make_layer_briefing.py for the accepted two-figure delivery structure.')
 C=json.loads((A/'foundation-catalog-20261208.json').read_text())
 
 # Each public operation first explains the reader's need, then its input/output.

@@ -11,6 +11,10 @@ from playwright.async_api import async_playwright
 ROOT=Path(__file__).resolve().parent.parent
 OUT=ROOT/'checks/readability';OUT.mkdir(exist_ok=True)
 B=json.loads((ROOT/'content/briefings/2026-12-08.json').read_text())
+if B.get('edition')=='two-figures-one-table-v5':
+ from layers import main as layers_main
+ asyncio.run(layers_main())
+ raise SystemExit(0)
 C=json.loads((ROOT/'content/foundation-assets/foundation-catalog-20261208.json').read_text())
 BASE=os.environ.get('MESH_SITE_URL')
 

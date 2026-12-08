@@ -105,23 +105,40 @@ assert (OUT / 'downloads/foundation-guide-v2-20261204.md').read_bytes() == (ROOT
 source_files = {(x['key'], x['path']): x for x in sources['files']}
 workflow = json.loads((ROOT / 'content/briefings/2026-12-08.json').read_text())
 workflow_catalog = json.loads((ROOT / 'content/foundation-assets' / workflow['catalogFile']).read_text())
-assert workflow['edition'] == 'readable-workflow-v4' and len(workflow['slides']) == 17
+assert workflow['edition'] == 'two-figures-one-table-v5'
+assert [s['id'] for s in workflow['slides']] == ['l1','l2','l3','l4']
 assert len(workflow_catalog['interfaces']) == 56 and len(workflow_catalog['data']) == 30
 assert len(workflow_catalog['native']) == 98
 assert not any(a['group'] == 'OCT' for a in workflow_catalog['interfaces'])
 assert '八叉树' not in json.dumps(workflow['slides'], ensure_ascii=False)
+known_apis = {a['name'] for a in workflow_catalog['interfaces']}
+known_data = {d['id'] for d in workflow_catalog['data']}
+used_apis,used_data,rows = set(),set(),[]
 for slide in workflow['slides']:
-    assert set(slide.get('apiNames', [])) <= {a['name'] for a in workflow_catalog['interfaces']}
-    assert set(slide.get('nativeNames', [])) <= {a['name'] for a in workflow_catalog['native']}
-    assert set(slide.get('dataIds', [])) <= {d['id'] for d in workflow_catalog['data']}
-    assert slide['notes'] and slide['takeaway']
-    assert len(slide['intro']) >= 2 and len(slide['context']) >= 40
-    for block in slide['sections']:
-        if block['type'] in ('flow','relations','choices'):
-            assert all(n['title'].endswith('。') and len(n['body']) >= 30 and n['transfer'].endswith('。') for n in block['nodes'])
+    assert len(slide['figures']) == 2 and slide['deliveries']
+    assert slide['notes'] and slide['takeaway'] and slide['intro']
+    for fig in slide['figures']:
+        local = OUT / urlsplit(fig['asset']).path
+        assert local.is_file() and hashlib.sha256(local.read_bytes()).hexdigest() == fig['sha256']
+        assert len(fig['reading']) >= 2
+        if fig['reused']:
+            assert local.read_bytes() == (OUT / 'downloads/research-20261206/figures' / fig['name']).read_bytes()
+    for row in slide['deliveries']:
+        rows.append(row['id'])
+        assert row['name'] and row['value'] and row['points']
+        assert len({p['id'] for p in row['points']}) == len(row['points'])
+        for point in row['points']:
+            assert len(point['text']) >= 30 and point['apis'] and point['data_ids']
+            assert set(point['apis']) <= known_apis and set(point['data_ids']) <= known_data
+            used_apis.update(point['apis']);used_data.update(point['data_ids'])
+assert len(rows) == len(set(rows)) == 30
+assert used_apis == known_apis and used_data == known_data
+assert len(workflow['audit']['requirements']) == 8
+assert workflow['audit']['runtime_integration_completed'] is False
+assert all(set(r['rows']) <= set(rows) for r in workflow['audit']['requirements'])
+assert sum(f['reused'] for s in workflow['slides'] for f in s['figures']) == 7
 assert all(set(a['reader']) == {'purpose','input','output'} for a in workflow_catalog['interfaces'])
 assert all(set(d['reader']) == {'description','usage'} for d in workflow_catalog['data'])
-assert len(workflow['requirements']) == 8
 for category in ('data', 'interfaces', 'native'):
     assert all(record['flow_steps'] for record in workflow_catalog[category])
 for p in data['projects']:

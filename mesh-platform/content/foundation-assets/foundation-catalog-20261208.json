@@ -91,12 +91,13 @@
         {
           "name": "PrecisionPolicy",
           "type": "record",
-          "meaning": "predicate_mode、construction_mode、degenerate_policy、SOS_policy、坐标标量类型"
+          "meaning": "predicate_mode、construction_mode、degenerate_policy、SOS_policy、坐标标量类型、local_frame_policy、construction_recheck"
         }
       ],
       "rules": [
         "不明单位要求显式输入；建议统一内部长度单位，具体单位由团队定稿。",
-        "精确谓词针对传入数值，不能恢复导入前丢失的信息；容差接近与精确零分别表示。"
+        "精确谓词针对传入数值，不能恢复导入前丢失的信息；容差接近与精确零分别表示。",
+        "坐标局部化要保留局部到原坐标的对应；新构造结果是否复检、使用什么判断及未执行的检查均需说明。"
       ],
       "producers": "导入配置与任务配置",
       "consumers": "L2、L3、L4、各方向算法",
@@ -1181,7 +1182,7 @@
         {
           "name": "numeric_state",
           "type": "record",
-          "meaning": "输入/构造精度、误差或残差状态、退化输入诊断"
+          "meaning": "输入/构造精度、误差或残差状态、退化诊断；复检是否执行、使用的判断及结论"
         }
       ],
       "rules": [
@@ -1227,7 +1228,8 @@
       "rules": [
         "资源请求与实际授予分开；同一额度不被两个任务重复使用。",
         "任务关闭前等待活动计算结束；后端进程级设置不得由并发任务随意覆盖。",
-        "固定逻辑分块；按约定顺序合并结果。"
+        "固定逻辑分块；按约定顺序合并结果。",
+        "执行额度通过 release 或 end_job 归还；所属计算尚未退出时不得重新分配。"
       ],
       "producers": "L1 执行服务",
       "consumers": "L2/L3 查询适配和调用算法",
@@ -1296,7 +1298,8 @@
       ],
       "rules": [
         "相同任务种子与逻辑块标识对应相同流；共享对象并发访问需要保护或隔离。",
-        "固定种子不自动保证跨硬件、版本和不同合并顺序逐位相同。"
+        "固定种子不自动保证跨硬件、版本和不同合并顺序逐位相同。",
+        "流对象的状态导出和恢复必须核对生成方式与版本；重放还要固定分块和结果合并顺序。"
       ],
       "producers": "L1 随机状态服务",
       "consumers": "需要随机抽样的计算",
@@ -1511,13 +1514,13 @@
       "name": "release",
       "priority": "A",
       "purpose": "结束一个引用或数组视图的持有。",
-      "signature": "(ref_or_ViewToken) → Result<ReleaseStatus>",
-      "inputs": "对象引用或租约。",
+      "signature": "(object_ref_or_ViewToken_or_ExecutionLease) → Result<ReleaseStatus>",
+      "inputs": "对象引用、数组读取凭据，或本次取得的执行额度。",
       "outputs": "释放成功、仍占用或已释放状态。",
       "callers": "所有持有者",
       "backend": "按后端匹配析构和分配器释放，跨语言可采用拥有者句柄。",
-      "effects": "最后拥有者离开后可销毁对象；正在使用的视图保护拥有者。",
-      "failures": "重复释放有确定行为；禁止悬空访问。",
+      "effects": "结束本次持有；最后使用者离开后回收存储。执行额度必须等待所属计算块退出才能重新授予；也可由 end_job 统一归还。",
+      "failures": "重复释放有确定行为；仍有活动计算时不能提前复用执行额度；禁止悬空访问。",
       "acceptance": "持有视图时不能释放其底层缓冲；释放后查询旧 token 被拒绝。",
       "data_ids": [
         "D01",
@@ -1537,8 +1540,8 @@
       ],
       "reader": {
         "purpose": "调用方不再使用某个对象或一段数组时，需要明确结束对它的持有。",
-        "input": "调用方提供要归还的对象编号，或读取数组时得到的使用凭据。",
-        "output": "平台结束这次持有；只有没有其他使用者时，相关底层存储才可以回收。"
+        "input": "调用方提供不再使用的对象、数组读取凭据或执行额度。",
+        "output": "平台结束这次持有；正在使用的数据和执行额度，要等实际使用结束后才允许回收或重新授予。"
       }
     },
     {
@@ -1717,8 +1720,8 @@
       "priority": "A",
       "purpose": "给出两三角形的交集，供切割或冲突判断使用。",
       "signature": "(triangles_a[N,3,3], triangles_b[N,3,3], IntersectionOptions, job) → Result<IntersectionBatch>",
-      "inputs": "配对三角形批次、构造精度与退化政策。",
-      "outputs": "D27：空、点、线段或共面多边形，并附来源与精度状态。",
+      "inputs": "配对三角形批次、构造精度、退化政策、局部坐标与构造后复检规则。",
+      "outputs": "D27：空、点、线段或共面多边形，附来源与精度状态；明确约定的构造复检是否执行及结论。",
       "callers": "P1/P3/P6",
       "backend": "CGAL intersection 候选；平台统一变体结果，必要的优化实现再对照验证。",
       "effects": "只读；新交点归属调用者，写入网格经 L4 候选流程。",
@@ -2978,7 +2981,7 @@
       "outputs": "D28：实际额度和执行方式。",
       "callers": "计算适配器",
       "backend": "平台统一分配；Geogram 配置或 OCCT Launcher 按能力接入。",
-      "effects": "额度绑定任务；不得任意改动共享进程配置。",
+      "effects": "额度绑定任务；不得任意改动共享进程配置。使用结束后通过 release 归还，或由 end_job 在活动计算退出后统一回收。",
       "failures": "资源不足、后端并发方式不支持时明确返回。",
       "acceptance": "两个任务同时申请时，总使用量受控；记录实际授予量。",
       "data_ids": [
@@ -3063,12 +3066,12 @@
       "purpose": "为一个固定逻辑块提供独立随机流。",
       "signature": "(job, operation_key, block_id) → Result<RandomStreamRef>",
       "inputs": "任务种子、操作标识和稳定块编号。",
-      "outputs": "D30：随机流及可保存的状态。",
+      "outputs": "D30：随机流及状态。流对象提供 export_state() / restore_state(state)，记录生成方式与版本；这两个方法属于待验证草案。",
       "callers": "抽样或带随机性的算法",
       "backend": "CGAL Random 作为参照；流的分配规则由平台统一。",
       "effects": "流按逻辑块使用，生命周期受任务或显式移交约束。",
       "failures": "重复并发使用同一可变流、版本不匹配等应可诊断。",
-      "acceptance": "改变执行线程数后，同一块仍取得相同序列。",
+      "acceptance": "改变执行线程数后同一块取得相同序列；导出状态后继续取样，再恢复该状态，应能在约定环境中重现后续序列。",
       "data_ids": [
         "D30",
         "D04"
@@ -3081,7 +3084,7 @@
       "reader": {
         "purpose": "需要随机抽样时，平台给每个固定工作块分配自己的随机序列，便于复查结果。",
         "input": "调用方提供任务、操作名称和固定的工作块编号。",
-        "output": "平台返回该块的随机状态；换一条线程执行这块工作，不应因此换一批随机数。"
+        "output": "平台返回该块的随机流，并允许按约定导出和恢复状态；更换执行线程不应改变该块对应的序列。"
       }
     },
     {
@@ -3202,7 +3205,7 @@
     },
     {
       "name": "PrecisionPolicy / IntersectionOptions",
-      "fields": "predicate_mode、construction_mode、SOS_policy、degenerate_policy、intersection_output_mode",
+      "fields": "predicate_mode、construction_mode、SOS_policy、degenerate_policy、intersection_output_mode、local_frame_policy、construction_recheck",
       "meaning": "精确零、符号扰动和近似构造分别声明。",
       "status": "草案，具体默认值待协作确认"
     },
@@ -3237,7 +3240,7 @@
       "status": "新增草案，待验证"
     }
   ],
-  "scope_note": "本期说明 L1–L4 已调研的基础能力、公共接口草案及它们怎样交接。正文解释 CAD 和三角表面主线，也说明四边形、四面体的数据需要。其他几何表示仍有待研究；所列接口尚未完成集成运行和工程验收。",
+  "scope_note": "本期核对 12.01 会议分工、四份分层调研及当前接口草案。主讲按 L1–L4 各两张图和一张交付表展开；公共接口与数据定义供点击查阅。现有材料不等于已完成库集成或工程验收。",
   "native": [
     {
       "layer": "L1",
@@ -4852,5 +4855,5 @@
       ]
     }
   ],
-  "documentation_edition": "完整叙述版：先解释动作、数据与用途，再给技术名称。"
+  "documentation_edition": "两图一表：按交付内容组织说明，接口详情由对应句子进入。"
 }

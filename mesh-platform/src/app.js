@@ -147,7 +147,7 @@
   }
   function currentSources() {
     var b = MB.data;
-    var sourceIndexURL = b.edition === 'data-organization-v2' ? 'downloads/foundation-source-index-v2-20261204.json' : 'downloads/foundation-source-index-20261204.json';
+    var sourceIndexURL = b.edition === 'two-figures-one-table-v5' ? 'downloads/research-20261206/source-index.json' : b.edition === 'data-organization-v2' ? 'downloads/foundation-source-index-v2-20261204.json' : 'downloads/foundation-source-index-20261204.json';
     var featured = b.featuredSources || b.sources.map(function (s) { return s.id; });
     var selected = b.sources.filter(function (s) { return featured.includes(s.id); });
     return '<section class="brief-official-sources"><h1>' + h(b.date.slice(5).replace('-','.')) + ' 本期资料与固定源码</h1><p>资料核查、接口草案与实现验证分开记录；各项目以本期注明的固定版本为准。</p><div class="evidence-links">' + selected.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div>' + (b.template === 'foundation' ? '<details class="foundation-all-sources"><summary>全部 ' + b.sources.length + ' 项资料与接口依据</summary><div class="evidence-links">' + b.sources.map(function (s) { return external(s.url, s.title, 'evidence-item'); }).join('') + '</div></details><a class="text-link" href="' + sourceIndexURL + '" download>下载本期来源清单</a>' : '<a class="text-link" href="downloads/briefing-sources-20261201.json" download>下载本期来源清单</a>') + '</section>';
@@ -159,17 +159,23 @@
     var match = hash.match(/^report\/([^/]+)\/(.+)$/);
     if (match && DB.reportMap[match[1]]) {
       var report = DB.reportMap[match[1]];
+      if (report.edition==='two-figures-one-table-v5' && match[2]==='interfaces') {
+        var legacyLayer=(routeOptions.get('section')||'').match(/^read-group-(L[1-4])$/);
+        return {area:'catalog',report:match[1],page:firstPage(report),catalogType:'interfaces',catalogLayer:legacyLayer?legacyLayer[1]:null};
+      }
       if (report.pageAliases && report.pageAliases[match[2]]) match[2] = report.pageAliases[match[2]];
       var allowed = report.kind === 'briefing' ? report.slides.map(function (s) { return s.id; }) : pageKeys;
       var section=routeOptions.get('section');
-      return { area: 'report', report: match[1], page: allowed.includes(match[2]) ? match[2] : firstPage(report), section: report.edition==='readable-workflow-v4' && /^(public-interfaces|read-group-L[1-4])$/.test(section||'') ? section : null };
+      var isLayer=report.edition==='two-figures-one-table-v5',row=routeOptions.get('row'),point=routeOptions.get('point');
+      var validRow=isLayer && report.slides.some(function(s){return s.deliveries.some(function(r){return r.id===row;});});
+      return { area: 'report', report: match[1], page: allowed.includes(match[2]) ? match[2] : firstPage(report), section: isLayer && section==='public-interfaces' ? 'layer-deliveries' : report.edition==='readable-workflow-v4' && /^(public-interfaces|read-group-L[1-4])$/.test(section||'') ? section : null, deliveryRow:validRow?row:null, deliveryPoint:validRow&&/^[a-z0-9-]+$/.test(point||'')?point:null };
     }
     if (['plan', 'reports', 'sources', 'appendix'].includes(hash)) return { area: hash, report: DB.reportIndex[0].id, page: firstPage(DB.reportMap[DB.reportIndex[0].id]) };
     var catalogMatch = hash.match(/^catalog\/([^/]+)\/(data|interfaces|native)(?:\/([A-Za-z0-9-]+))?$/);
     if (catalogMatch && DB.reportMap[catalogMatch[1]] && DB.reportMap[catalogMatch[1]].catalog && Array.isArray(DB.reportMap[catalogMatch[1]].catalog[catalogMatch[2]])) {
       var catalogType = catalogMatch[2], catalogFocus = catalogMatch[3];
       if (catalogFocus && !DB.reportMap[catalogMatch[1]].catalog[catalogType].some(function (r) { return r.id === catalogFocus; })) catalogFocus = null;
-      return { area:'catalog', report:catalogMatch[1], page:firstPage(DB.reportMap[catalogMatch[1]]), catalogType:catalogType, catalogFocus:catalogFocus, catalogStep:routeOptions.get('step') };
+      return { area:'catalog', report:catalogMatch[1], page:firstPage(DB.reportMap[catalogMatch[1]]), catalogType:catalogType, catalogFocus:catalogFocus, catalogStep:routeOptions.get('step'), catalogLayer:routeOptions.get('layer'), delivery:routeOptions.get('delivery'), deliveryPoint:routeOptions.get('point') };
     }
     var appendixMatch = hash.match(/^appendix\/(foundation|layers)$/);
     if (appendixMatch) return { area: 'appendix', report: DB.briefing.id, page: 'overview', focus: appendixMatch[1] };
@@ -201,6 +207,7 @@
     document.body.classList.toggle('briefing-present', presenting && briefing);
     document.body.classList.toggle('workflow-current', r.edition === 'workflow-interfaces-v3');
     document.body.classList.toggle('readable-current', r.edition === 'readable-workflow-v4');
+    document.body.classList.toggle('layer-current', r.edition === 'two-figures-one-table-v5');
     document.getElementById('report-sidebar').hidden = !architecture;
     document.querySelectorAll('[data-nav]').forEach(function (el) { if (el.dataset.nav === (current.area === 'catalog' ? 'appendix' : current.area)) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
     document.querySelector('[data-nav="report"]').href = reportURL(DB.reportIndex[0].id);
@@ -211,7 +218,7 @@
       html = reportSwitch(current.report) + (briefing ? MB.nav(current.page) + MB.slide(current.page, false) + MB.pager(current.page) : architecture ? viewForPage(current.page, false) + pager(current.page) : genericReport(r));
       document.title = (briefing ? MB.data.slides.find(function (s) { return s.id === current.page; }).label + ' · ' + r.title : architecture ? pageNames[current.page] + ' · ' + r.title : r.title) + ' | AI 原生网格平台';
     } else {
-      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : current.area === 'catalog' ? MB.catalog(current.catalogType,current.catalogFocus,current.catalogStep) : currentSources() + sources();
+      html = current.area === 'plan' ? plan() : current.area === 'reports' ? reports() : current.area === 'appendix' ? MB.appendix() : current.area === 'catalog' ? MB.catalog(current.catalogType,current.catalogFocus,current.catalogStep,{delivery:current.delivery,point:current.deliveryPoint,layer:current.catalogLayer}) : currentSources() + sources();
       document.title = (current.area === 'catalog' ? (r.catalog[current.catalogType].length + ' 项' + ({data:'公共数据草案',interfaces:'公共接口草案',native:'原生接口说明'}[current.catalogType])) : { plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
     }
     main.innerHTML = html;
@@ -222,6 +229,7 @@
       var sectionTarget=main.querySelector('#'+current.section);
       if (sectionTarget) sectionTarget.scrollIntoView({block:'start',behavior:'instant'});
     }
+    if (r.edition==='two-figures-one-table-v5') window.LayerReport.restore(r,current);
     if (current.catalogFocus) {
       var record = document.getElementById('catalog-' + current.catalogFocus);
       if (record) { record.open = true; record.scrollIntoView({ block:'start', behavior:'instant' }); }
@@ -256,7 +264,7 @@
     var keys = brief ? MB.data.slides.map(function (s) { return s.id; }) : pageKeys;
     var i = keys.indexOf(current.page), total = r && ['architecture', 'briefing'].includes(r.kind) ? keys.length : 1;
     var title = brief ? MB.data.slides[Math.max(0,i)].label : r && r.kind === 'architecture' ? pageNames[current.page] : '进度汇报';
-    document.querySelector('#presentation-toolbar>div>span').textContent = r.edition === 'readable-workflow-v4' ? '本章可向下阅读 · 左右键切章 · Esc 退出' : '左右键翻页 · Esc 退出';
+    document.querySelector('#presentation-toolbar>div>span').textContent = ['readable-workflow-v4','two-figures-one-table-v5'].includes(r.edition) ? '本章可向下阅读 · 左右键切章 · Esc 退出' : '左右键翻页 · Esc 退出';
     document.getElementById('slide-position').textContent = title + ' · ' + (total === 1 ? 1 : i + 1) + ' / ' + total;
     document.getElementById('slide-prev').disabled = total === 1 || i <= 0;
     document.getElementById('slide-next').disabled = total === 1 || i >= total - 1;
@@ -333,6 +341,7 @@
   document.addEventListener('keydown', function (event) {
     if (!presenting || dialog.open || event.altKey || event.ctrlKey || event.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) return;
     if (event.key === 'Escape') setPresentation(false);
+    if (event.target.closest('[data-layer-diagram]')) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); stepPage(event.key === 'ArrowRight' ? 1 : -1); }
   });
   render();
