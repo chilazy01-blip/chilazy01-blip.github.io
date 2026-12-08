@@ -3,6 +3,7 @@
   function h(v) { return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   function route(b,id) { return '#report/'+b.id+'/'+id; }
   function cat(b,type,id) { return '#catalog/'+b.id+'/'+type+(id?'/'+id:''); }
+  function sectionRoute(b,id,section) { return route(b,id)+'?section='+section; }
   function paragraphs(items) { return items.map(function(p){return '<p>'+h(p)+'</p>';}).join(''); }
   function flow(nodes) {
     return '<ol class="read-flow">'+nodes.map(function(n,i){return '<li><div class="read-flow-node"><span class="read-node-number" aria-hidden="true">'+(i+1)+'</span><div><h3>'+h(n.title)+'</h3><p>'+h(n.body)+'</p></div></div><p class="read-transfer"><span aria-hidden="true">↓</span><span>'+h(n.transfer)+'</span></p></li>';}).join('')+'</ol>';
@@ -11,7 +12,18 @@
     return '<div class="read-overview-flow">'+[
       {heading:'前两步先把文件变成后续算法能够使用的数据。',nodes:b.stages.slice(0,2)},
       {heading:'模型和共享网格准备好以后，算法才能继续读、查和改。',nodes:b.stages.slice(2)}
-    ].map(function(group){return '<h3 class="read-phase">'+h(group.heading)+'</h3><ol class="read-flow read-stage-flow">'+group.nodes.map(function(n){var i=b.stages.indexOf(n);return '<li><div class="read-flow-node"><span class="read-node-number" aria-hidden="true">'+(i+1)+'</span><div><p class="read-responsibility">本步由 '+h(n.layer)+' 提供支持</p><h3><a href="'+route(b,n.page)+'">'+h(n.name)+'</a></h3><p>'+h(n.explain)+'</p><a class="read-expand" href="'+route(b,n.page)+'">展开这一步，查看具体数据与调用说明 →</a></div></div><p class="read-transfer"><span aria-hidden="true">↓</span><span>'+h(n.handoff)+'</span></p></li>';}).join('')+'</ol>';}).join('')+'<aside class="read-alongside"><h3>L1 在上述各步中提供运行条件。</h3><p>每项工作都需要明确实际可用的计算资源、临时内存、停止请求和最终状态。这些条件决定一次计算怎样开始、怎样结束，以及失败后哪些数据还能使用。</p><a href="'+route(b,'runtime')+'">结合一批计算理解 L1 的接口 →</a></aside></div>';
+    ].map(function(group){return '<h3 class="read-phase">'+h(group.heading)+'</h3><ol class="read-flow read-stage-flow">'+group.nodes.map(function(n){var i=b.stages.indexOf(n);return '<li><div class="read-flow-node"><span class="read-node-number" aria-hidden="true">'+(i+1)+'</span><div><p class="read-responsibility">本步由 '+h(n.layer)+' 提供支持</p><h3><a href="'+route(b,n.page)+'">'+h(n.name)+'</a></h3><p>'+h(n.explain)+'</p>'+stageApis(b,n)+'<a class="read-expand" href="'+sectionRoute(b,n.page,'public-interfaces')+'">直接查看本步骤的公共接口、输入和输出</a></div></div><p class="read-transfer"><span aria-hidden="true">↓</span><span>'+h(n.handoff)+'</span></p></li>';}).join('')+'</ol>';}).join('')+'<aside class="read-alongside"><h3>L1 在上述各步中提供运行条件。</h3><p>每项工作都需要明确实际可用的计算资源、临时内存、停止请求和最终状态。这些条件决定一次计算怎样开始、怎样结束，以及失败后哪些数据还能使用。</p><a href="'+sectionRoute(b,'runtime','public-interfaces')+'">查看运行过程中使用的 L1 公共接口</a></aside></div>';
+  }
+  function stageApis(b,stage) {
+    return '<div class="read-stage-apis"><p><strong>本步骤会用到这些主要公共接口：</strong></p><ul>'+stage.apis.map(function(name){var a=b.catalog.interfaces.find(function(a){return a.name===name;});return '<li><p>'+h(a.reader.purpose)+'</p><a href="'+cat(b,'interfaces',a.id)+'"><code>'+h(name)+'</code></a></li>';}).join('')+'</ul></div>';
+  }
+  function localApis(b,s) {
+    var names=[];s.sections.filter(function(block){return block.type==='calls';}).forEach(function(block){block.names.forEach(function(name){if(!names.includes(name))names.push(name);});});
+    if(!names.length)return '';
+    return '<nav class="read-local-apis" aria-label="本板块的公共接口"><h2>本板块的公共接口，共 '+names.length+' 项</h2><p>这里先列出本章使用的接口。点击下面的入口，可以直接查看它们在本页的输入和输出说明；按 L1–L4 查全部接口，请使用上方的分层入口。</p><ul>'+names.map(function(name){var a=b.catalog.interfaces.find(function(a){return a.name===name;});return '<li><a href="'+sectionRoute(b,s.id,'public-interfaces')+'" data-read-jump="public-interfaces"><span>'+h(a.reader.purpose)+'</span><code>'+h(name)+'</code></a></li>';}).join('')+'</ul><a class="read-api-jump" href="'+sectionRoute(b,s.id,'public-interfaces')+'" data-read-jump="public-interfaces">直接查看这 '+names.length+' 项公共接口的输入与输出</a></nav>';
+  }
+  function layerApiNav(b) {
+    return '<nav class="read-layer-apis" aria-label="按层查看完整公共接口"><h2>按 L1–L4 直接查看完整公共接口</h2><div>'+[['L1','运行支持'],['L2','公共几何计算'],['L3','原几何访问与适配'],['L4','共享网格数据与修改']].map(function(g){var count=b.catalog.interfaces.filter(function(a){return a.group===g[0];}).length;return '<a href="'+sectionRoute(b,'interfaces','read-group-'+g[0])+'" data-read-jump="read-group-'+g[0]+'">'+h(g[0]+' '+g[1])+'：全部 '+count+' 项公共接口</a>';}).join('')+'</div></nav>';
   }
   function relationships(nodes) {
     return '<div class="read-relations">'+nodes.map(function(n,i){return '<section class="read-relation-node" style="--relation-depth:'+i+'"><h3>'+h(n.title)+'</h3><p>'+h(n.body)+'</p><p class="read-relation-use">'+h(n.transfer)+'</p></section>';}).join('')+'</div>';
@@ -29,7 +41,7 @@
   }
   function apiInventory(b) {
     var groups=[['L1','计算怎样开始、获得资源并正确结束？'],['L2','算法怎样请求共同的几何判断和查找？'],['L3','算法怎样读入并查询原几何模型？'],['L4','算法怎样读取共同网格，并安全地登记修改？']];
-    return '<nav class="read-inventory-index" aria-label="公共接口分组">'+groups.map(function(g){return '<a href="#report/'+b.id+'/interfaces" data-read-jump="read-group-'+g[0]+'">'+h(g[0]+'：'+g[1])+'</a>';}).join('')+'</nav>'+groups.map(function(g){var apis=b.catalog.interfaces.filter(function(a){return a.group===g[0];});return '<section class="read-api-group" id="read-group-'+g[0]+'"><h3>'+h(g[0]+'：'+g[1])+'</h3><p>这一组共 '+apis.length+' 项，以下逐项说明用途、输入和输出。英文名用于定位，均为平台设计草案。</p>'+apis.map(function(a){return apiCard(b,a,true);}).join('')+'</section>';}).join('');
+    return '<nav class="read-inventory-index" aria-label="公共接口分组">'+groups.map(function(g){return '<a href="'+sectionRoute(b,'interfaces','read-group-'+g[0])+'" data-read-jump="read-group-'+g[0]+'">'+h(g[0]+'：'+g[1])+'</a>';}).join('')+'</nav>'+groups.map(function(g){var apis=b.catalog.interfaces.filter(function(a){return a.group===g[0];});return '<section class="read-api-group" id="read-group-'+g[0]+'"><h3>'+h(g[0]+'：'+g[1])+'</h3><p>这一组共 '+apis.length+' 项，以下逐项说明用途、输入和输出。英文名用于定位，均为平台设计草案。</p>'+apis.map(function(a){return apiCard(b,a,true);}).join('')+'</section>';}).join('');
   }
   function dataInventory(b) {
     return table({columns:['需要交付的数据','这份数据具体保存什么','下游拿到后怎样使用'],rows:b.catalog.data.map(function(d){return [{text:d.name,url:cat(b,'data',d.id)},d.reader.description,d.reader.usage];})})+'<p class="read-directory-link"><a href="'+cat(b,'data')+'">需要对接字段时，进入全部 '+b.catalog.data.length+' 组数据定义 →</a></p>';
@@ -58,7 +70,7 @@
     if(type==='api-inventory')body=apiInventory(b);
     if(type==='requirements')body=requirements(b,block);
     if(type==='plot')body='<figure class="read-figure">'+plot(block.plot)+mobilePlot(block.plot)+'<figcaption>'+h(block.description)+'</figcaption></figure>';
-    return '<section class="read-section read-section-'+h(type)+'"><h2>'+h(block.title)+'</h2>'+(block.description&&type!=='plot'?'<p class="read-figure-guide">'+h(block.description)+'</p>':'')+body+'</section>';
+    return '<section class="read-section read-section-'+h(type)+'"'+(type==='calls'?' id="public-interfaces"':'')+'><h2>'+(type==='calls'?'本板块公共接口：':'')+h(block.title)+'</h2>'+(block.description&&type!=='plot'?'<p class="read-figure-guide">'+h(block.description)+'</p>':'')+body+'</section>';
   }
   function nativeSources(b,s) {
     if(!s.nativeNames.length)return '';
@@ -66,10 +78,11 @@
   }
   function nav(b,id) {
     var groups=[['沿具体工作理解接口',['overview','load','surface','read','query','intersections','edit','runtime']],['展开必要知识与交接规则',['parameters','halfedges','precision','attributes','volume','cancel']],['汇总清单与要求复核',['data','interfaces','coverage']]];
-    return '<nav class="read-chapter-nav" aria-label="本次汇报目录"><label for="read-chapter-select">按问题选择章节</label><select id="read-chapter-select" data-read-chapter>'+groups.map(function(g){return '<optgroup label="'+h(g[0])+'">'+g[1].map(function(key){var s=b.slides.find(function(s){return s.id===key;});return '<option value="'+route(b,key)+'"'+(key===id?' selected':'')+'>'+h(s.title)+'</option>';}).join('')+'</optgroup>';}).join('')+'</select><details><summary>展开全部问题目录</summary>'+groups.map(function(g){return '<section><h2>'+h(g[0])+'</h2><ol>'+g[1].map(function(key){var s=b.slides.find(function(s){return s.id===key;});return '<li><a href="'+route(b,key)+'"'+(key===id?' aria-current="page"':'')+'>'+h(s.title)+'</a></li>';}).join('')+'</ol></section>';}).join('')+'</details></nav>';
+    return '<nav class="read-chapter-nav" aria-label="本次汇报目录"><label for="read-chapter-select">按问题选择章节</label><select id="read-chapter-select" data-read-chapter>'+groups.map(function(g){return '<optgroup label="'+h(g[0])+'">'+g[1].map(function(key){var s=b.slides.find(function(s){return s.id===key;});return '<option value="'+route(b,key)+'"'+(key===id?' selected':'')+'>'+h(s.title)+'</option>';}).join('')+'</optgroup>';}).join('')+'</select><details><summary>展开全部问题目录</summary>'+groups.map(function(g){return '<section><h2>'+h(g[0])+'</h2><ol>'+g[1].map(function(key){var s=b.slides.find(function(s){return s.id===key;});return '<li><a href="'+route(b,key)+'"'+(key===id?' aria-current="page"':'')+'>'+h(s.title)+'</a></li>';}).join('')+'</ol></section>';}).join('')+'</details></nav>'+layerApiNav(b);
   }
   function page(b,s) {
     var body=s.id==='overview'?'<div class="read-intro"><p>'+h(s.intro[0])+'</p></div>':'<div class="read-context"><h2>这一章接着前面哪件事？</h2><p>'+h(s.context)+'</p></div><div class="read-intro">'+paragraphs(s.intro)+'</div>';
+    body=localApis(b,s)+body;
     body+=s.sections.map(function(block){return section(b,block);}).join('')+nativeSources(b,s);
     if(s.id==='overview')body+='<aside class="read-reading-note"><h2>这份汇报怎样读，当前做到哪一步？</h2><p>'+h(s.context)+'</p><p>'+h(s.intro[1])+'</p><p>先沿五个步骤理解同一个零件，再进入需要展开的章节。曲线参数、半边、属性继承和体网格都有独立解释。数据与接口清单适合按需查阅，无需在口头汇报中逐项念完。</p><p>层号只是定位：L1 提供运行条件；L2 提供共同计算；L3 查询和适配原几何；L4 保存并维护共享网格。它们共同支持流程，并不是必须依次经过的四道工序。</p></aside>';
     body+='<nav class="read-chapter-links" aria-label="相关材料"><a href="'+route(b,'overview')+'">回到五步总流程</a><a href="'+route(b,'data')+'">查完整已列数据清单</a><a href="'+route(b,'interfaces')+'">查完整公共接口草案</a><a href="'+cat(b,'native')+'">查库的真实接口与源码</a></nav><details class="read-speaking-notes"><summary>口头讲述提示</summary>'+paragraphs(s.notes)+'</details>';
@@ -79,6 +92,6 @@
     return '<section class="read-appendix"><div class="page-intro"><span class="eyebrow">2026.12.08 · 本期材料</span><h1>按问题查阅正文、接口与来源</h1><p>'+h(b.evidenceScope)+'</p></div><h2>本期正文与清单</h2><p>正文使用完整说明和具体数据串起一项工作。公共接口属于平台草案，原生目录记录库本身的真实入口；两者分别查阅。</p><div class="read-download-links"><a href="'+route(b,'overview')+'">从五步总流程开始阅读</a><a href="'+route(b,'data')+'">阅读 30 组数据的含义与用途</a><a href="'+route(b,'interfaces')+'">阅读 56 项公共接口的用途与输入输出</a><a href="'+cat(b,'native')+'">核对 98 个已选原生入口</a><a href="'+route(b,'coverage')+'">查看会议与汇报要求的逐项复核</a></div><h2>下载材料</h2><p>完整正文与讲解稿已与本轮网页同步。四份分层报告及其 PDF 是 12 月 6 日的调研快照；本轮流程、解释和范围以当前网页与本期讲解稿为准。</p><div class="read-download-links">'+b.downloads.map(function(d){return '<a href="'+h(d.url)+'" download>'+h(d.label)+'</a>';}).join('')+'</div><h2>历史汇报</h2><p>各期材料保留当时的结论与边界。</p><div class="read-download-links"><a href="#report/2026-12-04/overview">12.04 数据组织调研</a><a href="#report/2026-12-01/overview">12.01 架构参照</a><a href="#report/2026-11-28/overview">11.28 首次调研</a></div></section>';
   }
   document.addEventListener('change',function(e){if(e.target.matches('[data-read-chapter]'))location.hash=e.target.value;});
-  document.addEventListener('click',function(e){var a=e.target.closest('[data-read-jump]');if(!a)return;e.preventDefault();var el=document.getElementById(a.dataset.readJump);if(el)el.scrollIntoView({block:'start',behavior:'smooth'});});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-read-jump]');if(!a||a.hash!==location.hash)return;var el=document.getElementById('main-view').querySelector('#'+a.dataset.readJump);if(el){e.preventDefault();el.scrollIntoView({block:'start',behavior:'instant'});}});
   window.ReadableReport={page:page,nav:nav,appendix:appendix};
 }());

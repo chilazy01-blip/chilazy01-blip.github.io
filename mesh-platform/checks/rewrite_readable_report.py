@@ -377,17 +377,21 @@ with (A/'foundation-data-20261208.csv').open('w',encoding='utf-8-sig',newline=''
  w=csv.writer(f,lineterminator='\n');w.writerow(['编号','数据名称','保存了什么','下游怎样使用','字段定义','使用规则'])
  w.writerows([[d['id'],d['name'],d['reader']['description'],d['reader']['usage'],'；'.join(x['name']+': '+x['meaning'] for x in d['fields']),'；'.join(d['rules'])] for d in C['data']])
 
-guide=['# 把基础层接口放回一项具体工作中解释','','本稿与当前网页正文一致。技术名称在用途说明之后出现，坐标用于说明预期，不表示已经运行。','']
+guide=['# 把基础层接口放回一项具体工作中解释','','本稿包含网页各章的核心正文与完整接口说明，导航入口以网页为准。技术名称在用途说明之后出现，坐标用于说明预期，不表示已经运行。','']
 for s in SL:
  guide += ['## '+s['title'],'',s['takeaway'],'',s['context'],'']+sum(([p,''] for p in s['intro']),[])
  for block in s['sections']:
-  guide += ['### '+block['title'],'']
+  guide += ['### '+('本板块公共接口：' if block['type']=='calls' else '')+block['title'],'']
   if block.get('description'):guide += [block['description'],'']
   if block['type']=='prose':guide+=sum(([p,''] for p in block['paragraphs']),[])
   if block['type'] in ('flow','relations','choices'):
    for i,n in enumerate(block['nodes'],1):guide += [f'{i}. {n["title"]} {n["body"]} {n["transfer"]}','']
   if block['type']=='overview-flow':
-   for i,n in enumerate(STAGES,1):guide += [f'{i}. {n["name"]} {n["explain"]} {n["handoff"]}','']
+   for i,n in enumerate(STAGES,1):
+    guide += [f'{i}. {n["name"]} {n["explain"]} {n["handoff"]}','','本步骤使用的主要公共接口：','']
+    for name in n['apis']:
+     a=next(a for a in C['interfaces'] if a['name']==name)
+     guide += ['- '+a['reader']['purpose']+' 接口草案名：`'+name+'`。','']
   if block['type']=='table':
    guide += ['| '+' | '.join(block['columns'])+' |','|'+'|'.join('---' for _ in block['columns'])+'|']
    guide += ['| '+' | '.join(row)+' |' for row in block['rows']]+['']

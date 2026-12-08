@@ -48,8 +48,8 @@ async def main():
    page.on('pageerror',lambda e:result['errors'].append(str(e)))
    await page.goto(BASE,wait_until='load');await page.locator('#main-view .readable-slide').wait_for()
    assert await page.locator('.report-switch a').count()==4
-   assert await page.locator('#main-view .read-stage-flow li').count()==5
-   await page.locator('.read-stage-flow li h3 a').nth(1).click()
+   assert await page.locator('#main-view .read-stage-flow>li').count()==5
+   await page.locator('.read-stage-flow>li h3 a').nth(1).click()
    await page.locator('[data-brief-slide="surface"]').wait_for()
    await page.locator('[data-read-chapter]').select_option('#report/'+B['id']+'/halfedges')
    await page.locator('[data-brief-slide="halfedges"]').wait_for()
@@ -161,7 +161,7 @@ async def main():
     result['print']=dict(pages=len(doc),missing=missing,almost_blank_pages=blank)
     await page.route('**/*',lambda route:route.abort() if not route.request.url.startswith(BASE) else route.continue_())
     await page.goto(BASE+'#report/'+B['id']+'/overview');await page.locator('#main-view .readable-slide').wait_for()
-    assert await page.locator('#main-view .read-stage-flow li').count()==5
+    assert await page.locator('#main-view .read-stage-flow>li').count()==5
    else:
     await page.goto(BASE+'#catalog/'+B['id']+'/interfaces/'+C['interfaces'][0]['id'])
     await page.locator('details[open]').wait_for()

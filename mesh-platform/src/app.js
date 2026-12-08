@@ -161,7 +161,8 @@
       var report = DB.reportMap[match[1]];
       if (report.pageAliases && report.pageAliases[match[2]]) match[2] = report.pageAliases[match[2]];
       var allowed = report.kind === 'briefing' ? report.slides.map(function (s) { return s.id; }) : pageKeys;
-      return { area: 'report', report: match[1], page: allowed.includes(match[2]) ? match[2] : firstPage(report) };
+      var section=routeOptions.get('section');
+      return { area: 'report', report: match[1], page: allowed.includes(match[2]) ? match[2] : firstPage(report), section: report.edition==='readable-workflow-v4' && /^(public-interfaces|read-group-L[1-4])$/.test(section||'') ? section : null };
     }
     if (['plan', 'reports', 'sources', 'appendix'].includes(hash)) return { area: hash, report: DB.reportIndex[0].id, page: firstPage(DB.reportMap[DB.reportIndex[0].id]) };
     var catalogMatch = hash.match(/^catalog\/([^/]+)\/(data|interfaces|native)(?:\/([A-Za-z0-9-]+))?$/);
@@ -217,6 +218,10 @@
     updatePresentation();
     main.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (current.section) {
+      var sectionTarget=main.querySelector('#'+current.section);
+      if (sectionTarget) sectionTarget.scrollIntoView({block:'start',behavior:'instant'});
+    }
     if (current.catalogFocus) {
       var record = document.getElementById('catalog-' + current.catalogFocus);
       if (record) { record.open = true; record.scrollIntoView({ block:'start', behavior:'instant' }); }
