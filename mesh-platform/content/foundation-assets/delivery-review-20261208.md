@@ -90,7 +90,7 @@
 - 后端能力说明：接口 `get_backend_capabilities`；数据 D03。
 - 实际执行额度与分块结果：接口 `acquire_execution_resources`、`end_job`、`parallel_for_blocks`、`release`；数据 D01、D04、D05、D28。
 - 临时内存及对象的使用期限：接口 `create_scratch`、`end_job`、`release`；数据 D01、D05、D29。
-- 可复查的随机状态与合并规则：接口 `create_job`、`get_random_stream`、`parallel_for_blocks`；数据 D02、D04、D30。
+- 怎样重现随机取样和并行计算结果：接口 `create_job`、`get_random_stream`、`parallel_for_blocks`；数据 D02、D04、D30。
 - 取消结果、运行诊断与结束记录：接口 `end_job`、`get_diagnostics`、`get_job_status`、`request_cancel`；数据 D04、D05、D28。
 
 ### L2
