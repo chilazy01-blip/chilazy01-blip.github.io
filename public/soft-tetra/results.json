@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-09",
+  "total": {
+    "total": 14,
+    "first_pass": 3,
+    "repaired": 2,
+    "pending": 9
+  },
+  "new_library_samples": {
+    "total": 10,
+    "first_pass": 0,
+    "repaired": 1,
+    "pending": 9
+  },
+  "cases": [
+    {
+      "sample": "bed_regression",
+      "outcome": "repaired",
+      "audit": {
+        "cells": 26877,
+        "min_mean_ratio": 0.010199999999999657,
+        "boundary_max_m": 4.55974522109832e-05,
+        "self_intersections": 0,
+        "centers_outside": 0,
+        "topology_matches": true,
+        "shifted_thin": {
+          "rays": 31212,
+          "ambiguous_source": 0,
+          "ambiguous_output": 0,
+          "material_tested": 217,
+          "air_tested": 141,
+          "material_lost": 0,
+          "air_lost": 0,
+          "material_midpoint_changed": 0,
+          "air_midpoint_changed": 0
+        },
+        "processing_seconds": 20.940108292008517
+      },
+      "mesh_sha256": "0089066661beaeba04ef9d27ee4fe48d261ea77826d5a94793a63c71d21b7458",
+      "thin_grids": [
+        {
+          "rays": 174888,
+          "ambiguous_source": 0,
+          "ambiguous_output": 0,
+          "material_tested": 777,
+          "air_tested": 508,
+          "material_lost": 0,
+          "air_lost": 0,
+          "material_midpoint_changed": 0,
+          "air_midpoint_changed": 0
+        },
+        {
+          "rays": 175284,
+          "ambiguous_source": 0,
+          "ambiguous_output": 0,
+          "material_tested": 763,
+          "air_tested": 468,
+          "material_lost": 0,
+          "air_lost": 0,
+          "material_midpoint_changed": 1,
+          "air_midpoint_changed": 1
+        }
+      ]
+    },
+    {
+      "sample": "control798",
+      "outcome": "first_pass",
+      "audit": {
+        "cells": 798,
+        "min_mean_ratio": 0.15083355202204551,
+        "boundary_max_m": 1.962615573354719e-17,
+        "self_intersections": 0,
+        "centers_outside": 0,
+        "topology_matches": true,
+        "shifted_thin": {
+          "rays": 31212,
+          "ambiguous_source": 0,
+          "ambiguous_output": 1,
+          "material_tested": 0,
+          "air_tested": 0,
+          "material_lost": 0,
+          "air_lost": 0,
+          "material_midpoint_changed": 0,
+          "air_midpoint_changed": 0
+        },
+        "processing_seconds": 0.3515131879976252,
+        "identical_arrays_to_historical_control": true
+      },
+      "mesh_sha256": "9bc9fd48b615c7fcf1a7573984d0de1cec8c20ce2ab7bd37cc1353ef5eadc87d"
+    },
+    {
+      "sample": "mattress_1563_cut",
+      "outcome": "repaired",
+      "audit": {
+        "cells": 27152,
+        "min_mean_ratio": 0.015784139613913388,
+        "boundary_max_m": 2.9477838552636565e-05,
+        "self_intersections": 0,
+        "centers_outside": 0,
+        "topology_matches": true,
+        "shifted_thin": {
+          "rays": 31212,
+          "ambiguous_source": 0,
+          "ambiguous_output": 0,
+          "material_tested": 131,
+          "air_tested": 75,
+          "material_lost": 0,
+          "air_lost": 0,
+          "material_midpoint_changed": 0,
+          "air_midpoint_changed": 0
+        },
+        "processing_seconds": 18.930609490009374
+      },
+      "mesh_sha256": "862cd5b921564e1ebb9aab76fc31997319408ad77e61fda2b4c3decaa3a3900b",
+      "thin_grids": [
+        {
+          "rays": 204782,
+          "ambiguous_source": 0,
+          "ambiguous_output": 0,
+          "material_tested": 382,
+          "air_tested": 230,
+          "material_lost": 0,
+          "air_lost": 0,
+          "material_midpoint_changed": 0,
+          "air_midpoint_changed": 0
+        },
+        {
+          "rays": 204736,
+          "ambiguous_source": 0,
+          "ambiguous_output": 0,
+          "material_tested": 363,
+          "air_tested": 248,
+          "material_lost": 0,
+          "air_lost": 0,
+          "material_midpoint_changed": 0,
+          "air_midpoint_changed": 0
+        }
+      ]
+    },
+    {
+      "sample": "mattress_1564_cut",
+      "outcome": "pending",
+      "reason": "Residual cell optimization: Positive directional derivative for linesearch"
+    },
+    {
+      "sample": "mattress_cut",
+      "outcome": "pending",
+      "reason": "Repair surface has 21586 faces, limit 20000"
+    },
+    {
+      "sample": "mattress_uncut",
+      "outcome": "pending",
+      "reason": "Over-budget surface contains multiple shells"
+    },
+    {
+      "sample": "pillow_1683_cut",
+      "outcome": "pending",
+      "reason": "Original source surface gate failed; no fill/envelope repair"
+    },
+    {
+      "sample": "pillow_cut",
+      "outcome": "pending",
+      "reason": "Repair surface has 24688 faces, limit 20000"
+    },
+    {
+      "sample": "pillow_uncut",
+      "outcome": "pending",
+      "reason": "Over-budget surface contains multiple shells"
+    },
+    {
+      "sample": "sponge_961_uncut",
+      "outcome": "pending",
+      "reason": "Repair surface has 30442 faces, limit 20000"
+    },
+    {
+      "sample": "sponge_962_uncut",
+      "outcome": "pending",
+      "reason": "Repair surface has 37172 faces, limit 20000"
+    },
+    {
+      "sample": "thin_shell",
+      "outcome": "first_pass",
+      "audit": {
+        "cells": 16117,
+        "min_mean_ratio": 0.032155511490108195,
+        "boundary_max_m": 3.223614042131031e-09,
+        "self_intersections": 0,
+        "centers_outside": 0,
+        "topology_matches": true,
+        "shifted_thin": {
+          "rays": 31212,
+          "ambiguous_source": 0,
+          "ambiguous_output": 1,
+          "material_tested": 55294,
+          "air_tested": 0,
+          "material_lost": 0,
+          "air_lost": 0,
+          "material_midpoint_changed": 0,
+          "air_midpoint_changed": 0
+        },
+        "processing_seconds": 0.7371189039986348
+      },
+      "mesh_sha256": "fa7e61616c8feb47b359d1bd01c17121e347a044165dfe3ae7285ed0ae7a1c72"
+    },
+    {
+      "sample": "thin_slot",
+      "outcome": "first_pass",
+      "audit": {
+        "cells": 2780,
+        "min_mean_ratio": 0.4089460682315564,
+        "boundary_max_m": 1.1181954501211337e-09,
+        "self_intersections": 0,
+        "centers_outside": 0,
+        "topology_matches": true,
+        "shifted_thin": {
+          "rays": 31212,
+          "ambiguous_source": 0,
+          "ambiguous_output": 0,
+          "material_tested": 23052,
+          "air_tested": 9996,
+          "material_lost": 0,
+          "air_lost": 0,
+          "material_midpoint_changed": 0,
+          "air_midpoint_changed": 0
+        },
+        "processing_seconds": 0.41165191400796175
+      },
+      "mesh_sha256": "f1c1bfd86011a47087af276e384fb4d0cde04da0ff050eb4d26cb6d54b0c0804"
+    },
+    {
+      "sample": "yoga_mat_001_uncut",
+      "outcome": "pending",
+      "reason": "Repair surface has 47416 faces, limit 20000"
+    }
+  ]
+}

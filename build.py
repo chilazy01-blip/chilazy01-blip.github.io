@@ -150,6 +150,9 @@ def generate():
     update_evidence = ''.join(f'''<div><h4>{e(r['title'])}</h4><p>{e(r['summary'])}</p></div>''' for r in update['evidence'])
     template = (HERE/'content/page.html').read_text()
     replacements = {'metrics': metrics,'stages': stages,'papers': papers,'comparisons': comparisons,'plans': plans,'evidence': evidence_items,'frames': frames,'evidence_count':str(len(DATA['evidence']))}
+    soft_tetra = HERE/'content/soft-tetra'
+    replacements['soft_tetra_report'] = (soft_tetra/'section.html').read_text()
+    shutil.copytree(soft_tetra/'files', OUT/'soft-tetra', dirs_exist_ok=True)
     dossier = HERE/'content/one-fifth'
     replacements['one_fifth_report'] = (dossier/'section.html').read_text()
     shutil.copytree(dossier/'files', OUT/'one-fifth', dirs_exist_ok=True)

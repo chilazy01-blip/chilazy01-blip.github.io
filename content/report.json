@@ -1081,9 +1081,10 @@
     {
       "id": "current-report",
       "label": "本期汇报",
-      "entry": "asset-library-one-fifth",
+      "entry": "soft-tetra-20261209",
       "pages": [
-        ["asset-library-one-fifth", "资产物性与四面体化"],
+        ["soft-tetra-20261209", "软体四面体化 · 12/09"],
+        ["asset-library-one-fifth", "五分之一批次"],
         [
           "asset-physics-20261204",
           "处理规模与成果"

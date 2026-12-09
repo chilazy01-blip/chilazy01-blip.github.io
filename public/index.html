@@ -3,24 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2,158 件冻结资产的工程物性与四面体化结果、逐件记录、案例和下载。">
+  <meta name="description" content="共享资产库软体四面体化验证，含真实网格剖面、质量指标和待审原因。">
   <meta name="theme-color" content="#173e3b">
-  <title>资产物性与四面体化 · 全库五分之一批次</title>
+  <title>软体四面体化验证 · 场景生成进展</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261204-asset-report">
+  <link rel="stylesheet" href="soft-tetra/report.css?v=20261209">
   <script src="app.js?v=20261028-references" defer></script>
 </head>
 <body>
 <a href="#main" class="skip-link">跳转到正文</a>
 <header class="site-header">
-  <a href="#asset-library-one-fifth" class="brand" aria-label="场景生成进展，回到本期汇报"><span class="brand-icon" aria-hidden="true">S<span>↗</span></span><span>场景生成<span class="brand-sub">研究进展 / RESEARCH LOG</span></span></a>
-  <nav aria-label="主栏目"><a href="#asset-library-one-fifth" data-report-group="current-report">本期汇报</a><a href="#project-goal" data-report-group="project-route">项目路线</a><a href="#reference-grail" data-report-group="related-works">相关工作</a><a href="#history" data-report-group="history-archive">历史归档</a></nav>
+  <a href="#soft-tetra-20261209" class="brand" aria-label="场景生成进展，回到本期汇报"><span class="brand-icon" aria-hidden="true">S<span>↗</span></span><span>场景生成<span class="brand-sub">研究进展 / RESEARCH LOG</span></span></a>
+  <nav aria-label="主栏目"><a href="#soft-tetra-20261209" data-report-group="current-report">本期汇报</a><a href="#project-goal" data-report-group="project-route">项目路线</a><a href="#reference-grail" data-report-group="related-works">相关工作</a><a href="#history" data-report-group="history-archive">历史归档</a></nav>
   <div class="header-tools"><button type="button" id="present" aria-pressed="false" hidden>汇报模式 <span aria-hidden="true">↗</span></button><button type="button" id="print" class="icon-button" hidden aria-label="打印或保存 PDF" title="打印 / 保存 PDF">⎙</button></div>
 </header>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <main id="main">
-<div class="report-group" id="current-report" data-label="本期汇报" data-entry="asset-library-one-fifth" data-topic="">
-<header class="group-heading"><div class="group-context"><strong>本期汇报</strong><span>全库分层抽样 · 2,158 件</span></div><nav class="group-pages" aria-label="本期汇报页内导航"><a href="#asset-library-one-fifth" data-page-link>资产物性与四面体化</a><a href="#asset-physics-20261204" data-page-link>处理规模与成果</a><a href="#asset-physics-failures" data-page-link>未完成原因</a><a href="#asset-physics-repairs" data-page-link>修复记录与待办</a></nav></header>
+<div class="report-group" id="current-report" data-label="本期汇报" data-entry="soft-tetra-20261209" data-topic="">
+<header class="group-heading"><div class="group-context"><strong>本期汇报</strong><span>共享资产库与历次物性验证</span></div><nav class="group-pages" aria-label="本期汇报页内导航"><a href="#soft-tetra-20261209" data-page-link>软体四面体化 · 12/09</a><a href="#asset-library-one-fifth" data-page-link>五分之一批次</a><a href="#asset-physics-20261204" data-page-link>处理规模与成果</a><a href="#asset-physics-failures" data-page-link>未完成原因</a><a href="#asset-physics-repairs" data-page-link>修复记录与待办</a></nav></header>
+<section id="soft-tetra-20261209" class="report-section route-section asset-report" aria-labelledby="soft-tetra-title" data-label="软体四面体化">
+  <div class="section-heading"><div><div class="eyebrow">共享资产库 · 2026 年 12 月 9 日</div><h1 class="workspace-title" id="soft-tetra-title">两件床垫通过四面体网格修复</h1></div></div>
+  <p class="route-intro">原平台床软垫和库床垫 1563 均在首轮 TetGen 失败后通过验收。单看 10 件新增真实库样本，只有床垫 1563 通过，其余 9 件待审。</p>
+  <div class="st-ledger" aria-label="14 件验证样本的最终结果">
+    <div><span>验证样本</span><strong>14 <small>件</small></strong></div>
+    <div><span>首轮通过</span><strong>3</strong><small>历史软块、薄壁盒、窄气隙件</small></div>
+    <div><span>修复后通过</span><strong>2</strong><small>校准软垫 1 件，新增床垫 1 件</small></div>
+    <div><span>待审</span><strong>9</strong><small>均来自新增真实库样本</small></div>
+  </div>
+
+  <h2>通过验收的网格内部是什么样？</h2>
+  <p>两图均从最终四面体网格生成，沿长度方向从一端量取 55%，在此处竖直剖开。浅绿色多边形是剖平面与四面体的交面，深色为保留的外表面。</p>
+  <div class="st-meshes">
+    <figure><a href="soft-tetra/bed_regression.png" aria-label="查看平台床软垫剖面大图"><img width="920" height="420" src="soft-tetra/bed_regression.png" alt="平台床软垫的竖直剖面，可见边缘和内部的单元截面"></a><figcaption><strong>平台床 001 软垫</strong><span>26,877 个四面体</span></figcaption></figure>
+    <figure><a href="soft-tetra/mattress_1563_cut.png" aria-label="查看床垫 1563 剖面大图"><img width="920" height="420" src="soft-tetra/mattress_1563_cut.png" alt="床垫 1563 的竖直剖面，显示实际网格的内部划分"></a><figcaption><strong>库床垫 1563</strong><span>27,152 个四面体</span></figcaption></figure>
+  </div>
+  <div class="table-scroll"><table><caption>同一套数值验收标准</caption><thead><tr><th scope="col">指标</th><th scope="col">验收门槛</th><th scope="col">平台床软垫</th><th scope="col">床垫 1563</th></tr></thead><tbody>
+    <tr><th scope="row">四面体数</th><td>≤ 30,000</td><td>26,877</td><td>27,152</td></tr>
+    <tr><th scope="row">最差单元形状（mean ratio）</th><td>≥ 0.01</td><td>0.01020</td><td>0.01578</td></tr>
+    <tr><th scope="row">双向采样最大表面误差</th><td>≤ 1.5 mm</td><td>0.04560 mm</td><td>0.02948 mm</td></tr>
+    <tr><th scope="row">首轮、修复及验收总耗时</th><td>≤ 30 s</td><td>20.94 s</td><td>18.93 s</td></tr>
+  </tbody></table></div>
+  <p>两件网格的极小单元、外部单元中心和边界自交均为零；材料归属、质量、质心与完整惯量均已复核。</p>
+
+  <details class="detail-box"><summary>局部修复怎样保住薄材料和气隙？</summary><div class="detail-body">
+    <p>单个独立软体域触发修复后，程序从原始材料表面重建切面，保护尖端，再用 TetGen 生成候选。MMG3D 只处理坏单元附近的网格，仍有坏单元时再微调顶点。</p>
+    <p>开发时，常规采样曾漏掉一段约 0.075 mm 的气隙。最终验收使用两套错位的密集射线，逐段比较宽度不超过 1.5 mm 的材料和空气区间。</p>
+    <ul><li>平台床软垫共 350,172 条射线。采样中整段消失为零，第二套网格有一个薄材料中点和一个气隙中点的判定改变。</li><li>床垫 1563 共 409,518 条射线。采样中整段消失和中点判定改变均为零。</li></ul>
+    <p>历史软块的 798 个四面体及全部输出数组与旧版一致。0.8 mm 薄壁盒和带 0.9 mm 气隙的 U 形件均首轮通过。</p>
+  </div></details>
+  <details class="detail-box"><summary>9 件新增样本为什么仍待审？</summary><div class="detail-body"><div class="table-scroll"><table><thead><tr><th>阻塞原因</th><th>数量</th><th>样本</th></tr></thead><tbody>
+    <tr><td>简化后仍超过 20,000 个表面三角形</td><td>5</td><td>床垫 1561、枕头 1681、海绵 961 和 962、瑜伽垫 001</td></tr>
+    <tr><td>表面超预算且含多个壳体</td><td>2</td><td>床垫 1562、枕头 1682</td></tr>
+    <tr><td>源表面的非相邻三角形接触或相交</td><td>1</td><td>枕头 1683，在进入 TetGen 前被拦截</td></tr>
+    <tr><td>局部优化未收敛</td><td>1</td><td>床垫 1564</td></tr>
+  </tbody></table></div></div></details>
+  <p class="route-boundary">样本按几何问题选取，10 件新增样本的结果只反映本组表现。尺寸、软体归属和切分位置采用工程假设，本轮验收范围为网格与材料物性，FEM 变形响应另待验证。</p>
+  <a href="soft-tetra/results.json" download>下载 14 件样本的结果、质量指标与网格校验值（JSON）↓</a>
+</section>
+
 <style>.batch-case{border-top:1px solid #a6bfb9;padding:1rem 0}.batch-case code{overflow-wrap:anywhere}.batch-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.75rem}.batch-figures figure{margin:0}.batch-figures img{width:100%;height:auto;display:block}.batch-figures figcaption,.batch-case small{color:#375956}.batch-files{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}.batch-case h4{font-size:1.15rem;margin:.5rem 0}.batch-case p{margin:.5rem 0}</style><section id="asset-library-one-fifth" class="report-section route-section asset-report" aria-labelledby="batch-title" data-label="资产物性与四面体化">
 <div class="section-heading"><div><div class="eyebrow">全库五分之一抽样 · 运行中快照 · 2026-12-07 09:27 北京时间</div><h1 id="batch-title" class="workspace-title">资产物性与四面体化</h1></div></div>
 <p class="route-intro">冻结的 2,158 件中，181 件通过整件工程物性及适用四面体核验，主通过率为 <b>8.39%</b>。首次交付工程物性的资产为 130 件，另有 6 件从旧版工程参考升级，45 件复用了经核验的历史整件包。</p>
