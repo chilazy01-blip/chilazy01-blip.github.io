@@ -2,6 +2,7 @@
   <div class="section-heading"><div><div class="eyebrow">共享资产库 · 2026 年 12 月 9 日</div><h1 class="workspace-title" id="soft-tetra-title">怎样给床垫生成可计算的内部网格？</h1></div></div>
   <p class="route-intro">要模拟人坐下时床垫会凹下多少，需要先把软垫材料划成许多小块。每块有四个三角形的面，叫作“四面体”。这次实验检查这些小块能否填好该填的地方，同时保留原模型里的空隙。床垫受压后的实际变形还要另做实验。</p>
 
+  <p><a href="models/index.html?model=bed-001&amp;view=simulation"><strong>打开平台床 001，试一下按压与回弹 →</strong></a></p>
   <div class="st-meshes">
     <figure><a href="soft-tetra/bed-exterior.png" aria-label="放大平台床软垫的完整外形"><img width="920" height="420" src="soft-tetra/bed-exterior.png" alt="平台床软垫的完整外表面，能看到床面和枕头"></a><figcaption><strong>看外形</strong><span>平台床 001 的床垫和枕头合为一个软垫区域。</span></figcaption></figure>
     <figure><a href="soft-tetra/bed_regression.png" aria-label="放大同一软垫的剖面"><img width="920" height="420" src="soft-tetra/bed_regression.png" alt="同一块软垫移去前半段，前缘浅绿色切面露出网格线"></a><figcaption><strong>看同一块软垫的内部</strong><span>前缘每个浅绿色小格，都是一个四面体被切开后露出的截面。</span></figcaption></figure>
@@ -36,6 +37,6 @@
     <tr><td>源表面的非相邻三角形接触或相交</td><td>1</td><td>枕头 1683，在进入 TetGen 前被拦截</td></tr>
     <tr><td>局部优化未收敛</td><td>1</td><td>床垫 1564</td></tr>
   </tbody></table></div></div></details>
-  <p class="route-boundary">样本按几何问题选取，10 件新增样本的结果只反映本组表现。尺寸、软体归属和切分位置采用工程假设，本轮验收范围为网格与材料物性，FEM 变形响应另待验证。</p>
+  <p class="route-boundary">样本按几何问题选取，10 件新增样本的结果只反映本组表现。尺寸、软体归属和切分位置采用工程假设，本轮验收覆盖网格与材料物性。演示页另提供基于假设材料参数的有限元按压仿真，实际床垫的下陷量仍需实测标定。</p>
   <a href="soft-tetra/results.json" download>下载 14 件样本的结果、质量指标与网格校验值（JSON）↓</a>
 </section>

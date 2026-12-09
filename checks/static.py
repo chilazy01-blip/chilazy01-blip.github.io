@@ -41,7 +41,7 @@ public_files = [p for p in PUBLIC.rglob('*') if p.is_file()]
 for file in public_files:
     if file.suffix in ('.html', '.css', '.js', '.json', '.svg'):
         content = file.read_text()
-        for token in ('/data/wsj/', '/tmp/', 'file://'):
+        for token in ('/data/wsj/', '/data1/wsj/', '/tmp/', 'file://'):
             if token in content:
                 errors.append(str(file.relative_to(HERE)) + ' contains a machine-specific path: ' + token)
 
@@ -54,6 +54,24 @@ for record in manifest['assets']:
         errors.append('missing asset: ' + record['path'])
     elif hashlib.sha256(target.read_bytes()).hexdigest() != record['sha256']:
         errors.append('copied asset mismatch: ' + record['path'])
+
+gallery = PUBLIC / 'models'
+catalog = json.loads((gallery / 'catalog.json').read_text())
+entries = HERE / 'content/model-demos/entries'
+model_ids = [model['id'] for model in catalog['models']]
+if catalog['schema_version'] != 1 or sorted(model_ids) != sorted(p.parent.name for p in entries.glob('*/demo.json')):
+    errors.append('model catalog differs from registered entries')
+if 'models/index.html' not in scan.refs:
+    errors.append('missing report navigation to model gallery')
+for model in catalog['models']:
+    for kind in ('viewer', 'video'):
+        if kind == 'video' and kind not in model:
+            continue
+        artifact = gallery / model[kind]
+        if not artifact.is_file() or artifact.parent != gallery / model['id']:
+            errors.append('missing model artifact: ' + model[kind])
+        elif artifact.stem != kind + '-' + hashlib.sha256(artifact.read_bytes()).hexdigest()[:16]:
+            errors.append('model artifact checksum mismatch: ' + model[kind])
 
 result = {'links_checked': len(scan.refs), 'ids': len(scan.ids), 'public_files': len(public_files),
           'exact_asset_copies': copies, 'errors': errors, 'passed': not errors}

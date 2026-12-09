@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "bed-001",
+      "title": "平台床 001",
+      "summary": "点选床架或软垫查看物性，移动切面观察内部网格。物理仿真可调节按压力，查看软垫下陷与卸载回弹。",
+      "simulation_anchor": "press",
+      "viewer": "bed-001/viewer-927694fac8ce6ec5.html",
+      "video": "bed-001/video-28e50860533bdc63.mp4"
+    }
+  ]
+}

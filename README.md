@@ -42,6 +42,23 @@
 
 当前统一训练目录有 145 条成功开发轨迹，其中 92 条完整腕部 RGB-D；两数不能相加，验证/失败/评价和副本隔离。MG 56/56 批次通过；E 定位对照 3/24 对 22/24，但 W 完整视觉任务未通过；9 月 28 日 MD 六模型一步预测比较也未过门，固定分支已收束。下一步先形成可执行的控制/观测方案与独立任务准入，尚无已准入的自动任务后继。旧 Panda 15 条和 C01 包保留为历史，不并入当前统计。网页不连接运行中的实验，不自动将未封存结果当作最新事实。
 
+## 模型演示接入
+
+汇报首页的「模型演示」打开[统一目录](https://chilazy01-blip.github.io/models/)。以后指定需要演示的模型都在这里登记，使用稳定 ID 分享。三维查看是每个模型的入口，有对应内容时再显示物理仿真和视频。
+
+在网站仓库根目录运行下面的命令。将示例文件名换成模型的自包含 UTF-8 展示 HTML 和可选的 MP4。展示 HTML 自带脚本和显示用几何，可以单独打开。对于软体，应注明载荷、约束、参数来源和位移读数的含义。床的网页使用简化外表面、预先采样的切面和有限元模态响应，完整计算网格留在实验工作区。
+
+```bash
+python3 content/model-demos/registry.py register --id bed-001 --title '平台床 001' --summary '查看床架和软垫，并对软垫按压、卸载。' --viewer bed-display.html --simulation-anchor press --video bed-press.mp4
+python3 build.py
+python3 checks/static.py
+```
+
+同一 ID 再次登记会更新该模型。后三个资源参数中只有 `--viewer` 必填。`--simulation-anchor press` 表示查看器在打开 `#press` 时启动仿真。按下方发布流程推送后，目录会列出新登记的模型。
+
+- 程序读取 `GET /models/catalog.json`。版本字段为 `schema_version`，数组 `models` 每项包含 `id`、`title`、`summary`、`viewer`，可选 `simulation_anchor` 和 `video`。资源路径相对于目录 JSON 地址解析。
+- 分享三维查看用 `/models/?model=bed-001`，按压演示用 `/models/?model=bed-001&view=simulation`，视频用 `view=video`。更新展示文件后，这些链接仍然适用。
+
 ## 更新流程
 
 1. 只读核对新封存报告，明确日期、验证范围、失败和未知项。

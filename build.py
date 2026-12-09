@@ -5,6 +5,7 @@ import hashlib
 import html
 import json
 import re
+import runpy
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -150,6 +151,7 @@ def generate():
     update_evidence = ''.join(f'''<div><h4>{e(r['title'])}</h4><p>{e(r['summary'])}</p></div>''' for r in update['evidence'])
     template = (HERE/'content/page.html').read_text()
     replacements = {'metrics': metrics,'stages': stages,'papers': papers,'comparisons': comparisons,'plans': plans,'evidence': evidence_items,'frames': frames,'evidence_count':str(len(DATA['evidence']))}
+    runpy.run_path(str(HERE/'content/model-demos/registry.py'))['build']()
     soft_tetra = HERE/'content/soft-tetra'
     replacements['soft_tetra_report'] = (soft_tetra/'section.html').read_text()
     shutil.copytree(soft_tetra/'files', OUT/'soft-tetra', dirs_exist_ok=True)

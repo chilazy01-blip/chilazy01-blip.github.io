@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型演示 · 场景生成进展</title><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#20352f;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main,.top{max-width:1320px;margin:auto;padding:0 clamp(14px,3vw,42px)}header{border-bottom:1px solid #cdd8cf}.top{display:flex;align-items:center;gap:.8rem;height:58px}.top a,.links a{color:#265649}.top span{color:#52675e}.head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.4rem 0 1rem}h1{font-size:clamp(26px,4vw,42px);line-height:1.18;margin:0}.head label{display:grid;font-size:.86rem;color:#476052;min-width:min(100%,220px)}select,button{font:inherit;border:1px solid #b6c7bc;border-radius:7px;background:white;color:#27493c;padding:.42rem .75rem}button{cursor:pointer}button[aria-pressed=true]{background:#24594e;color:white;border-color:#24594e}.meta{margin:0 0 1rem;color:#445e53}.tools,.links{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.links{margin-left:auto;font-size:.94rem}.tools{margin-bottom:.7rem}iframe{display:block;width:100%;height:760px;border:1px solid #c9d5cb;border-radius:12px;background:#fff}video{width:100%;max-height:78vh;display:block;background:#e9efe8;border:1px solid #c9d5cb;border-radius:12px}footer{padding:1rem 0 2rem;color:#52685c;font-size:.88rem}footer a{color:inherit}[hidden]{display:none!important}:focus-visible{outline:3px solid #bd722c;outline-offset:2px}@media(max-width:600px){.links{margin-left:0}.head{align-items:flex-start}.head label{min-width:100%}iframe{height:850px}}
+</style></head>
+<body><header><div class="top"><a href="../index.html">← 汇报首页</a><span aria-hidden="true">/</span><span>模型演示</span></div></header>
+<main><div class="head"><h1>模型演示</h1><label>选择模型<select id="model"><option value="bed-001">平台床 001</option></select></label></div>
+<p id="summary" class="meta"></p><div class="tools"><button id="interactive" type="button">三维查看</button><button id="simulation" type="button" hidden>物理仿真</button><button id="movie" type="button" hidden>演示视频</button>
+<div class="links"><a id="separate" target="_blank" rel="noopener">单独打开 ↗</a></div></div>
+<iframe id="viewer" title="交互模型" sandbox="allow-scripts" allow="fullscreen"></iframe>
+<video id="video" controls playsinline preload="none" hidden></video><p role="status" id="notice" hidden></p>
+<noscript>请启用 JavaScript 以选择和操作模型。</noscript><footer><a href="catalog.json">模型目录接口（JSON）</a></footer></main>
+<script id="catalog" type="application/json">{"schema_version": 1, "models": [{"id": "bed-001", "title": "平台床 001", "summary": "点选床架或软垫查看物性，移动切面观察内部网格。物理仿真可调节按压力，查看软垫下陷与卸载回弹。", "simulation_anchor": "press", "viewer": "bed-001/viewer-927694fac8ce6ec5.html", "video": "bed-001/video-28e50860533bdc63.mp4"}]}</script>
+<script>
+'use strict';
+const catalog=JSON.parse(document.getElementById('catalog').textContent);
+const models=new Map(catalog.models.map(m=>[m.id,m]));
+const select=document.querySelector('#model'), video=document.querySelector('#video');
+let viewer=document.querySelector('#viewer');
+const buttons={interactive:document.querySelector('#interactive'),simulation:document.querySelector('#simulation'),video:document.querySelector('#movie')};
+let current='', active='';
+function clearViewer(){
+  const blank=viewer.cloneNode(false);
+  blank.removeAttribute('src');blank.hidden=true;
+  viewer.replaceWith(blank);viewer=blank;
+}
+function selectView(key,view,writeHistory=false){
+  const model=models.get(key),notice=document.querySelector('#notice');
+  if(!model){
+    current='';active='';select.selectedIndex=-1;clearViewer();
+    video.pause();video.removeAttribute('src');video.load();video.hidden=true;
+    document.querySelector('.tools').hidden=true;document.querySelector('#summary').textContent='';
+    notice.textContent='没有找到此模型，请从上方目录选择。';notice.hidden=false;return;
+  }
+  notice.hidden=true;document.querySelector('.tools').hidden=false;
+  if(!(view==='video'&&model.video)&&!(view==='simulation'&&model.simulation_anchor))view='interactive';
+  if(writeHistory && (current!==key||active!==view)){
+    const url=new URL(location.href);url.searchParams.set('model',key);
+    if(view==='interactive')url.searchParams.delete('view');else url.searchParams.set('view',view);
+    history.pushState(null,'',url);
+  }
+  if(current===key&&active===view)return;
+  current=key;active=view;select.value=key;document.title=model.title+' · 模型演示';
+  document.querySelector('#summary').textContent=model.summary;
+  buttons.simulation.hidden=!model.simulation_anchor;buttons.video.hidden=!model.video;
+  Object.entries(buttons).forEach(([value,button])=>button.setAttribute('aria-pressed',String(view===value)));
+  const source=model.viewer+(view==='simulation'?'#'+model.simulation_anchor:'');
+  document.querySelector('#separate').href=view==='video'?model.video:source;
+  video.pause();viewer.hidden=view==='video';video.hidden=view!=='video';
+  if(view==='video'){clearViewer();video.src=model.video;}
+  else{
+    video.removeAttribute('src');video.load();
+    // A fresh iframe also restarts the viewer when only its fragment changes.
+    const node=document.createElement('iframe');node.id='viewer';node.title=model.title+' · '+buttons[view].textContent;
+    node.setAttribute('sandbox','allow-scripts');node.setAttribute('allow','fullscreen');node.src=source;
+    viewer.replaceWith(node);viewer=node;
+  }
+}
+function follow(){const q=new URL(location.href).searchParams;selectView(q.get('model')||catalog.models[0].id,q.get('view'))}
+select.onchange=()=>selectView(select.value,'interactive',true);
+Object.entries(buttons).forEach(([view,button])=>button.onclick=()=>selectView(select.value,view,true));
+window.addEventListener('popstate',follow);
+window.addEventListener('message',event=>{
+  if(event.source!==viewer.contentWindow||event.data?.type!=='model-demo-height')return;
+  const height=event.data.height;if(Number.isFinite(height)) viewer.style.height=Math.max(350,Math.min(3200,height+3))+'px';
+});
+follow();
+</script></body></html>
