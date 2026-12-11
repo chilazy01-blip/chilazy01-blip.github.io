@@ -3,25 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="共享资产库软体四面体化验证，含真实网格剖面、质量指标和待审原因。">
+  <meta name="description" content="共享资产库 37,783 件整件搬运物性进度，以及 21 类代表资产的具体参数。">
   <meta name="theme-color" content="#173e3b">
-  <title>软体四面体化验证 · 场景生成进展</title>
+  <title>全库搬运物性 · 场景生成进展</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261204-asset-report">
   <link rel="stylesheet" href="soft-tetra/report.css?v=20261209b">
+  <link rel="stylesheet" href="library-physics/overview.css">
   <script src="app.js?v=20261028-references" defer></script>
 </head>
 <body>
 <a href="#main" class="skip-link">跳转到正文</a>
 <header class="site-header">
-  <a href="#soft-tetra-20261209" class="brand" aria-label="场景生成进展，回到本期汇报"><span class="brand-icon" aria-hidden="true">S<span>↗</span></span><span>场景生成<span class="brand-sub">研究进展 / RESEARCH LOG</span></span></a>
-  <nav aria-label="主栏目"><a href="#soft-tetra-20261209" data-report-group="current-report">本期汇报</a><a href="#project-goal" data-report-group="project-route">项目路线</a><a href="#reference-grail" data-report-group="related-works">相关工作</a><a href="#history" data-report-group="history-archive">历史归档</a><a href="models/index.html">模型演示</a></nav>
+  <a href="#library-mass-20261211" class="brand" aria-label="场景生成进展，回到本期汇报"><span class="brand-icon" aria-hidden="true">S<span>↗</span></span><span>场景生成<span class="brand-sub">研究进展 / RESEARCH LOG</span></span></a>
+  <nav aria-label="主栏目"><a href="#library-mass-20261211" data-report-group="current-report">本期汇报</a><a href="#project-goal" data-report-group="project-route">项目路线</a><a href="#reference-grail" data-report-group="related-works">相关工作</a><a href="#history" data-report-group="history-archive">历史归档</a><a href="models/index.html">模型演示</a></nav>
   <div class="header-tools"><button type="button" id="present" aria-pressed="false" hidden>汇报模式 <span aria-hidden="true">↗</span></button><button type="button" id="print" class="icon-button" hidden aria-label="打印或保存 PDF" title="打印 / 保存 PDF">⎙</button></div>
 </header>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <main id="main">
-<div class="report-group" id="current-report" data-label="本期汇报" data-entry="soft-tetra-20261209" data-topic="">
-<header class="group-heading"><div class="group-context"><strong>本期汇报</strong><span>共享资产库与历次物性验证</span></div><nav class="group-pages" aria-label="本期汇报页内导航"><a href="#soft-tetra-20261209" data-page-link>软体四面体化 · 12/09</a><a href="#asset-library-one-fifth" data-page-link>五分之一批次</a><a href="#asset-physics-20261204" data-page-link>处理规模与成果</a><a href="#asset-physics-failures" data-page-link>未完成原因</a><a href="#asset-physics-repairs" data-page-link>修复记录与待办</a></nav></header>
+<div class="report-group" id="current-report" data-label="本期汇报" data-entry="library-mass-20261211" data-topic="">
+<header class="group-heading"><div class="group-context"><strong>本期汇报</strong><span>共享资产库与历次物性验证</span></div><nav class="group-pages" aria-label="本期汇报页内导航"><a href="#library-mass-20261211" data-page-link>全库物性 · 12/11</a><a href="#soft-tetra-20261209" data-page-link>软体四面体化 · 12/09</a><a href="#asset-library-one-fifth" data-page-link>五分之一批次</a><a href="#asset-physics-20261204" data-page-link>处理规模与成果</a><a href="#asset-physics-failures" data-page-link>未完成原因</a><a href="#asset-physics-repairs" data-page-link>修复记录与待办</a></nav></header>
+<section id="library-mass-20261211" class="report-section route-section mass-report" data-label="全库物性 · 12/11" aria-labelledby="library-mass-title">
+<div class="eyebrow">本期汇报 · 2026 年 12 月 11 日</div><h1 id="library-mass-title" class="workspace-title">共享资产库的整件搬运物性已补齐</h1>
+<p class="route-intro">21 个大类的每件资产都有质量、质心和质心处完整惯量矩阵。本轮按实际 GLB 文件逐件对账，缺项及数值验收失败均为 0 件。</p>
+<div class="mass-counts"><div><strong>37,783</strong><span>已赋值资产</span></div><div><strong>32,110</strong><span>本轮补齐</span></div><div><strong>5,673</strong><span>沿用已有物性</span></div></div>
+<h2>质量数值从哪里来？</h2><p>7,723 件依据几何与构造估算，601 件采用同类或简化工况，29,459 件采用指定的搬运质量。指定质量的资产仍按各自几何计算质心与惯量。数值检查已通过，整库覆盖率反映赋值进度，实际重量与内部配重仍待实物标定。</p>
+<div class="mass-examples"><h2>各大类的代表资产</h2><a class="mass-open" href="library-physics/index.html">浏览 21 类 · 63 件样例 →</a></div><div class="mass-tiles"><a class="mass-tile" href="library-physics/index.html#bedroom-living-furniture"><img src="library-physics/images/prompt_bedroom-living-furniture_001.webp" alt="平台床"><div><small>卧室与起居家具</small><strong>平台床</strong><span>98.45 kg</span></div></a><a class="mass-tile" href="library-physics/index.html#home-fitness-equipment"><img src="library-physics/images/prompt_home-fitness-equipment_241.webp" alt="铸铁壶铃"><div><small>家庭健身</small><strong>铸铁壶铃</strong><span>15.35 kg</span></div></a><a class="mass-tile" href="library-physics/index.html#deep-cleaning-equipment"><img src="library-physics/images/prompt_deep-cleaning-equipment_962.webp" alt="清洁海绵"><div><small>深度清洁设备</small><strong>清洁海绵</strong><span>0.01795 kg</span></div></a></div>
+<h2>四面体化进展</h2><p>本轮集中补齐整件物性，新增四面体化作业为 0。全库登记了 1,539 件体积软体候选和 10,085 件其他处理或辨识待评估资产，其余 26,159 件按常规刚体搬运。</p><p>此前的三个完整大类中，247 件体积候选交付了 24 份网格，其中 1 份通过原部件保真验收，23 份通过工程填充模型验收。具体取样可查看深度清洁设备中的 901 号清洁垫。</p><a href="library-physics/index.html#deep-cleaning-equipment">查看清洁垫与海绵 →</a>
+</section>
+
 <section id="soft-tetra-20261209" class="report-section route-section asset-report" aria-labelledby="soft-tetra-title" data-label="软体四面体化">
   <div class="section-heading"><div><div class="eyebrow">共享资产库 · 2026 年 12 月 9 日</div><h1 class="workspace-title" id="soft-tetra-title">怎样给床垫生成可计算的内部网格？</h1></div></div>
   <p class="route-intro">要模拟人坐下时床垫会凹下多少，需要先把软垫材料划成许多小块。每块有四个三角形的面，叫作“四面体”。这次实验检查这些小块能否填好该填的地方，同时保留原模型里的空隙。床垫受压后的实际变形还要另做实验。</p>
@@ -151,7 +161,7 @@
     <figure class="reference-workflow"><figcaption><span class="eyebrow">METHOD AT A GLANCE</span><h3>从行为参考，到机器人实际执行，再到策略学习。</h3></figcaption><ol><li><span class="reference-step">01</span><h3>已知三维条件</h3><p>资产、尺度、相机与机器人比例的人体</p></li><li><span class="reference-step">02</span><h3>生成交互视频</h3><p>从渲染首帧生成与物体交互的过程</p></li><li><span class="reference-step">03</span><h3>恢复三维动作</h3><p>恢复人体、手与物体的时序运动</p></li><li><span class="reference-step">04</span><h3>重定向与跟踪</h3><p>转为G1参考，由物理控制器执行</p></li><li><span class="reference-step">05</span><h3>筛选与训练</h3><p>导出成功执行，用于视觉策略学习</p></li></ol><p>流程依据：<a href="https://research.nvidia.com/labs/dair/grail/" target="_blank" rel="noopener noreferrer">GRAIL官方方法介绍 ↗</a>。此图为流程概括，具体重建、训练与筛选仍有独立成本。</p></figure>
   <div class="reference-comparison"><h3>与我们目前路线的关系</h3><div class="table-scroll" tabindex="0" role="region" aria-label="GRAIL与本项目的路线对照"><table class="reference-table"><caption class="sr-only">外部工作的方法与本项目当前实现分列展示</caption><thead><tr><th scope="col">环节</th><th scope="col">GRAIL</th><th scope="col">我们当前的实现</th></tr></thead><tbody><tr><th scope="row">场景与资产</th><td>已知三维配置；程序化地形与多来源资产。</td><td>自有场景生成器，主线使用TRELLIS.2资产，已有MuJoCo任务接入。</td></tr><tr><th scope="row">动作参考</th><td>生成视频，再恢复人体与物体的三维运动。</td><td>当前主要由代码专家生成、修订参考控制。</td></tr><tr><th scope="row">执行控制</th><td>预训练全身控制器，加物体感知适配或场景条件训练。</td><td>SONIC身体控制＋原生手部PD；尚未接入GRAIL物体适配器。</td></tr><tr><th scope="row">数据用途</th><td>从执行示范继续训练视觉策略，并验证实机任务。</td><td>先做好合格数据生产，再检验学习收益与隔离测试；当前为开发验证。</td></tr></tbody></table></div></div>
   <p class="reference-takeaway">两项关键区别：上游用生成视频提供动作参考，下游用学习到的物体反馈修正执行。机器人仍须经过三维恢复、重定向和物理控制。</p>
-  <p class="reference-footnote">外部方法依据：<a href="https://research.nvidia.com/labs/dair/grail/" target="_blank" rel="noopener noreferrer">项目介绍</a>、<a href="https://nvlabs.github.io/GRAIL/tracking.html" target="_blank" rel="noopener noreferrer">跟踪文档</a>；本项目实际进展见<a href="#asset-physics-20261204">本期汇报</a>。<a href="#reference-grail-lessons">继续：对我们的启发 →</a></p>
+  <p class="reference-footnote">外部方法依据：<a href="https://research.nvidia.com/labs/dair/grail/" target="_blank" rel="noopener noreferrer">项目介绍</a>、<a href="https://nvlabs.github.io/GRAIL/tracking.html" target="_blank" rel="noopener noreferrer">跟踪文档</a>；本项目实际进展见<a href="#library-mass-20261211">本期汇报</a>。<a href="#reference-grail-lessons">继续：对我们的启发 →</a></p>
 </section>
 <section id="reference-grail-lessons" class="report-section route-section reference-section" aria-labelledby="grail-lessons-title" data-label="GRAIL · 对我们的启发" data-work="grail" data-work-title="GRAIL">
   <div class="section-heading"><div><div class="eyebrow">相关工作与技术借鉴 · GRAIL · 2 / 3</div><h2 id="grail-lessons-title">值得借鉴什么，适用范围在哪里。</h2></div></div>
@@ -199,7 +209,7 @@
   <figure class="rss-candidate"><figcaption><span class="eyebrow">OUR CANDIDATE · 尚未实现</span><h3>从视频获取参考目标，再进入机器人执行与验收。</h3></figcaption><ol><li>已有三维场景＋视频</li><li>提取运动目标</li><li>生成G1参考</li><li>物理执行</li><li>独立验收</li></ol></figure>
   <details class="detail-box reference-details" id="rss-pose-details"><summary>展开位姿提取的具体目标与候选验证方式</summary><div class="detail-body"><ul class="rss-pose-targets"><li><strong>物体运动</strong><p>位置、朝向及其随时间的变化。</p></li><li><strong>手物关系</strong><p>手腕相对物体的姿态和接近方向。</p></li><li><strong>必要的身体姿态</strong><p>站位、转身、下蹲或双手配合等信息。</p></li><li><strong>关键时刻</strong><p>接近、抬起、放下和退手的顺序与时序。</p></li></ul><p>候选验证方式：先用已有仿真视频与对应状态真值，检查位置、朝向和遮挡恢复误差，再评估生成视频。提取结果作为参考，物体实际运动仍由物理接触决定。</p><p class="reference-footnote">已知模型位姿估计参考：<a href="https://nvlabs.github.io/FoundationPose/" target="_blank" rel="noopener noreferrer">FoundationPose</a>。相机坐标、尺度、遮挡与人体—机器人映射仍需核对，视觉接近不代表物理接触成立。</p></div></details>
   <div class="reference-summary"><span class="eyebrow">DISCUSSION STATUS</span><p>以上为文献阅读后的技术判断与候选方向，尚未完成接入，也未验证对合格数据产量的提升。</p></div>
-  <details class="detail-box reference-details" id="rss-sources"><summary>查看官方来源与讨论范围</summary><div class="detail-body"><ul class="reference-source-list"><li><a href="https://arxiv.org/html/2610.18835v1" target="_blank" rel="noopener noreferrer">RoboSimStudio论文v1 · 方法、案例与局限 ↗</a></li><li><a href="https://github.com/robosimstudio/robosimstudio/blob/main/examples/04_extending/README.md" target="_blank" rel="noopener noreferrer">官方示例 · 机器人接入与控制接口 ↗</a></li><li><a href="https://github.com/robosimstudio/robosimstudio/blob/main/examples/03_materials/README.md" target="_blank" rel="noopener noreferrer">官方示例 · 材料与物理类型 ↗</a></li><li><a href="https://mujoco.readthedocs.io/en/latest/modeling.html#deformable-objects" target="_blank" rel="noopener noreferrer">MuJoCo官方文档 · 可变形物体 ↗</a></li><li><a href="https://nvlabs.github.io/FoundationPose/" target="_blank" rel="noopener noreferrer">FoundationPose · 已知模型的六维位姿估计与跟踪 ↗</a></li><li><a href="https://github.com/DepthAnything/Depth-Anything-V2" target="_blank" rel="noopener noreferrer">Depth Anything V2 · 相对深度与米制深度 ↗</a></li></ul><p class="reference-footnote">论文按 arXiv v1 · 2026-10-13 核对，讨论截至 2026-10-28。物理扩展与视频路线是候选方向；当前实验成果仍见<a href="#asset-physics-20261204">本期汇报</a>。</p></div></details>
+  <details class="detail-box reference-details" id="rss-sources"><summary>查看官方来源与讨论范围</summary><div class="detail-body"><ul class="reference-source-list"><li><a href="https://arxiv.org/html/2610.18835v1" target="_blank" rel="noopener noreferrer">RoboSimStudio论文v1 · 方法、案例与局限 ↗</a></li><li><a href="https://github.com/robosimstudio/robosimstudio/blob/main/examples/04_extending/README.md" target="_blank" rel="noopener noreferrer">官方示例 · 机器人接入与控制接口 ↗</a></li><li><a href="https://github.com/robosimstudio/robosimstudio/blob/main/examples/03_materials/README.md" target="_blank" rel="noopener noreferrer">官方示例 · 材料与物理类型 ↗</a></li><li><a href="https://mujoco.readthedocs.io/en/latest/modeling.html#deformable-objects" target="_blank" rel="noopener noreferrer">MuJoCo官方文档 · 可变形物体 ↗</a></li><li><a href="https://nvlabs.github.io/FoundationPose/" target="_blank" rel="noopener noreferrer">FoundationPose · 已知模型的六维位姿估计与跟踪 ↗</a></li><li><a href="https://github.com/DepthAnything/Depth-Anything-V2" target="_blank" rel="noopener noreferrer">Depth Anything V2 · 相对深度与米制深度 ↗</a></li></ul><p class="reference-footnote">论文按 arXiv v1 · 2026-10-13 核对，讨论截至 2026-10-28。物理扩展与视频路线是候选方向；当前实验成果仍见<a href="#library-mass-20261211">本期汇报</a>。</p></div></details>
 </section>
 
 </div>
@@ -210,7 +220,7 @@
   <div class="section-heading"><div><div class="eyebrow">历史归档 / 按日期回看</div><h2 id="history-title">保留当时的结果、判断与路线变化。</h2></div></div>
   <p class="route-intro">以下页面保留各自日期的实验语境。当前有效的路线见“项目路线”，最新结果见“本期汇报”。</p>
   <div class="archive-cards"><a class="archive-card" href="#weekly-20261027"><time>2026-10-27</time><h3>全身操作与数据生产</h3><p>保留当时的结论、完整演示、四项进展及下一步。</p><span>查看记录 →</span></a><a class="archive-card" href="#weekly-20261021"><time>2026-10-21</time><h3>全身行走与连续搬运周报</h3><p>原生场景行走、连续搬运和当周计划。</p><span>查看记录 →</span></a><a class="archive-card" href="#plan-update"><time>2026-10-14</time><h3>全身控制路线调整</h3><p>当时的接口瓶颈、控制器选择和初步实施计划。</p><span>查看记录 →</span></a><a class="archive-card" href="#results"><time>2026-09-28</time><h3>阶段成果与学习检验</h3><p>Stretch批量采集、交付、定位与一步预测检验。</p><span>查看记录 →</span></a><a class="archive-card" href="#goal"><time>2026-09-28</time><h3>目标与指标快照</h3><p>当时的数据规模、指标和交付范围。</p><span>查看记录 →</span></a><a class="archive-card" href="#framework"><time>2026-09-28</time><h3>整体框架快照</h3><p>当时的系统分工、平台和数据格式。</p><span>查看记录 →</span></a><a class="archive-card" href="#plans"><time>2026-09-28</time><h3>总体计划快照</h3><p>当时的近期、长期计划与研究设想。</p><span>查看记录 →</span></a><a class="archive-card" href="#comparison"><time>2026-09-24 / 09-28</time><h3>相关工作对照快照</h3><p>9月24日文献核对、9月28日本项目能力对照。</p><span>查看记录 →</span></a></div></section>
-<section id="weekly-20261027" class="report-section route-section weekly-section current-section" aria-labelledby="current-title" data-label="本期结论与演示"><aside class="archive-notice"><strong>历史汇报 · 2026-10-27</strong><p>以下保留当时的成果和结论。最新资产物性进展见<a href="#asset-physics-20261204">本期汇报</a>。</p></aside>
+<section id="weekly-20261027" class="report-section route-section weekly-section current-section" aria-labelledby="current-title" data-label="本期结论与演示"><aside class="archive-notice"><strong>历史汇报 · 2026-10-27</strong><p>以下保留当时的成果和结论。最新资产物性进展见<a href="#library-mass-20261211">本期汇报</a>。</p></aside>
   <div class="section-heading"><div><div class="eyebrow">本期结论与演示 · <time datetime="2026-10-27">2026-10-27</time></div><h1 id="current-title" class="workspace-title">完整 G1 抓杯搬运已打通，专家反馈与修订形成闭环</h1></div></div>
   <p class="route-intro">本阶段完成了完整 G1 的抓杯、携物行走、放置与释放，并在两个自生成布局中获得合格轨迹。同时，打通了专家读取失败证据、修订策略和独立验证的工程链路，正在推进跨物体任务。</p>
   <p class="weekly-period">汇报区间：2026-10-21 → 2026-10-27 · MuJoCo 仿真开发验证</p>
@@ -221,13 +231,13 @@
   </article>
 
 </section>
-<section id="current-progress" class="report-section route-section current-section" aria-labelledby="current-progress-title" data-label="四项进展"><aside class="archive-notice"><strong>历史汇报 · 2026-10-27</strong><p>以下保留当时的成果和结论。最新资产物性进展见<a href="#asset-physics-20261204">本期汇报</a>。</p></aside>
+<section id="current-progress" class="report-section route-section current-section" aria-labelledby="current-progress-title" data-label="四项进展"><aside class="archive-notice"><strong>历史汇报 · 2026-10-27</strong><p>以下保留当时的成果和结论。最新资产物性进展见<a href="#library-mass-20261211">本期汇报</a>。</p></aside>
   <div class="section-heading"><div><div class="eyebrow">本期汇报 / 进展</div><h2 id="current-progress-title">从完整操作，到专家反馈与修订。</h2></div></div>
   <p class="route-intro">四项进展分别说明已完成的能力与当前边界。全部结果仍属于MuJoCo开发验证。</p>
   <div class="route-progress-grid current-progress-grid"><article class="route-progress-card"><span class="eyebrow">01 / 完整操作任务</span><h4>从走得稳，推进到拿起、搬走和放好。</h4><p>完整 G1 已连续完成抓杯、持杯走步、直立放置、松手收手与稳定。代表轨迹持杯移动约 0.53 米，并通过独立审计与原初态连续控制复验。</p></article><article class="route-progress-card"><span class="eyebrow">02 / 两个生成布局</span><h4>同一抓杯策略，在两个布局中通过。</h4><p>S02、S03 两个自生成布局各获得一条合格轨迹，去重后共 2 条，放置误差约 5.7 / 8.5 毫米。仍是同一杯资产与相近工位模板，尚未证明广泛泛化。</p></article><article class="route-progress-card"><span class="eyebrow">03 / 专家反馈闭环</span><h4>根据真实失败证据，修改并验证策略。</h4><p>已串起证据读取、策略修订、实际仿真、独立核验和条件化经验记录。最新一轮完成 4 次真实 Codex 专家设计调用；工程闭环已跑通，产量收益仍待验证。</p></article><article class="route-progress-card"><span class="eyebrow">04 / 跨物体扩展</span><h4>瓶子搬运有进展，稳定释放仍是瓶颈。</h4><p>瓶子 S02 已完成抓持、搬运与直立落桌的阶段动作，但完整释放尚未通过；S03 仍卡在抓取建立，书本暂无完整成功。最新一轮新增去重合格轨迹为 0。</p></article></div>
   <p class="route-boundary">最新专家闭环轮新增去重合格轨迹为0，杯回归为已有样本；完整任务通过、局部改善和工程能力分别记录。</p>
 </section>
-<section id="current-next" class="report-section route-section current-section" aria-labelledby="current-next-title" data-label="问题与下一步"><aside class="archive-notice"><strong>历史汇报 · 2026-10-27</strong><p>以下保留当时的成果和结论。最新资产物性进展见<a href="#asset-physics-20261204">本期汇报</a>。</p></aside>
+<section id="current-next" class="report-section route-section current-section" aria-labelledby="current-next-title" data-label="问题与下一步"><aside class="archive-notice"><strong>历史汇报 · 2026-10-27</strong><p>以下保留当时的成果和结论。最新资产物性进展见<a href="#library-mass-20261211">本期汇报</a>。</p></aside>
   <div class="section-heading"><div><div class="eyebrow">本期汇报 / 问题与计划</div><h2 id="current-next-title">先解决完整任务瓶颈，再检验生产与学习价值。</h2></div></div>
   <p class="route-intro">瓶与书尚未形成合格完整轨迹。抓取建立、稳定持物和释放交接需要按各自证据继续核对。</p>
   <div class="route-roadmap current-next-roadmap">
@@ -238,7 +248,7 @@
   <details class="detail-box weekly-evidence"><summary>查看验证范围与证据摘要</summary><div class="detail-body"><article><h4>完整 G1 首次抓杯搬运</h4><p>10月25日 trial_07 全任务通过，严格持杯机器人净位移约0.5336米。几何、质量、电机和PD未修改；NoSlip按声明在第3960步由0切为3，结果属于该数值设置下的仿真开发验证。</p><code>20261025 / native_sonic_body_grasp / trial_07 / FINAL_REVIEW</code></article><article><h4>本页视频：Codex专家最终策略 dev010</h4><p>完整42.64秒、50fps。目标Y方向相对原目标偏移−30毫米，完整任务通过。该轮同一冻结策略的3个条件均通过，实际轨迹去重后2条；不将条件数量当独立成功率，也不将视频当S02/S03布局的演示。</p><code>20261025 / codex_expert_v2 / dev010 / FINAL_VERIFICATION</code></article><article><h4>两个生成布局的独立执行</h4><p>10月26日同一cup_v004在S02/S03从各自原初态执行，独立审计、全43控制连续复验、实际视频及数据核验通过。最终2条去重开发轨迹；共享资产与参考模板保留在同一保守来源组。</p><code>20261026 / generated_grasp_execution / FINAL_REVIEW + DATASET_MANIFEST</code></article><article><h4>最新专家反馈闭环及未完成项</h4><p>4次真实设计调用，杯回归通过但与旧样本重复；5条瓶负例均未完成任务。最新轮新增55548物理步，新增去重合格轨迹0；未训练模型权重、未做隔离评测，不能称已验证自进化或产量收益。</p><code>20261026–27 / expert_branch1 / FINAL_REVIEW</code></article><p class="footnote">视频呈现最终策略的执行结果。dev010 复用了已核验的抓取行走前缀，后段由专家修订，另完成原初态连续控制复验；不据此声称机器人全程在线自主规划或模型权重自进化。所有当前全身任务记录保留为开发验证，尚未划入隔离测试集。</p></div></details>
 </section>
 <section data-archive-date="2026-10-21" id="weekly-20261021" class="report-section route-section weekly-section" aria-labelledby="weekly-title" data-label="10月21日历史周报">
-  <aside class="archive-notice"><strong>历史记录 · 2026-10-21</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#asset-physics-20261204">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
+  <aside class="archive-notice"><strong>历史记录 · 2026-10-21</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#library-mass-20261211">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
   <div class="section-heading"><div><div class="eyebrow">07 / 本周进展 · <time datetime="2026-10-21">2026-10-21</time></div><h2 id="weekly-title">机器人已经能走、能搬，开始走进原生场景。</h2></div></div>
   <p class="route-intro">上周主要在选方案、接控制器和检查问题；这一周，我们把控制器真正用起来，跑通了多场景行走采集和完整搬运，并让完整G1在自己生成的房间里完成了行走与停稳。离稳定生产训练数据还有距离，但已经有了可检查、可重复验证的阶段成果。</p>
   <p class="weekly-period">汇报区间：2026-10-14 → 2026-10-21 · 实验状态截至 10 月 21 日</p>
@@ -272,7 +282,7 @@
   <details class="detail-box weekly-evidence"><summary>数据口径与证据摘要</summary><div class="detail-body"><article><h4>行走采集</h4><p>3场景48条件全部通过，导出14,400个逐步样本。使用早期简化模型，尚无逐步RGB-D。</p><code>embodied_locomotion_pipeline_20261020_v1 / delivery/DELIVERY.json</code></article><article><h4>连续搬运</h4><p>最终固定控制器3个起点2成功、1停车失败，导出2,426个完整搬运正例样本。</p><code>embodied_transport_continuous_20261020_v3 / FINAL_VALIDATION.json</code></article><article><h4>原生完整G1</h4><p>一个条件通过，一个因拟发关节目标越界而中止，第三个未运行。三条件总体目标尚未完成。</p><code>embodied_native_walk_20261021_v1 / PARTIAL_REVIEW_FINAL.json</code></article><p class="footnote">以上均为开发验证结果。行走、搬运与完整本体验证分别统计；视频是展示材料，不代替训练数据和学习效果验证。</p></div></details>
 </section>
 <section data-archive-date="2026-10-14" id="plan-update" class="report-section route-section" aria-labelledby="plan-update-title" data-label="全身控制路线调整">
-  <aside class="archive-notice"><strong>历史记录 · 2026-10-14</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#asset-physics-20261204">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
+  <aside class="archive-notice"><strong>历史记录 · 2026-10-14</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#library-mass-20261211">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
   <div class="section-heading"><div><div class="eyebrow">06 / 路线调整 · <time datetime="2026-10-14">2026-10-14</time></div><h2 id="plan-update-title">机器人已经能走、能抓，为什么还不能稳定生产数据？</h2></div></div>
   <p class="plan-history-note">本页记录 10 月 14 日的路线选择。最新实施结果与计划见 <a href="#asset-physics-20261204">10 月 27 日进展 →</a></p>
   <p class="route-intro">目标不是只生成场景，也不是让机器人偶尔成功一次，而是依托自有场景生成器，先批量生产可用于具身智能训练的全身机器人仿真数据，再建立严格隔离的测试集、评测任务与指标。最新实验已经把主要瓶颈从抓取和基础行走，定位到精确落脚、稳定停车及任务状态切换。</p>
@@ -315,7 +325,7 @@
   <div class="route-conclusion"><span class="eyebrow">CONCLUSION</span><p>下一阶段的重点不是继续围绕单个速度参数修补一个场景，而是先获得可复用的成熟全身控制能力，再把它接入我们的场景、任务、采集和质检系统。先把训练数据生产做好，再加入隔离测试和标准化评测，最终形成低人工介入、成本可统计、质量可验收、能够持续改进的具身仿真系统。</p></div>
 </section>
 <section data-archive-date="2026-09-28" id="results" class="report-section" aria-labelledby="results-title" data-label="阶段成果展示">
-  <aside class="archive-notice"><strong>历史记录 · 2026-09-28</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#asset-physics-20261204">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
+  <aside class="archive-notice"><strong>历史记录 · 2026-09-28</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#library-mass-20261211">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
   <div class="section-heading"><div><div class="eyebrow">04 / PROJECT EVIDENCE</div><h2 id="results-title">有可以展示的结果，<br>也有清楚的适用边界。</h2></div><p>原始图片、动图和视频来自已有实验，定位对照图按已记录数据绘制。本次更新没有新增场景生成、仿真或训练实验。</p></div>
   <p class="results-reading-guide">先看当前成果：<strong>机器人执行 → 条件覆盖与批次 → 数据交付 → 定位学习 → 最新预测检验</strong>。每项说明目的、结果和边界；更早的客厅与 Panda 演示保留在下方历史区。</p>
   <nav class="results-jump" aria-label="成果快捷入口"><a href="#result-stretch">机器人任务</a><a href="#result-mass">最新批次</a><a href="#result-training">数据交付</a><a href="#result-perception">定位学习</a><a href="#result-dynamics">最新负结果</a><a href="#historical-results">历史演示</a></nav>
@@ -451,7 +461,7 @@
       <h4>最新六模型离线动力学检验 MD</h4><p>单质量 16 源对多质量 48 源，同布局×几何、每模型 2,400 窗口，三对模型；预测下一 10ms 速度增量。误差比分别 1.860885、1.967214、0.878913，中位 1.860885，只有 1/3 对改善，三对平均 0/8 条件改善，固定门未通过。独立审计重现 72 组结果，0 再拟合。固定分支关闭；不证明多质量数据普遍有害，无新轨迹或任务成功。</p><details><summary>原始记录标识</summary><code>scene_runs/codex_trellis_v2/embodied_stretch_ai_admission_20260926_v1/capability_mass_dynamics_probe/REPORT.md</code><code>scene_runs/codex_trellis_v2/embodied_stretch_ai_admission_20260926_v1/capability_mass_dynamics_probe/RESULT.json</code><code>scene_runs/codex_trellis_v2/embodied_stretch_ai_admission_20260926_v1/capability_mass_dynamics_probe/evidence/AUDIT.json</code><code>scene_runs/codex_trellis_v2/embodied_stretch_ai_admission_20260926_v1/capability_mass_dynamics_probe/NEXT_TASK_ADMISSION.md</code></details></article></div></div></details>
 </section>
 <section data-archive-date="2026-09-28" id="goal" class="report-section" aria-labelledby="goal-title" data-label="目标与指标">
-  <aside class="archive-notice"><strong>历史记录 · 2026-09-28</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#asset-physics-20261204">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
+  <aside class="archive-notice"><strong>历史记录 · 2026-09-28</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#library-mass-20261211">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
   <div class="hero">
     <div class="hero-copy">
       <div class="eyebrow"><span class="status-dot"></span> 01 / 目标与当前进度</div>
@@ -490,7 +500,7 @@
   </div>
 </section>
 <section data-archive-date="2026-09-28" id="framework" class="report-section" aria-labelledby="framework-title" data-label="整体框架">
-  <aside class="archive-notice"><strong>历史记录 · 2026-09-28</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#asset-physics-20261204">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
+  <aside class="archive-notice"><strong>历史记录 · 2026-09-28</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#library-mass-20261211">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
   <div class="section-heading"><div><div class="eyebrow">02 / 从场景到训练与测试</div><h2 id="framework-title">先把训练数据做好，再建立隔离测试。</h2></div><p>自己的场景生成器是主线。采集器先产出训练示范；学习器完成训练后，再到未见条件和固定任务上接受测试。</p></div>
   <ol class="pipeline"><li class="stage limited"><span class="stage-number">01</span>
       <h3>场景生成</h3><p>文本 / 图像 → 结构化需求 → 资产 → 布局 → 修复 → 装配</p><span class="badge limited">已有场景与两布局</span></li><li class="stage limited"><span class="stage-number">02</span>
@@ -509,7 +519,7 @@
 
 </section>
 <section data-archive-date="2026-09-28" id="plans" class="report-section" aria-labelledby="plans-title" data-label="总体计划 · 09.28">
-  <aside class="archive-notice"><strong>历史记录 · 2026-09-28</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#asset-physics-20261204">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
+  <aside class="archive-notice"><strong>历史记录 · 2026-09-28</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#library-mass-20261211">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
   <div class="section-heading"><div><div class="eyebrow">05 / 总体计划 · 2026.09.28 历史快照</div><h2 id="plans-title">先可靠，再丰富，最后做大。</h2></div><p>按完成条件推进，不承诺未经验证的日程。每一步都对应数据生产瓶颈，并设预算和退出条件。</p></div>
   <p class="plan-history-note">本页保留当时的计划。当前全身机器人主线请查看 <a href="#plan-update">10 月 14 日路线调整 →</a></p>
   <div class="plan-grid"><article class="plan-card"><div class="eyebrow">01 / 先把数据价值落实到任务</div><h3>近期计划</h3>
@@ -522,7 +532,7 @@
   <div class="closing-note"><span class="eyebrow">历史问题清单 · 2026.09.28</span><p>新的控制方案，能否用部署时可获得的信息决定动作？<br>增加的是任务相关变化，还是只有背景不同？<br>这些数据能否改善独立条件下的完整任务成功率？</p></div>
 </section>
 <section data-archive-date="2026-09-24 / 09-28" id="comparison" class="report-section" aria-labelledby="comparison-title" data-label="相关工作对比">
-  <aside class="archive-notice"><strong>历史记录 · 2026-09-24 / 09-28</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#asset-physics-20261204">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
+  <aside class="archive-notice"><strong>历史记录 · 2026-09-24 / 09-28</strong><p>以下保留当时的内容与结论。当前进展请看<a href="#library-mass-20261211">本期汇报</a>，有效路线请看<a href="#project-goal">项目路线</a>。</p><a href="#history">← 返回归档目录</a></aside>
   <div class="section-heading"><div><div class="eyebrow">03 / RELATED WORK</div><h2 id="comparison-title">差距主要在覆盖、验证和规模。</h2></div><p>我们已有限定范围的批量数据与学习对照。仍需扩大任务覆盖，检验完整任务价值和持续生产能力。</p></div>
   <div class="callout"><strong>比较的是能力覆盖与证据成熟度。</strong><p>相关工作沿用 2026-09-24 的文献核对快照，本次仅将我们的结果同步到 2026-09-28，未重新检索新论文。本项目未统一复现这些工作。不同任务、硬件和评测协议下的数字不作直接排名，所列工作也并非穷尽。</p></div>
   <h3 class="table-title">比较对象与时间</h3>
@@ -564,7 +574,7 @@
 </div>
   <nav class="reading-controls" aria-label="当前栏目翻页" hidden><button type="button" id="reading-prev">← 上一页</button><span id="reading-position" aria-live="polite"></span><button type="button" id="reading-next">下一页 →</button></nav>
 </main>
-<footer class="site-footer"><div><strong>场景生成工作进展</strong><p>本期资产进展：2026-12-04<br>全身任务历史进展：2026-10-27<br>GRAIL参考核对：2026-10-27 · RoboSimStudio讨论：2026-10-28<br>历史记录按原日期归档</p></div><p>自有场景生成 → 全身任务 → 训练数据 → 隔离评测</p><a href="#asset-physics-20261204">回到本期汇报 ↑</a></footer>
+<footer class="site-footer"><div><strong>场景生成工作进展</strong><p>本期资产进展：2026-12-04<br>全身任务历史进展：2026-10-27<br>GRAIL参考核对：2026-10-27 · RoboSimStudio讨论：2026-10-28<br>历史记录按原日期归档</p></div><p>自有场景生成 → 全身任务 → 训练数据 → 隔离评测</p><a href="#library-mass-20261211">回到本期汇报 ↑</a></footer>
 <div class="presentation-bar" hidden><button type="button" id="prev-section" aria-label="当前栏目上一页">← 上一页</button><span id="presentation-position" aria-live="polite"></span><button type="button" id="next-section" aria-label="当前栏目下一页">下一页 →</button><button type="button" id="exit-presentation">退出 <kbd>Esc</kbd></button></div>
 <div id="announcer" class="sr-only" aria-live="polite"></div>
 </body>

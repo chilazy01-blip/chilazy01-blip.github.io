@@ -1081,8 +1081,12 @@
     {
       "id": "current-report",
       "label": "本期汇报",
-      "entry": "soft-tetra-20261209",
+      "entry": "library-mass-20261211",
       "pages": [
+        [
+          "library-mass-20261211",
+          "全库物性 · 12/11"
+        ],
         ["soft-tetra-20261209", "软体四面体化 · 12/09"],
         ["asset-library-one-fifth", "五分之一批次"],
         [

@@ -152,6 +152,9 @@ def generate():
     template = (HERE/'content/page.html').read_text()
     replacements = {'metrics': metrics,'stages': stages,'papers': papers,'comparisons': comparisons,'plans': plans,'evidence': evidence_items,'frames': frames,'evidence_count':str(len(DATA['evidence']))}
     runpy.run_path(str(HERE/'content/model-demos/registry.py'))['build']()
+    library = HERE/'content/library-physics'
+    replacements['library_mass_report'] = runpy.run_path(str(library/'render.py'))['build'](OUT)
+    shutil.copy2(library/'overview.css', OUT/'library-physics/overview.css')
     soft_tetra = HERE/'content/soft-tetra'
     replacements['soft_tetra_report'] = (soft_tetra/'section.html').read_text()
     shutil.copytree(soft_tetra/'files', OUT/'soft-tetra', dirs_exist_ok=True)
