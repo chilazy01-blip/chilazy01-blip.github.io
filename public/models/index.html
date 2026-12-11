@@ -6,13 +6,13 @@
 .browse{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-block:1px solid #ccd7cc;padding:1rem 0}.browse label,.categories>span{display:grid;font-size:.85rem;color:#445e53;gap:.35rem}.categories>div{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.35rem}.browse select{min-width:185px}#context{font-weight:650;margin:1.1rem 0 .25rem}.categories button{border-radius:22px;font-size:.92rem}#summary{margin-top:0}@media(max-width:600px){.browse label,.browse select{width:100%}}
 </style></head>
 <body><header><div class="top"><a href="../index.html">← 汇报首页</a><span aria-hidden="true">/</span><span>模型演示</span></div></header>
-<main><div class="head"><h1>模型演示</h1></div><div class="browse"><div class="categories"><span>资产库分类</span><div id="categories" role="group" aria-label="资产库分类"></div></div><label>选择模型<select id="model"><option value="bed-001">平台床 001</option><option value="storage-basket-291">织物收纳篮 291</option></select></label></div>
+<main><div class="head"><h1>模型演示</h1></div><div class="browse"><div class="categories"><span>资产库分类</span><div id="categories" role="group" aria-label="资产库分类"></div></div><label>选择模型<select id="model"><option value="bed-001">平台床 001</option></select></label></div>
 <p id="context"></p><p id="summary" class="meta"></p><div class="tools"><button id="interactive" type="button">三维查看</button><button id="simulation" type="button" hidden>物理仿真</button><button id="movie" type="button" hidden>演示视频</button>
 <div class="links"><a id="separate" target="_blank" rel="noopener">单独打开 ↗</a></div></div>
 <iframe id="viewer" title="交互模型" sandbox="allow-scripts" allow="fullscreen"></iframe>
 <video id="video" controls playsinline preload="none" hidden></video><p role="status" id="notice" hidden></p>
 <noscript>请启用 JavaScript 以选择和操作模型。</noscript><footer><a href="catalog.json">模型目录接口（JSON）</a></footer></main>
-<script id="catalog" type="application/json">{"schema_version": 1, "models": [{"id": "bed-001", "title": "平台床 001", "summary": "点选床架或软垫查看物性，移动切面观察内部网格。物理仿真可调节按压力，查看软垫下陷与卸载回弹。", "category": "family-asset-2/bedroom-living-furniture", "category_label": "卧室与客厅家具", "asset_type": "平台床", "simulation_anchor": "press", "viewer": "bed-001/viewer-927694fac8ce6ec5.html", "video": "bed-001/video-28e50860533bdc63.mp4"}, {"id": "storage-basket-291", "title": "织物收纳篮 291", "summary": "查看收纳篮的原图、三维外形及空篮质量估算。搬运时整件按刚体处理。", "category": "family-asset-2/storage-and-entry", "category_label": "收纳与玄关", "asset_type": "收纳篮", "viewer": "storage-basket-291/viewer-d3082abfaf87109e.html"}]}</script>
+<script id="catalog" type="application/json">{"schema_version": 1, "models": [{"id": "bed-001", "title": "平台床 001", "summary": "点选床架或软垫查看物性，移动切面观察内部网格。物理仿真可调节按压力，查看软垫下陷与卸载回弹。", "category": "family-asset-2/bedroom-living-furniture", "category_label": "卧室与客厅家具", "asset_type": "平台床", "simulation_anchor": "press", "viewer": "bed-001/viewer-927694fac8ce6ec5.html", "video": "bed-001/video-28e50860533bdc63.mp4"}]}</script>
 <script>
 'use strict';
 const catalog=JSON.parse(document.getElementById('catalog').textContent);
