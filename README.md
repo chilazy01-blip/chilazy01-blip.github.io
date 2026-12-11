@@ -49,14 +49,16 @@
 在网站仓库根目录运行下面的命令。将示例文件名换成模型的自包含 UTF-8 展示 HTML 和可选的 MP4。展示 HTML 自带脚本和显示用几何，可以单独打开。对于软体，应注明载荷、约束、参数来源和位移读数的含义。床的网页使用简化外表面、预先采样的切面和有限元模态响应，完整计算网格留在实验工作区。
 
 ```bash
-python3 content/model-demos/registry.py register --id bed-001 --title '平台床 001' --summary '查看床架和软垫，并对软垫按压、卸载。' --viewer bed-display.html --simulation-anchor press --video bed-press.mp4
+python3 content/model-demos/registry.py register --id bed-001 --title '平台床 001' --summary '查看床架和软垫，并对软垫按压、卸载。' --category family-asset-2/bedroom-living-furniture --category-label 卧室与客厅家具 --asset-type 平台床 --viewer bed-display.html --simulation-anchor press --video bed-press.mp4
 python3 build.py
 python3 checks/static.py
 ```
 
+分类沿用资产库的 family/category 目录；传入 --category、--category-label 和 --asset-type 后，目录按库内大类筛选，选择模型时按子类型分组。筛选计数只统计已登记的演示模型。旧登记未分类时显示「未分类」，重新登记时省略分类会沿用已有设置。
+
 同一 ID 再次登记会更新该模型。后三个资源参数中只有 `--viewer` 必填。`--simulation-anchor press` 表示查看器在打开 `#press` 时启动仿真。按下方发布流程推送后，目录会列出新登记的模型。
 
-- 程序读取 `GET /models/catalog.json`。版本字段为 `schema_version`，数组 `models` 每项包含 `id`、`title`、`summary`、`viewer`，可选 `simulation_anchor` 和 `video`。资源路径相对于目录 JSON 地址解析。
+- 程序读取 `GET /models/catalog.json`。版本字段为 `schema_version`，数组 `models` 每项包含 `id`、`title`、`summary`、`viewer`，分类字段 `category`、`category_label`、`asset_type`（旧条目可省略），可选 `simulation_anchor` 和 `video`。资源路径相对于目录 JSON 地址解析。
 - 分享三维查看用 `/models/?model=bed-001`，按压演示用 `/models/?model=bed-001&view=simulation`，视频用 `view=video`。更新展示文件后，这些链接仍然适用。
 
 ## 更新流程

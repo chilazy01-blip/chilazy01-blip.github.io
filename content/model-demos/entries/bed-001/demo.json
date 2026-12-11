@@ -4,5 +4,8 @@
   "summary": "点选床架或软垫查看物性，移动切面观察内部网格。物理仿真可调节按压力，查看软垫下陷与卸载回弹。",
   "simulation_anchor": "press",
   "viewer": "viewer-72d147ecfc13336d.html",
-  "video": "video-28e50860533bdc63.mp4"
+  "video": "video-28e50860533bdc63.mp4",
+  "category": "family-asset-2/bedroom-living-furniture",
+  "category_label": "卧室与客厅家具",
+  "asset_type": "平台床"
 }

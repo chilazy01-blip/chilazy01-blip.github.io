@@ -48,9 +48,22 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def classification(entry):
+    keys = ('category', 'category_label', 'asset_type')
+    if not any(entry.get(k) for k in keys):
+        return {}
+    values = {k: text_field(entry.get(k)) for k in keys}
+    if not re.fullmatch(r'family-asset-[0-9]+/[a-z0-9]+(?:-[a-z0-9]+)*', values['category']):
+        raise ValueError('Use the original library family/category path')
+    return values
+
+
 def register(args):
     key = identifier(args.id)
     record = dict(id=key,title=text_field(args.title),summary=text_field(args.summary))
+    descriptor = ENTRIES/key/'demo.json'
+    previous = json.loads(descriptor.read_text()) if descriptor.exists() else {}
+    record.update(classification(vars(args)) or classification(previous))
     assets = {'viewer':(Path(args.viewer),'html')}
     if args.video:
         assets['video'] = (Path(args.video),'mp4')
@@ -84,6 +97,7 @@ def build():
         if key!=descriptor.parent.name:
             raise ValueError(f'Mismatched folder and model id: {key}')
         model=dict(id=key,title=text_field(entry['title']),summary=text_field(entry['summary']))
+        model.update(classification(entry))
         if entry.get('simulation_anchor'):
             model['simulation_anchor']=identifier(entry['simulation_anchor'])
         for kind,ext in [('viewer','html'),('video','mp4')]:
@@ -104,6 +118,10 @@ def build():
         models.append(model)
     if not models:
         raise ValueError('No registered models')
+    labels = {}
+    for m in models:
+        if 'category' in m and labels.setdefault(m['category'],m['category_label']) != m['category_label']:
+            raise ValueError(f"Inconsistent category label: {m['category']}")
     catalog=dict(schema_version=1,models=models)
     template=(HERE/'gallery.html').read_text()
     inline=json.dumps(catalog,ensure_ascii=False).replace('<','\\u003c')
@@ -132,6 +150,9 @@ if __name__=='__main__':
     add.add_argument('--id',required=True)
     add.add_argument('--title',required=True)
     add.add_argument('--summary',required=True)
+    add.add_argument('--category',help='Library path, for example family-asset-2/storage-and-entry')
+    add.add_argument('--category-label',help='Display name for the library directory')
+    add.add_argument('--asset-type',help='Object type within the category')
     add.add_argument('--viewer',required=True,help='Self-contained display HTML file')
     add.add_argument('--video',help='Optional MP4 preview')
     add.add_argument('--simulation-anchor',help='Optional viewer fragment that starts the simulation')

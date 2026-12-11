@@ -3,10 +3,11 @@
 <title>模型演示 · 场景生成进展</title><link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#20352f;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main,.top{max-width:1320px;margin:auto;padding:0 clamp(14px,3vw,42px)}header{border-bottom:1px solid #cdd8cf}.top{display:flex;align-items:center;gap:.8rem;height:58px}.top a,.links a{color:#265649}.top span{color:#52675e}.head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.4rem 0 1rem}h1{font-size:clamp(26px,4vw,42px);line-height:1.18;margin:0}.head label{display:grid;font-size:.86rem;color:#476052;min-width:min(100%,220px)}select,button{font:inherit;border:1px solid #b6c7bc;border-radius:7px;background:white;color:#27493c;padding:.42rem .75rem}button{cursor:pointer}button[aria-pressed=true]{background:#24594e;color:white;border-color:#24594e}.meta{margin:0 0 1rem;color:#445e53}.tools,.links{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.links{margin-left:auto;font-size:.94rem}.tools{margin-bottom:.7rem}iframe{display:block;width:100%;height:760px;border:1px solid #c9d5cb;border-radius:12px;background:#fff}video{width:100%;max-height:78vh;display:block;background:#e9efe8;border:1px solid #c9d5cb;border-radius:12px}footer{padding:1rem 0 2rem;color:#52685c;font-size:.88rem}footer a{color:inherit}[hidden]{display:none!important}:focus-visible{outline:3px solid #bd722c;outline-offset:2px}@media(max-width:600px){.links{margin-left:0}.head{align-items:flex-start}.head label{min-width:100%}iframe{height:850px}}
+.browse{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-block:1px solid #ccd7cc;padding:1rem 0}.browse label,.categories>span{display:grid;font-size:.85rem;color:#445e53;gap:.35rem}.categories>div{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.35rem}.browse select{min-width:185px}#context{font-weight:650;margin:1.1rem 0 .25rem}.categories button{border-radius:22px;font-size:.92rem}#summary{margin-top:0}@media(max-width:600px){.browse label,.browse select{width:100%}}
 </style></head>
 <body><header><div class="top"><a href="../index.html">← 汇报首页</a><span aria-hidden="true">/</span><span>模型演示</span></div></header>
-<main><div class="head"><h1>模型演示</h1><label>选择模型<select id="model">{{options}}</select></label></div>
-<p id="summary" class="meta"></p><div class="tools"><button id="interactive" type="button">三维查看</button><button id="simulation" type="button" hidden>物理仿真</button><button id="movie" type="button" hidden>演示视频</button>
+<main><div class="head"><h1>模型演示</h1></div><div class="browse"><div class="categories"><span>资产库分类</span><div id="categories" role="group" aria-label="资产库分类"></div></div><label>选择模型<select id="model">{{options}}</select></label></div>
+<p id="context"></p><p id="summary" class="meta"></p><div class="tools"><button id="interactive" type="button">三维查看</button><button id="simulation" type="button" hidden>物理仿真</button><button id="movie" type="button" hidden>演示视频</button>
 <div class="links"><a id="separate" target="_blank" rel="noopener">单独打开 ↗</a></div></div>
 <iframe id="viewer" title="交互模型" sandbox="allow-scripts" allow="fullscreen"></iframe>
 <video id="video" controls playsinline preload="none" hidden></video><p role="status" id="notice" hidden></p>
@@ -25,23 +26,20 @@ function clearViewer(){
   blank.removeAttribute('src');blank.hidden=true;
   viewer.replaceWith(blank);viewer=blank;
 }
-function selectView(key,view,writeHistory=false){
+function selectView(key,view){
   const model=models.get(key),notice=document.querySelector('#notice');
   if(!model){
     current='';active='';select.selectedIndex=-1;clearViewer();
     video.pause();video.removeAttribute('src');video.load();video.hidden=true;
     document.querySelector('.tools').hidden=true;document.querySelector('#summary').textContent='';
-    notice.textContent='没有找到此模型，请从上方目录选择。';notice.hidden=false;return;
+    document.querySelector('#context').textContent='';notice.textContent='没有找到此模型，请从上方目录选择。';notice.hidden=false;return;
   }
   notice.hidden=true;document.querySelector('.tools').hidden=false;
   if(!(view==='video'&&model.video)&&!(view==='simulation'&&model.simulation_anchor))view='interactive';
-  if(writeHistory && (current!==key||active!==view)){
-    const url=new URL(location.href);url.searchParams.set('model',key);
-    if(view==='interactive')url.searchParams.delete('view');else url.searchParams.set('view',view);
-    history.pushState(null,'',url);
-  }
+  select.value=key;
   if(current===key&&active===view)return;
   current=key;active=view;select.value=key;document.title=model.title+' · 模型演示';
+  document.querySelector('#context').textContent=[model.category_label,model.asset_type].filter(Boolean).join(' / ');
   document.querySelector('#summary').textContent=model.summary;
   buttons.simulation.hidden=!model.simulation_anchor;buttons.video.hidden=!model.video;
   Object.entries(buttons).forEach(([value,button])=>button.setAttribute('aria-pressed',String(view===value)));
@@ -57,9 +55,46 @@ function selectView(key,view,writeHistory=false){
     viewer.replaceWith(node);viewer=node;
   }
 }
-function follow(){const q=new URL(location.href).searchParams;selectView(q.get('model')||catalog.models[0].id,q.get('view'))}
-select.onchange=()=>selectView(select.value,'interactive',true);
-Object.entries(buttons).forEach(([view,button])=>button.onclick=()=>selectView(select.value,view,true));
+const categoryOf=m=>m.category||'unclassified';
+const categories=new Map([['all','全部']]);
+for(const m of catalog.models)categories.set(categoryOf(m),m.category_label||'未分类');
+let category='all';
+const categoryButtons=new Map();
+for(const [key,label] of categories){
+  const b=document.createElement('button');b.type='button';
+  const count=catalog.models.filter(m=>key==='all'||categoryOf(m)===key).length;
+  b.textContent=label+' · '+count;b.dataset.category=key;
+  b.onclick=()=>{const visible=filterCategory(key);navigate(visible.some(m=>m.id===current)?current:visible[0].id,'interactive')};
+  document.querySelector('#categories').append(b);categoryButtons.set(key,b);
+}
+function filterCategory(key){
+  category=categories.has(key)?key:'all';
+  const visible=catalog.models.filter(m=>category==='all'||categoryOf(m)===category);
+  select.replaceChildren();const groups=new Map();
+  for(const m of visible){
+    const label=m.asset_type||'其他';
+    if(!groups.has(label)){const group=document.createElement('optgroup');group.label=label;groups.set(label,group);select.append(group)}
+    groups.get(label).append(new Option(m.title,m.id));
+  }
+  for(const [id,b] of categoryButtons)b.setAttribute('aria-pressed',String(category===id));
+  return visible;
+}
+function navigate(id,view){
+  const url=new URL(location.href);url.searchParams.set('model',id);
+  url.searchParams.set('category',category);
+  if(view==='interactive')url.searchParams.delete('view');else url.searchParams.set('view',view);
+  if(url.href!==location.href)history.pushState(null,'',url);
+  selectView(id,view);
+}
+function follow(){
+  const q=new URL(location.href).searchParams,id=q.get('model'),m=models.get(id);
+  let group=q.get('category')||(m?categoryOf(m):'all');
+  if(m&&group!=='all'&&group!==categoryOf(m))group=categoryOf(m);
+  const list=filterCategory(group);
+  selectView(id||list[0].id,q.get('view'));
+}
+select.onchange=()=>navigate(select.value,'interactive');
+Object.entries(buttons).forEach(([view,button])=>button.onclick=()=>navigate(select.value,view));
 window.addEventListener('popstate',follow);
 window.addEventListener('message',event=>{
   if(event.source!==viewer.contentWindow||event.data?.type!=='model-demo-height')return;
