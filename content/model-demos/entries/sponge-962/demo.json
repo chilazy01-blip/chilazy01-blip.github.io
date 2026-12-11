@@ -1,10 +1,10 @@
 {
   "id": "sponge-962",
   "title": "清洁海绵 962",
-  "summary": "原始纹理随 13,179 个四面体的计算结果运动。可分段观看局部受压和跌落回弹，并查看工况与数值检查。",
+  "summary": "在侧视近景下对照原始轮廓，观察压板把海绵压缩约 35% 后快速释放的过程。也可切换到局部轻压或 18 cm 跌落。",
   "category": "family-asset-3/deep-cleaning-equipment",
   "category_label": "深度清洁设备",
   "asset_type": "清洁海绵",
-  "viewer": "viewer-db9677fe97a30dd1.html",
-  "video": "video-f624ed76a3d24ff9.mp4"
+  "viewer": "viewer-39e6d55b72133e57.html",
+  "video": "video-53ece6dd1a929fca.mp4"
 }
