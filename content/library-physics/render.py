@@ -17,6 +17,8 @@ def example_card(asset):
     visual_note = ('<p class="note appearance-note">原配图是平面幕布，三维模型渲染可见向后延伸的箱状结构。</p>'
                    if key == 'prompt_home-entertainment-items_969' else '')
     demo = '<a class="demo-link" href="../models/index.html?model=bed-001">查看平台床三维与按压演示 →</a>' if key == 'prompt_bedroom-living-furniture_001' else ''
+    if key == 'prompt_deep-cleaning-equipment_962':
+        demo = '<a class="demo-link" href="../models/index.html?model=sponge-962">观看按压与跌落回弹 →</a>'
     return f'''<article class="sample" id="{key}"><div class="photo"><a class="enlarge" href="renders/{key}.webp" aria-label="放大{title}的模型渲染图"><img src="renders/{key}.webp" alt="{title}的原始三维模型棚拍渲染" loading="lazy" width="1200" height="900"></a></div>
 <div class="image-tools"><a class="enlarge" href="renders/{key}.webp">放大渲染图</a><a class="compare" href="images/{key}.webp" data-render="renders/{key}.webp">与原配图对照</a></div>{visual_note}
 <div class="sample-info"><span class="sample-id">资产 {num}</span><h3>{title}</h3><p class="mass">{asset['mass']:.5g} <small>kg</small></p>

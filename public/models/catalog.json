@@ -11,6 +11,16 @@
       "simulation_anchor": "press",
       "viewer": "bed-001/viewer-927694fac8ce6ec5.html",
       "video": "bed-001/video-28e50860533bdc63.mp4"
+    },
+    {
+      "id": "sponge-962",
+      "title": "清洁海绵 962",
+      "summary": "原始纹理随 13,179 个四面体的计算结果运动。可分段观看局部受压和跌落回弹，并查看工况与数值检查。",
+      "category": "family-asset-3/deep-cleaning-equipment",
+      "category_label": "深度清洁设备",
+      "asset_type": "清洁海绵",
+      "viewer": "sponge-962/viewer-c91a6204e0fa0597.html",
+      "video": "sponge-962/video-f624ed76a3d24ff9.mp4"
     }
   ]
 }
