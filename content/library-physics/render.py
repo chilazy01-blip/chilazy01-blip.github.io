@@ -14,8 +14,11 @@ def example_card(asset):
     header = '<thead><tr><th></th>' + ''.join(f'<th scope="col">{k}</th>' for k in 'XYZ') + '</tr></thead>'
     matrix = ''.join('<tr><th scope="row">'+axis+'</th>'+''.join(f'<td>{v:.5g}</td>' for v in row)+'</tr>' for axis,row in zip('XYZ',asset['inertia']))
     note = f'<p class="note">{escape(asset["note"])}</p>' if asset['note'] else ''
+    visual_note = ('<p class="note appearance-note">原配图是平面幕布，三维模型渲染可见向后延伸的箱状结构。</p>'
+                   if key == 'prompt_home-entertainment-items_969' else '')
     demo = '<a class="demo-link" href="../models/index.html?model=bed-001">查看平台床三维与按压演示 →</a>' if key == 'prompt_bedroom-living-furniture_001' else ''
-    return f'''<article class="sample" id="{key}"><div class="photo"><img src="images/{key}.webp" alt="{title}的同名资产预览" loading="lazy" width="320" height="225"></div>
+    return f'''<article class="sample" id="{key}"><div class="photo"><a class="enlarge" href="renders/{key}.webp" aria-label="放大{title}的模型渲染图"><img src="renders/{key}.webp" alt="{title}的原始三维模型棚拍渲染" loading="lazy" width="1200" height="900"></a></div>
+<div class="image-tools"><a class="enlarge" href="renders/{key}.webp">放大渲染图</a><a class="compare" href="images/{key}.webp" data-render="renders/{key}.webp">与原配图对照</a></div>{visual_note}
 <div class="sample-info"><span class="sample-id">资产 {num}</span><h3>{title}</h3><p class="mass">{asset['mass']:.5g} <small>kg</small></p>
 <dl><dt>名义尺寸</dt><dd>{asset['length']:.4g} m · {escape(asset['length_basis'])}</dd>
 <dt>质心 XYZ</dt><dd class="vector">{center} mm</dd>
@@ -28,7 +31,12 @@ def build(public):
     cats = data['categories']
     dest = public/'library-physics'
     dest.mkdir(exist_ok=True)
-    shutil.copytree(HERE/'images', dest/'images', dirs_exist_ok=True)
+    for folder in ['images', 'renders']:
+        for c in cats:
+            for a in c['examples']:
+                if not (HERE/folder/(a['id'] + '.webp')).is_file():
+                    raise FileNotFoundError(f"{folder}/{a['id']}.webp")
+        shutil.copytree(HERE/folder, dest/folder, dirs_exist_ok=True)
     for name in ['catalog.css','catalog.js','examples.json']:
         shutil.copy2(HERE/name, dest/name)
     nav = ''.join(f'<a href="#{c["id"]}"><span>{escape(c["title"])}</span><small>{c["total"]:,}</small></a>' for c in cats)
@@ -44,5 +52,5 @@ def build(public):
     for cat, i in covers:
         c = next(c for c in cats if c['id']==cat)
         a = c['examples'][i]
-        tiles.append(f'''<a class="mass-tile" href="library-physics/index.html#{c['id']}"><img src="library-physics/images/{a['id']}.webp" alt="{escape(a['name'])}"><div><small>{escape(c['title'])}</small><strong>{escape(a['name'])}</strong><span>{a['mass']:.4g} kg</span></div></a>''')
+        tiles.append(f'''<a class="mass-tile" href="library-physics/index.html#{c['id']}"><img src="library-physics/renders/{a['id']}.webp" alt="{escape(a['name'])}"><div><small>{escape(c['title'])}</small><strong>{escape(a['name'])}</strong><span>{a['mass']:.4g} kg</span></div></a>''')
     return (HERE/'section.html').read_text().replace('{{tiles}}',''.join(tiles))

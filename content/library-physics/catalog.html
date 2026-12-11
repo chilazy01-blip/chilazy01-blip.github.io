@@ -1,5 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>21 类代表资产与物性 · 场景生成进展</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="catalog.css"><script defer src="catalog.js"></script></head>
 <body><header class="top"><div><a href="../index.html#library-mass-20261211">← 本期汇报</a><a href="../models/index.html">模型演示 ↗</a></div></header>
-<main><header class="intro"><p class="date">共享资产库 · 2026 年 12 月 11 日</p><h1>代表资产与物性</h1><p>21 个大类，每类展示 3 件。质量按整件搬运工况给出，质心坐标沿用各模型的输入原点与轴向。点开矩阵可查看该质心处的三轴转动惯量。</p></header>
+<main><header class="intro"><p class="date">共享资产库 · 2026 年 12 月 11 日</p><h1>代表资产与物性</h1><p>21 个大类，每类展示 3 件。主图采用原始 GLB 的几何与材质，在统一棚灯下渲染。可放大查看表面细节，或打开原配图对照。质量按整件搬运工况给出，质心坐标沿用各模型的输入原点与轴向。点开矩阵可查看该质心处的三轴转动惯量。</p></header>
 <div class="layout"><aside><h2>资产大类</h2><nav aria-label="资产大类">{{nav}}</nav></aside><div class="content"><label class="mobile-choice" hidden>选择资产大类<select id="picker">{{options}}</select></label>{{panels}}</div></div>
-<footer><a href="examples.json" download>下载 63 件样例的完整精度参数（JSON）</a><a href="../index.html#library-mass-20261211">返回进度汇总 ↑</a></footer></main></body></html>
+<footer><a href="examples.json" download>下载 63 件样例的完整精度参数（JSON）</a><a href="../index.html#library-mass-20261211">返回进度汇总 ↑</a></footer></main>
+<dialog id="image-viewer" aria-labelledby="viewer-title"><header><h2 id="viewer-title"></h2><form method="dialog"><button autofocus>关闭</button></form></header><div class="viewer-images"></div></dialog>
+</body></html>
