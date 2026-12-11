@@ -1,10 +1,9 @@
 {
   "id": "storage-basket-291",
   "title": "织物收纳篮 291",
-  "summary": "查看同名原图与三维几何，按压一块简化布壁，观察载荷和中心位移。",
+  "summary": "查看收纳篮的原图、三维外形及空篮质量估算。搬运时整件按刚体处理。",
   "category": "family-asset-2/storage-and-entry",
   "category_label": "收纳与玄关",
   "asset_type": "收纳篮",
-  "simulation_anchor": "membrane",
-  "viewer": "viewer-f35614f02ceade23.html"
+  "viewer": "viewer-f5cc5bf4cc09eacb.html"
 }
