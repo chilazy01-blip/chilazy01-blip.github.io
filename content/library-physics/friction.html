@@ -1,0 +1,32 @@
+<section id="library-friction-20261211" class="report-section route-section friction" data-label="基础摩擦 · 12/11" aria-labelledby="friction-title">
+<div class="eyebrow">共享资产库 · 2026 年 12 月 11 日</div>
+<h1 id="friction-title" class="workspace-title">干木面基础摩擦已覆盖 {coverage} 的资产</h1>
+<p class="route-intro">21 类共 {count:,} 件均已登记状态。估值适用于室内干木平面上正常放置、低速推滑的仿真。实物标定为 0 件，湿面、滚动、吸附和抓取需另行评估。</p>
+<div class="friction-grid">
+<div>
+<h2>已赋值 <span>{estimates:,} 件</span></h2>
+<progress value="{estimates}" max="{count}" aria-label="全库摩擦赋值覆盖率">{coverage}</progress>
+<p>木–木同类参考 {wood:,} 件，演示预设 {demo:,} 件。</p>
+<table aria-label="干木面工程估值"><thead><tr><th scope="col">承重面或类型</th><th scope="col">静摩擦 / 动摩擦</th><th scope="col">件数</th></tr></thead>
+<tbody>{presets}</tbody></table>
+</div>
+<div>
+<h2>待评估 <span>{remaining:,} 件</span></h2>
+<progress value="{remaining}" max="{count}" aria-label="全库摩擦待评估占比"></progress>
+<table aria-label="待评估原因"><thead><tr><th scope="col">暂缓赋值的原因</th><th scope="col">件数</th></tr></thead>
+<tbody>{reasons}</tbody></table>
+</div>
+</div>
+<h2>按类抽检，{sample} 件中有 {passed} 件通过全部三项仿真</h2>
+<p>每类从已赋值资产中抽取 2 件，优先覆盖不同估值依据。检查低坡保持、高坡滑动和水平拖动。抽检结果只描述这批样本，不能据此推算全库通过率。</p>
+<p class="friction-alert"><strong>{review_count} 件演示前需复核</strong>。{tilted} 件发生倾倒，血糖仪 465 的承重位置超出预期底区，咖啡研磨器 058 的低坡位移超限。这些资产保留基础估值，计入赋值覆盖率。</p>
+<details id="friction-reviews"><summary>查看抽检条件与 {review_count} 件复核清单</summary>
+<p>固定随机种子，排除前轮试样。静、动摩擦分别测试。低坡位移须小于 4 mm，高坡位移须超过 20 mm，平拖检查速度及拖力、接触力的比值。各项同时核对承重位置、系数读回和姿态。</p>
+<table aria-label="演示前需复核的资产"><thead><tr><th scope="col">大类</th><th scope="col">资产及编号</th><th scope="col">主要异常</th></tr></thead><tbody>{reviews}</tbody></table>
+</details>
+<details id="friction-categories"><summary>对比 21 类的赋值覆盖率与抽检结果</summary>
+<p>按覆盖率从高到低排列。点击大类可查看该类的 3 件展示样例。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="分大类摩擦统计">
+<table><thead><tr><th scope="col">大类</th><th scope="col">已赋值 / 总数</th><th scope="col">覆盖率</th><th scope="col">木–木参考</th><th scope="col">演示预设</th><th scope="col">待评估</th><th scope="col">抽检通过</th></tr></thead><tbody>{categories}</tbody></table>
+</div></details>
+</section>

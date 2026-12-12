@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-def example_card(asset):
+def example_card(asset, friction):
     key = escape(asset['id'])
     title = escape(asset['name'])
     num = key.rsplit('_', 1)[1]
@@ -25,12 +25,48 @@ def example_card(asset):
 <dl><dt>名义尺寸</dt><dd>{asset['length']:.4g} m · {escape(asset['length_basis'])}</dd>
 <dt>质心 XYZ</dt><dd class="vector">{center} mm</dd>
 <dt>质量依据</dt><dd>{escape(asset['basis'])}</dd>
+<dt>干木面摩擦</dt><dd>{escape(friction)}</dd>
 <dt>变形处理</dt><dd>{escape(asset['route'])}</dd></dl>{note}{demo}
 <details><summary>质心处惯量矩阵 <small>kg·m²</small></summary><table aria-label="{title}的完整惯量矩阵">{header}<tbody>{matrix}</tbody></table></details></div></article>'''
+
+def category_coverage(c, stats):
+    assigned = c['total'] - stats['pending']
+    return assigned, assigned / c['total']
+
+
+def friction_report(data, cats):
+    titles = {c['id']: escape(c['title']) for c in cats}
+    categories = []
+    by_category = data['categories']
+    for c in sorted(cats, key=lambda c: category_coverage(c, by_category[c['id']])[1], reverse=True):
+        key = c['id']
+        stats = by_category[key]
+        assigned, rate = category_coverage(c, stats)
+        categories.append(f'''<tr><th scope="row"><a href="library-physics/index.html#{key}">{titles[key]}</a></th>
+<td>{assigned:,} / {c['total']:,}</td><td><strong>{rate:.1%}</strong></td><td>{stats.get('wood_family', 0):,}</td>
+<td>{stats['demo_default']:,}</td><td>{stats['pending']:,}</td><td>{stats['passed']} / 2</td></tr>''')
+    presets = ''.join(f'<tr><th scope="row">{escape(surface)}<small>{escape(basis)}</small></th><td>{pair}</td><td>{n:,}</td></tr>'
+                      for basis, surface, pair, n in data['presets'])
+    reasons = ''.join(f'<tr><th scope="row">{escape(reason)}</th><td>{n:,}</td></tr>'
+                      for reason, n in data['pending'].items())
+    reviews = ''.join(f'<tr><th scope="row">{titles[key]}</th><td>{escape(name)}</td><td>{escape(issue)}</td></tr>'
+                      for key, name, issue in data['reviews'])
+    counts = data['counts']
+    return (HERE/'friction.html').read_text().format(
+        count=data['count'], estimates=data['estimates'], coverage=f"{data['estimates']/data['count']:.1%}",
+        wood=counts['wood_family'], demo=counts['demo_default'], remaining=counts['pending'],
+        sample=data['sample'], passed=data['sample_passed'], review_count=len(data['reviews']),
+        tilted=sum(issue == '倾倒' for _, _, issue in data['reviews']),
+        presets=presets, reasons=reasons, reviews=reviews, categories=''.join(categories))
+
 
 def build(public):
     data = json.loads((HERE/'examples.json').read_text())
     cats = data['categories']
+    friction = json.loads((HERE/'friction.json').read_text())
+    if friction['mass_ledger_sha256'] != data['ledger_sha256'] or friction['count'] != data['total']:
+        raise ValueError('Mass and friction snapshots refer to different datasets')
+    coverage = f"{friction['estimates']/friction['count']:.1%}"
     dest = public/'library-physics'
     dest.mkdir(exist_ok=True)
     for folder in ['images', 'renders']:
@@ -45,14 +81,18 @@ def build(public):
     options = ''.join(f'<option value="{c["id"]}">{escape(c["title"])} · {c["total"]:,} 件</option>' for c in cats)
     panels = []
     for c in cats:
-        cards = ''.join(example_card(x) for x in c['examples'])
-        panels.append(f'''<section class="category" id="{c["id"]}" aria-labelledby="title-{c["id"]}"><header class="category-head"><div><h2 id="title-{c["id"]}">{escape(c["title"])}</h2><p>本类 {c["total"]:,} 件均已赋值，其中本轮补齐 {c["new"]:,} 件，沿用 {c["retained"]:,} 件。</p></div></header><div class="samples">{cards}</div></section>''')
+        stats = friction['categories'][c['id']]
+        assigned, rate = category_coverage(c, stats)
+        cards = ''.join(example_card(x, friction['examples'][x['id']]) for x in c['examples'])
+        panels.append(f'''<section class="category" id="{c["id"]}" aria-labelledby="title-{c["id"]}"><header class="category-head"><div><h2 id="title-{c["id"]}">{escape(c["title"])}</h2><p>本类 {c["total"]:,} 件均有整件搬运物性，其中本轮补齐 {c["new"]:,} 件，沿用 {c["retained"]:,} 件。</p>
+<p>干木面摩擦已赋值 {assigned:,} 件（{rate:.1%}），待评估 {stats['pending']:,} 件。本类另抽检 2 件，{stats['passed']} 件通过全部三项。</p></div></header><div class="samples">{cards}</div></section>''')
     page = (HERE/'catalog.html').read_text().replace('{{nav}}',nav).replace('{{options}}',options).replace('{{panels}}',''.join(panels))
-    (dest/'index.html').write_text(page)
+    (dest/'index.html').write_text(page.replace('{{coverage}}', coverage))
     covers = [('bedroom-living-furniture',0),('home-fitness-equipment',0),('deep-cleaning-equipment',2)]
     tiles = []
     for cat, i in covers:
         c = next(c for c in cats if c['id']==cat)
         a = c['examples'][i]
         tiles.append(f'''<a class="mass-tile" href="library-physics/index.html#{c['id']}"><img src="library-physics/renders/{a['id']}.webp" alt="{escape(a['name'])}"><div><small>{escape(c['title'])}</small><strong>{escape(a['name'])}</strong><span>{a['mass']:.4g} kg</span></div></a>''')
-    return (HERE/'section.html').read_text().replace('{{tiles}}',''.join(tiles))
+    summary = (HERE/'section.html').read_text().replace('{{tiles}}',''.join(tiles))
+    return summary.replace('{{coverage}}', coverage) + friction_report(friction, cats)

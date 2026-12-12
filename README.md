@@ -1,5 +1,16 @@
 # 场景生成工作进展网页
 
+## 全库基础摩擦 · 2026-12-11
+
+[基础摩擦](https://chilazy01-blip.github.io/#library-friction-20261211)展示干木面估值的全库覆盖率与每类抽 2 件的仿真结果。63 件展示样例均未参加本轮抽检。网站使用 `content/library-physics/friction.json`，构建及部署无需访问实验目录。
+
+如需从原批次重新导入，在本站仓库根目录运行以下命令。导入过程核验总账摘要、资产编号、几何指纹、分类统计和抽检回执。替换批次时也需核对模板中的工况、异常说明、日期和样例范围。
+
+```bash
+python3 content/library-physics/import_friction.py ../scene_runs/friction_basic_library_20261211 ../scene_runs/full_library_mass_20261211/assets.jsonl
+./publish.sh --check
+```
+
 2026-12-04：本期汇报更新为资产物性赋予与四面体化，三页说明处理规模、合格成果、失败原因、已修问题与下次待办。原2026-10-27三页已归入历史，原锚点与素材保留。汇总JSON仅包含公开统计和证据SHA，不包含原始模型、服务器路径或资产数据包。
 
 

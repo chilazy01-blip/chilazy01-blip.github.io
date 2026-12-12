@@ -1,0 +1,274 @@
+{
+  "count": 37783,
+  "estimates": 17385,
+  "counts": {
+    "demo_default": 16570,
+    "pending": 20398,
+    "wood_family": 815
+  },
+  "sample": 42,
+  "sample_passed": 35,
+  "mass_ledger_sha256": "c5ca0fcedc95e8cdf519048acf4c3aa58e200857cf6a4f0642840cd5e86e4932",
+  "assignment_sha256": "ed2b4b3d34c77c3acfebd03ab7b4ed031370b84438f204b5cad522c82b99d9b3",
+  "pending": {
+    "软体或其他处理线索": 11145,
+    "常用姿态或硬底推滑工况未确定": 8469,
+    "轮、安装、吸附或专用接触部件线索": 619,
+    "外观含柔性表面，硬底假设未确定": 162,
+    "已复核，承重材质待辨别": 3
+  },
+  "presets": [
+    [
+      "演示预设",
+      "普通硬底",
+      "0.40 / 0.30",
+      16560
+    ],
+    [
+      "木–木同类参考",
+      "木质承重面",
+      "0.50 / 0.30",
+      815
+    ],
+    [
+      "演示预设",
+      "大理石板",
+      "0.40 / 0.25",
+      9
+    ],
+    [
+      "演示预设",
+      "软木砖",
+      "0.60 / 0.45",
+      1
+    ]
+  ],
+  "categories": {
+    "balcony-and-garden": {
+      "demo_default": 477,
+      "pending": 943,
+      "passed": 2,
+      "wood_family": 18
+    },
+    "bathroom-fixtures-and-accessories": {
+      "pending": 1417,
+      "demo_default": 360,
+      "passed": 2
+    },
+    "bedroom-living-furniture": {
+      "demo_default": 779,
+      "wood_family": 382,
+      "pending": 960,
+      "passed": 2
+    },
+    "climate-ventilation-and-water-heating": {
+      "demo_default": 713,
+      "pending": 709,
+      "passed": 2
+    },
+    "decor-and-soft-furnishings": {
+      "demo_default": 828,
+      "pending": 419,
+      "wood_family": 50,
+      "passed": 1,
+      "review": 1
+    },
+    "digital-and-office": {
+      "demo_default": 1516,
+      "pending": 501,
+      "wood_family": 17,
+      "passed": 2
+    },
+    "electrical-and-safety": {
+      "demo_default": 446,
+      "pending": 1230,
+      "review": 1,
+      "passed": 1
+    },
+    "kitchen-appliances-and-utensils": {
+      "pending": 1291,
+      "demo_default": 2401,
+      "wood_family": 28,
+      "passed": 2
+    },
+    "laundry-and-cleaning": {
+      "demo_default": 868,
+      "review": 1,
+      "pending": 1169,
+      "passed": 1
+    },
+    "storage-and-entry": {
+      "wood_family": 101,
+      "pending": 402,
+      "demo_default": 561,
+      "passed": 2
+    },
+    "bathroom-and-beauty-care": {
+      "pending": 664,
+      "demo_default": 1131,
+      "passed": 2
+    },
+    "bedroom-living-accessories": {
+      "pending": 982,
+      "wood_family": 114,
+      "demo_default": 570,
+      "passed": 2
+    },
+    "deep-cleaning-equipment": {
+      "pending": 1020,
+      "demo_default": 642,
+      "passed": 1,
+      "review": 1
+    },
+    "desk-and-computer-accessories": {
+      "demo_default": 959,
+      "pending": 789,
+      "passed": 2
+    },
+    "entryway-and-travel-items": {
+      "pending": 1475,
+      "wood_family": 30,
+      "passed": 2,
+      "demo_default": 40
+    },
+    "home-entertainment-items": {
+      "demo_default": 1050,
+      "pending": 688,
+      "wood_family": 18,
+      "passed": 2
+    },
+    "home-fitness-equipment": {
+      "pending": 1668,
+      "demo_default": 111,
+      "review": 1,
+      "passed": 1
+    },
+    "home-healthcare-and-accessibility": {
+      "demo_default": 211,
+      "passed": 1,
+      "pending": 1580,
+      "review": 1
+    },
+    "kitchen-storage-and-seasoning": {
+      "demo_default": 1937,
+      "pending": 205,
+      "review": 1,
+      "wood_family": 10,
+      "passed": 1
+    },
+    "pet-care-accessories": {
+      "pending": 1140,
+      "demo_default": 500,
+      "passed": 2,
+      "wood_family": 30
+    },
+    "seasonal-and-gift-items": {
+      "demo_default": 470,
+      "pending": 1146,
+      "wood_family": 17,
+      "passed": 2
+    }
+  },
+  "reviews": [
+    [
+      "decor-and-soft-furnishings",
+      "花架 1117",
+      "倾倒"
+    ],
+    [
+      "electrical-and-safety",
+      "灭火器 726",
+      "倾倒"
+    ],
+    [
+      "laundry-and-cleaning",
+      "干衣机 112",
+      "倾倒"
+    ],
+    [
+      "deep-cleaning-equipment",
+      "除味器 1411",
+      "倾倒"
+    ],
+    [
+      "home-fitness-equipment",
+      "壶铃 302",
+      "倾倒"
+    ],
+    [
+      "home-healthcare-and-accessibility",
+      "血糖仪 465",
+      "承重位置超出预期底区"
+    ],
+    [
+      "kitchen-storage-and-seasoning",
+      "咖啡研磨器 058",
+      "低坡位移 6.69 mm，超过 4 mm 限值"
+    ]
+  ],
+  "examples": {
+    "prompt_balcony-and-garden_020": "0.40 / 0.30 · 演示预设",
+    "prompt_balcony-and-garden_1043": "待评估 · 软体或其他处理线索",
+    "prompt_balcony-and-garden_1090": "0.40 / 0.30 · 演示预设",
+    "prompt_bathroom-fixtures-and-accessories_108": "待评估 · 常用姿态或硬底推滑工况未确定",
+    "prompt_bathroom-fixtures-and-accessories_1172": "待评估 · 软体或其他处理线索",
+    "prompt_bathroom-fixtures-and-accessories_1665": "0.40 / 0.30 · 演示预设",
+    "prompt_bedroom-living-furniture_001": "0.40 / 0.30 · 演示预设",
+    "prompt_bedroom-living-furniture_685": "0.40 / 0.30 · 演示预设",
+    "prompt_bedroom-living-furniture_1721": "待评估 · 软体或其他处理线索",
+    "prompt_climate-ventilation-and-water-heating_068": "0.40 / 0.30 · 演示预设",
+    "prompt_climate-ventilation-and-water-heating_422": "待评估 · 常用姿态或硬底推滑工况未确定",
+    "prompt_climate-ventilation-and-water-heating_615": "0.40 / 0.30 · 演示预设",
+    "prompt_decor-and-soft-furnishings_001": "0.40 / 0.30 · 演示预设",
+    "prompt_decor-and-soft-furnishings_721": "0.40 / 0.30 · 演示预设",
+    "prompt_decor-and-soft-furnishings_1230": "待评估 · 软体或其他处理线索",
+    "prompt_digital-and-office_099": "0.40 / 0.30 · 演示预设",
+    "prompt_digital-and-office_177": "0.40 / 0.30 · 演示预设",
+    "prompt_digital-and-office_969": "待评估 · 软体或其他处理线索",
+    "prompt_electrical-and-safety_029": "0.40 / 0.30 · 演示预设",
+    "prompt_electrical-and-safety_475": "待评估 · 常用姿态或硬底推滑工况未确定",
+    "prompt_electrical-and-safety_770": "待评估 · 软体或其他处理线索",
+    "prompt_kitchen-appliances-and-utensils_883": "0.40 / 0.30 · 演示预设",
+    "prompt_kitchen-appliances-and-utensils_1113": "0.40 / 0.30 · 演示预设",
+    "prompt_kitchen-appliances-and-utensils_2941": "0.40 / 0.30 · 演示预设",
+    "prompt_laundry-and-cleaning_063": "0.40 / 0.30 · 演示预设",
+    "prompt_laundry-and-cleaning_769": "0.40 / 0.30 · 演示预设",
+    "prompt_laundry-and-cleaning_1176": "0.40 / 0.30 · 演示预设",
+    "prompt_storage-and-entry_204": "待评估 · 软体或其他处理线索",
+    "prompt_storage-and-entry_497": "0.50 / 0.30 · 木–木同类参考",
+    "prompt_storage-and-entry_723": "0.40 / 0.30 · 演示预设",
+    "prompt_bathroom-and-beauty-care_057": "待评估 · 常用姿态或硬底推滑工况未确定",
+    "prompt_bathroom-and-beauty-care_251": "0.40 / 0.30 · 演示预设",
+    "prompt_bathroom-and-beauty-care_848": "0.40 / 0.30 · 演示预设",
+    "prompt_bedroom-living-accessories_370": "待评估 · 常用姿态或硬底推滑工况未确定",
+    "prompt_bedroom-living-accessories_489": "待评估 · 软体或其他处理线索",
+    "prompt_bedroom-living-accessories_1477": "待评估 · 轮、安装、吸附或专用接触部件线索",
+    "prompt_deep-cleaning-equipment_625": "待评估 · 软体或其他处理线索",
+    "prompt_deep-cleaning-equipment_901": "待评估 · 软体或其他处理线索",
+    "prompt_deep-cleaning-equipment_962": "待评估 · 软体或其他处理线索",
+    "prompt_desk-and-computer-accessories_344": "待评估 · 轮、安装、吸附或专用接触部件线索",
+    "prompt_desk-and-computer-accessories_469": "0.40 / 0.30 · 演示预设",
+    "prompt_desk-and-computer-accessories_770": "待评估 · 软体或其他处理线索",
+    "prompt_entryway-and-travel-items_015": "待评估 · 软体或其他处理线索",
+    "prompt_entryway-and-travel-items_589": "待评估 · 软体或其他处理线索",
+    "prompt_entryway-and-travel-items_1279": "待评估 · 外观含柔性表面，硬底假设未确定",
+    "prompt_home-entertainment-items_519": "0.40 / 0.30 · 演示预设",
+    "prompt_home-entertainment-items_969": "待评估 · 软体或其他处理线索",
+    "prompt_home-entertainment-items_1345": "0.40 / 0.30 · 演示预设",
+    "prompt_home-fitness-equipment_016": "待评估 · 软体或其他处理线索",
+    "prompt_home-fitness-equipment_241": "0.40 / 0.30 · 演示预设",
+    "prompt_home-fitness-equipment_950": "待评估 · 软体或其他处理线索",
+    "prompt_home-healthcare-and-accessibility_009": "0.40 / 0.30 · 演示预设",
+    "prompt_home-healthcare-and-accessibility_996": "待评估 · 软体或其他处理线索",
+    "prompt_home-healthcare-and-accessibility_1771": "待评估 · 软体或其他处理线索",
+    "prompt_kitchen-storage-and-seasoning_037": "待评估 · 轮、安装、吸附或专用接触部件线索",
+    "prompt_kitchen-storage-and-seasoning_1066": "0.40 / 0.30 · 演示预设",
+    "prompt_kitchen-storage-and-seasoning_1907": "0.40 / 0.30 · 演示预设",
+    "prompt_pet-care-accessories_096": "待评估 · 软体或其他处理线索",
+    "prompt_pet-care-accessories_495": "0.40 / 0.30 · 演示预设",
+    "prompt_pet-care-accessories_1641": "待评估 · 软体或其他处理线索",
+    "prompt_seasonal-and-gift-items_121": "待评估 · 软体或其他处理线索",
+    "prompt_seasonal-and-gift-items_442": "待评估 · 软体或其他处理线索",
+    "prompt_seasonal-and-gift-items_961": "待评估 · 软体或其他处理线索"
+  }
+}

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="共享资产库 37,783 件整件搬运物性进度，以及 21 类代表资产的具体参数。">
+  <meta name="description" content="共享资产库 37,783 件整件搬运物性、干木面摩擦赋值与按类抽检进度，以及 21 类代表资产的具体参数。">
   <meta name="theme-color" content="#173e3b">
-  <title>全库搬运物性 · 场景生成进展</title>
+  <title>全库搬运物性与基础摩擦 · 场景生成进展</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261204-asset-report">
   <link rel="stylesheet" href="soft-tetra/report.css?v=20261209b">
-  <link rel="stylesheet" href="library-physics/overview.css">
+  <link rel="stylesheet" href="library-physics/overview.css?v=20261212">
   <script src="app.js?v=20261028-references" defer></script>
 </head>
 <body>
@@ -22,14 +22,89 @@
 <div class="reading-progress" aria-hidden="true"><span></span></div>
 <main id="main">
 <div class="report-group" id="current-report" data-label="本期汇报" data-entry="library-mass-20261211" data-topic="">
-<header class="group-heading"><div class="group-context"><strong>本期汇报</strong><span>共享资产库与历次物性验证</span></div><nav class="group-pages" aria-label="本期汇报页内导航"><a href="#library-mass-20261211" data-page-link>全库物性 · 12/11</a><a href="#soft-tetra-20261209" data-page-link>软体四面体化 · 12/09</a><a href="#asset-library-one-fifth" data-page-link>五分之一批次</a><a href="#asset-physics-20261204" data-page-link>处理规模与成果</a><a href="#asset-physics-failures" data-page-link>未完成原因</a><a href="#asset-physics-repairs" data-page-link>修复记录与待办</a></nav></header>
+<header class="group-heading"><div class="group-context"><strong>本期汇报</strong><span>共享资产库与历次物性验证</span></div><nav class="group-pages" aria-label="本期汇报页内导航"><a href="#library-mass-20261211" data-page-link>全库物性 · 12/11</a><a href="#library-friction-20261211" data-page-link>基础摩擦 · 12/11</a><a href="#soft-tetra-20261209" data-page-link>软体四面体化 · 12/09</a><a href="#asset-library-one-fifth" data-page-link>五分之一批次</a><a href="#asset-physics-20261204" data-page-link>处理规模与成果</a><a href="#asset-physics-failures" data-page-link>未完成原因</a><a href="#asset-physics-repairs" data-page-link>修复记录与待办</a></nav></header>
 <section id="library-mass-20261211" class="report-section route-section mass-report" data-label="全库物性 · 12/11" aria-labelledby="library-mass-title">
 <div class="eyebrow">本期汇报 · 2026 年 12 月 11 日</div><h1 id="library-mass-title" class="workspace-title">共享资产库的整件搬运物性已补齐</h1>
 <p class="route-intro">21 个大类的每件资产都有质量、质心和质心处完整惯量矩阵。本轮按实际 GLB 文件逐件对账，缺项及数值验收失败均为 0 件。</p>
-<div class="mass-counts"><div><strong>37,783</strong><span>已赋值资产</span></div><div><strong>32,110</strong><span>本轮补齐</span></div><div><strong>5,673</strong><span>沿用已有物性</span></div></div>
+<div class="mass-counts"><div><strong>37,783</strong><span>整件物性已补齐</span></div><div><strong>32,110</strong><span>本轮补齐</span></div><div><strong>5,673</strong><span>沿用已有物性</span></div></div>
+<a class="friction-link" href="#library-friction-20261211">干木面基础摩擦已覆盖 46.0% · 查看估值依据和按类抽检结果 →</a>
 <h2>质量数值从哪里来？</h2><p>7,723 件依据几何与构造估算，601 件采用同类或简化工况，29,459 件采用指定的搬运质量。指定质量的资产仍按各自几何计算质心与惯量。数值检查已通过，整库覆盖率反映赋值进度，实际重量与内部配重仍待实物标定。</p>
 <div class="mass-examples"><h2>各大类的代表资产</h2><a class="mass-open" href="library-physics/index.html">浏览 21 类 · 63 件样例 →</a></div><div class="mass-tiles"><a class="mass-tile" href="library-physics/index.html#bedroom-living-furniture"><img src="library-physics/renders/prompt_bedroom-living-furniture_001.webp" alt="平台床"><div><small>卧室与起居家具</small><strong>平台床</strong><span>98.45 kg</span></div></a><a class="mass-tile" href="library-physics/index.html#home-fitness-equipment"><img src="library-physics/renders/prompt_home-fitness-equipment_241.webp" alt="铸铁壶铃"><div><small>家庭健身</small><strong>铸铁壶铃</strong><span>15.35 kg</span></div></a><a class="mass-tile" href="library-physics/index.html#deep-cleaning-equipment"><img src="library-physics/renders/prompt_deep-cleaning-equipment_962.webp" alt="清洁海绵"><div><small>深度清洁设备</small><strong>清洁海绵</strong><span>0.01795 kg</span></div></a></div>
 <h2>四面体化进展</h2><p>本轮集中补齐整件物性，新增四面体化作业为 0。全库登记了 1,539 件体积软体候选和 10,085 件其他处理或辨识待评估资产，其余 26,159 件按常规刚体搬运。</p><p>此前的三个完整大类中，247 件体积候选交付了 24 份网格，其中 1 份通过原部件保真验收，23 份通过工程填充模型验收。具体取样可查看深度清洁设备中的 901 号清洁垫。</p><a href="library-physics/index.html#deep-cleaning-equipment">查看清洁垫与海绵 →</a><p><a class="mass-open" href="models/index.html?model=sponge-962">播放清洁海绵的压板压缩与回弹实验 →</a></p>
+</section>
+<section id="library-friction-20261211" class="report-section route-section friction" data-label="基础摩擦 · 12/11" aria-labelledby="friction-title">
+<div class="eyebrow">共享资产库 · 2026 年 12 月 11 日</div>
+<h1 id="friction-title" class="workspace-title">干木面基础摩擦已覆盖 46.0% 的资产</h1>
+<p class="route-intro">21 类共 37,783 件均已登记状态。估值适用于室内干木平面上正常放置、低速推滑的仿真。实物标定为 0 件，湿面、滚动、吸附和抓取需另行评估。</p>
+<div class="friction-grid">
+<div>
+<h2>已赋值 <span>17,385 件</span></h2>
+<progress value="17385" max="37783" aria-label="全库摩擦赋值覆盖率">46.0%</progress>
+<p>木–木同类参考 815 件，演示预设 16,570 件。</p>
+<table aria-label="干木面工程估值"><thead><tr><th scope="col">承重面或类型</th><th scope="col">静摩擦 / 动摩擦</th><th scope="col">件数</th></tr></thead>
+<tbody><tr><th scope="row">普通硬底<small>演示预设</small></th><td>0.40 / 0.30</td><td>16,560</td></tr><tr><th scope="row">木质承重面<small>木–木同类参考</small></th><td>0.50 / 0.30</td><td>815</td></tr><tr><th scope="row">大理石板<small>演示预设</small></th><td>0.40 / 0.25</td><td>9</td></tr><tr><th scope="row">软木砖<small>演示预设</small></th><td>0.60 / 0.45</td><td>1</td></tr></tbody></table>
+</div>
+<div>
+<h2>待评估 <span>20,398 件</span></h2>
+<progress value="20398" max="37783" aria-label="全库摩擦待评估占比"></progress>
+<table aria-label="待评估原因"><thead><tr><th scope="col">暂缓赋值的原因</th><th scope="col">件数</th></tr></thead>
+<tbody><tr><th scope="row">软体或其他处理线索</th><td>11,145</td></tr><tr><th scope="row">常用姿态或硬底推滑工况未确定</th><td>8,469</td></tr><tr><th scope="row">轮、安装、吸附或专用接触部件线索</th><td>619</td></tr><tr><th scope="row">外观含柔性表面，硬底假设未确定</th><td>162</td></tr><tr><th scope="row">已复核，承重材质待辨别</th><td>3</td></tr></tbody></table>
+</div>
+</div>
+<h2>按类抽检，42 件中有 35 件通过全部三项仿真</h2>
+<p>每类从已赋值资产中抽取 2 件，优先覆盖不同估值依据。检查低坡保持、高坡滑动和水平拖动。抽检结果只描述这批样本，不能据此推算全库通过率。</p>
+<p class="friction-alert"><strong>7 件演示前需复核</strong>。5 件发生倾倒，血糖仪 465 的承重位置超出预期底区，咖啡研磨器 058 的低坡位移超限。这些资产保留基础估值，计入赋值覆盖率。</p>
+<details id="friction-reviews"><summary>查看抽检条件与 7 件复核清单</summary>
+<p>固定随机种子，排除前轮试样。静、动摩擦分别测试。低坡位移须小于 4 mm，高坡位移须超过 20 mm，平拖检查速度及拖力、接触力的比值。各项同时核对承重位置、系数读回和姿态。</p>
+<table aria-label="演示前需复核的资产"><thead><tr><th scope="col">大类</th><th scope="col">资产及编号</th><th scope="col">主要异常</th></tr></thead><tbody><tr><th scope="row">装饰与软装</th><td>花架 1117</td><td>倾倒</td></tr><tr><th scope="row">电气与安全</th><td>灭火器 726</td><td>倾倒</td></tr><tr><th scope="row">洗衣与清洁</th><td>干衣机 112</td><td>倾倒</td></tr><tr><th scope="row">深度清洁设备</th><td>除味器 1411</td><td>倾倒</td></tr><tr><th scope="row">家庭健身</th><td>壶铃 302</td><td>倾倒</td></tr><tr><th scope="row">家庭健康与无障碍</th><td>血糖仪 465</td><td>承重位置超出预期底区</td></tr><tr><th scope="row">厨房收纳与调味</th><td>咖啡研磨器 058</td><td>低坡位移 6.69 mm，超过 4 mm 限值</td></tr></tbody></table>
+</details>
+<details id="friction-categories"><summary>对比 21 类的赋值覆盖率与抽检结果</summary>
+<p>按覆盖率从高到低排列。点击大类可查看该类的 3 件展示样例。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="分大类摩擦统计">
+<table><thead><tr><th scope="col">大类</th><th scope="col">已赋值 / 总数</th><th scope="col">覆盖率</th><th scope="col">木–木参考</th><th scope="col">演示预设</th><th scope="col">待评估</th><th scope="col">抽检通过</th></tr></thead><tbody><tr><th scope="row"><a href="library-physics/index.html#kitchen-storage-and-seasoning">厨房收纳与调味</a></th>
+<td>1,947 / 2,152</td><td><strong>90.5%</strong></td><td>10</td>
+<td>1,937</td><td>205</td><td>1 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#digital-and-office">数码与办公</a></th>
+<td>1,533 / 2,034</td><td><strong>75.4%</strong></td><td>17</td>
+<td>1,516</td><td>501</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#decor-and-soft-furnishings">装饰与软装</a></th>
+<td>878 / 1,297</td><td><strong>67.7%</strong></td><td>50</td>
+<td>828</td><td>419</td><td>1 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#kitchen-appliances-and-utensils">厨房电器与用具</a></th>
+<td>2,429 / 3,720</td><td><strong>65.3%</strong></td><td>28</td>
+<td>2,401</td><td>1,291</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#bathroom-and-beauty-care">浴室与美容护理</a></th>
+<td>1,131 / 1,795</td><td><strong>63.0%</strong></td><td>0</td>
+<td>1,131</td><td>664</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#storage-and-entry">收纳与玄关</a></th>
+<td>662 / 1,064</td><td><strong>62.2%</strong></td><td>101</td>
+<td>561</td><td>402</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#home-entertainment-items">家庭娱乐</a></th>
+<td>1,068 / 1,756</td><td><strong>60.8%</strong></td><td>18</td>
+<td>1,050</td><td>688</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#desk-and-computer-accessories">书桌与电脑配件</a></th>
+<td>959 / 1,748</td><td><strong>54.9%</strong></td><td>0</td>
+<td>959</td><td>789</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#bedroom-living-furniture">卧室与起居家具</a></th>
+<td>1,161 / 2,121</td><td><strong>54.7%</strong></td><td>382</td>
+<td>779</td><td>960</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#climate-ventilation-and-water-heating">温控通风与热水设备</a></th>
+<td>713 / 1,422</td><td><strong>50.1%</strong></td><td>0</td>
+<td>713</td><td>709</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#laundry-and-cleaning">洗衣与清洁</a></th>
+<td>868 / 2,037</td><td><strong>42.6%</strong></td><td>0</td>
+<td>868</td><td>1,169</td><td>1 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#bedroom-living-accessories">卧室与起居配件</a></th>
+<td>684 / 1,666</td><td><strong>41.1%</strong></td><td>114</td>
+<td>570</td><td>982</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#deep-cleaning-equipment">深度清洁设备</a></th>
+<td>642 / 1,662</td><td><strong>38.6%</strong></td><td>0</td>
+<td>642</td><td>1,020</td><td>1 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#balcony-and-garden">阳台与花园</a></th>
+<td>495 / 1,438</td><td><strong>34.4%</strong></td><td>18</td>
+<td>477</td><td>943</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#pet-care-accessories">宠物用品</a></th>
+<td>530 / 1,670</td><td><strong>31.7%</strong></td><td>30</td>
+<td>500</td><td>1,140</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#seasonal-and-gift-items">节庆与礼品</a></th>
+<td>487 / 1,633</td><td><strong>29.8%</strong></td><td>17</td>
+<td>470</td><td>1,146</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#electrical-and-safety">电气与安全</a></th>
+<td>446 / 1,676</td><td><strong>26.6%</strong></td><td>0</td>
+<td>446</td><td>1,230</td><td>1 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#bathroom-fixtures-and-accessories">卫浴设施与配件</a></th>
+<td>360 / 1,777</td><td><strong>20.3%</strong></td><td>0</td>
+<td>360</td><td>1,417</td><td>2 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#home-healthcare-and-accessibility">家庭健康与无障碍</a></th>
+<td>211 / 1,791</td><td><strong>11.8%</strong></td><td>0</td>
+<td>211</td><td>1,580</td><td>1 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#home-fitness-equipment">家庭健身</a></th>
+<td>111 / 1,779</td><td><strong>6.2%</strong></td><td>0</td>
+<td>111</td><td>1,668</td><td>1 / 2</td></tr><tr><th scope="row"><a href="library-physics/index.html#entryway-and-travel-items">玄关与旅行用品</a></th>
+<td>70 / 1,545</td><td><strong>4.5%</strong></td><td>30</td>
+<td>40</td><td>1,475</td><td>2 / 2</td></tr></tbody></table>
+</div></details>
 </section>
 
 <section id="soft-tetra-20261209" class="report-section route-section asset-report" aria-labelledby="soft-tetra-title" data-label="软体四面体化">
@@ -574,7 +649,7 @@
 </div>
   <nav class="reading-controls" aria-label="当前栏目翻页" hidden><button type="button" id="reading-prev">← 上一页</button><span id="reading-position" aria-live="polite"></span><button type="button" id="reading-next">下一页 →</button></nav>
 </main>
-<footer class="site-footer"><div><strong>场景生成工作进展</strong><p>本期资产进展：2026-12-04<br>全身任务历史进展：2026-10-27<br>GRAIL参考核对：2026-10-27 · RoboSimStudio讨论：2026-10-28<br>历史记录按原日期归档</p></div><p>自有场景生成 → 全身任务 → 训练数据 → 隔离评测</p><a href="#library-mass-20261211">回到本期汇报 ↑</a></footer>
+<footer class="site-footer"><div><strong>场景生成工作进展</strong><p>本期资产进展：2026-12-11<br>全身任务历史进展：2026-10-27<br>GRAIL参考核对：2026-10-27 · RoboSimStudio讨论：2026-10-28<br>历史记录按原日期归档</p></div><p>自有场景生成 → 全身任务 → 训练数据 → 隔离评测</p><a href="#library-mass-20261211">回到本期汇报 ↑</a></footer>
 <div class="presentation-bar" hidden><button type="button" id="prev-section" aria-label="当前栏目上一页">← 上一页</button><span id="presentation-position" aria-live="polite"></span><button type="button" id="next-section" aria-label="当前栏目下一页">下一页 →</button><button type="button" id="exit-presentation">退出 <kbd>Esc</kbd></button></div>
 <div id="announcer" class="sr-only" aria-live="polite"></div>
 </body>
