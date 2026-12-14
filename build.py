@@ -152,6 +152,9 @@ def generate():
     template = (HERE/'content/page.html').read_text()
     replacements = {'metrics': metrics,'stages': stages,'papers': papers,'comparisons': comparisons,'plans': plans,'evidence': evidence_items,'frames': frames,'evidence_count':str(len(DATA['evidence']))}
     runpy.run_path(str(HERE/'content/model-demos/registry.py'))['build']()
+    round4 = HERE/'content/round4'
+    replacements['round4_report'] = (round4/'section.html').read_text()
+    shutil.copytree(round4/'media', OUT/'round4', dirs_exist_ok=True)
     library = HERE/'content/library-physics'
     replacements['library_mass_report'] = runpy.run_path(str(library/'render.py'))['build'](OUT)
     shutil.copy2(library/'overview.css', OUT/'library-physics/overview.css')

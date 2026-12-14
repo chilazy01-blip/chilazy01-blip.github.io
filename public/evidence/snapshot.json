@@ -1081,35 +1081,23 @@
     {
       "id": "current-report",
       "label": "本期汇报",
-      "entry": "library-mass-20261211",
+      "entry": "assets-20261213",
       "pages": [
         [
-          "library-mass-20261211",
-          "全库物性 · 12/11"
+          "assets-20261213",
+          "两库概览"
         ],
         [
-          "library-friction-20261211",
-          "基础摩擦 · 12/11"
+          "contact-20261213",
+          "摩擦与抽检"
         ],
         [
-          "soft-tetra-20261209",
-          "软体四面体化 · 12/09"
+          "whole-20261213",
+          "整件软体"
         ],
         [
-          "asset-library-one-fifth",
-          "五分之一批次"
-        ],
-        [
-          "asset-physics-20261204",
-          "处理规模与成果"
-        ],
-        [
-          "asset-physics-failures",
-          "未完成原因"
-        ],
-        [
-          "asset-physics-repairs",
-          "修复记录与待办"
+          "tests-20261213",
+          "回弹与阻尼"
         ]
       ]
     },
@@ -1183,6 +1171,34 @@
         [
           "history",
           "归档目录"
+        ],
+        [
+          "library-mass-20261211",
+          "全库物性 · 12/11"
+        ],
+        [
+          "library-friction-20261211",
+          "基础摩擦 · 12/11"
+        ],
+        [
+          "soft-tetra-20261209",
+          "软体四面体化 · 12/09"
+        ],
+        [
+          "asset-library-one-fifth",
+          "五分之一批次"
+        ],
+        [
+          "asset-physics-20261204",
+          "处理规模与成果"
+        ],
+        [
+          "asset-physics-failures",
+          "未完成原因"
+        ],
+        [
+          "asset-physics-repairs",
+          "修复记录与待办"
         ],
         [
           "weekly-20261027",

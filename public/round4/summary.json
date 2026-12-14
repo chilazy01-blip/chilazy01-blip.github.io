@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-13",
+  "home": {
+    "items": 37783,
+    "mass": 37783,
+    "main_obj": 37189,
+    "within_face_target": 36942,
+    "friction": 18759,
+    "prior_friction": 17385,
+    "spot": 88,
+    "passed": 77
+  },
+  "logistics": {
+    "time": "2026-12-13T18:45:25+08:00",
+    "items": 12579,
+    "planned": 22556,
+    "mass": 5356,
+    "friction": 916,
+    "spot": 11,
+    "passed": 11
+  },
+  "whole_soft": {
+    "items": 129,
+    "prior": 149,
+    "total": 278,
+    "registered_types": {
+      "cleaning sponge": 7,
+      "bed pillow": 23,
+      "backrest cushion": 9,
+      "mattress": 33,
+      "yoga block": 11,
+      "floor cushion": 14,
+      "lumbar support cushion": 15,
+      "reading wedge cushion": 15,
+      "keyboard wrist rest": 2
+    },
+    "scopes": {
+      "单壳试制": 17,
+      "双壳等效试制": 25,
+      "凹形双壳试制": 87
+    },
+    "retried": 7,
+    "tetrahedra": 3134004,
+    "max_cells": 29242,
+    "max_faces": 14722,
+    "min_quality": 0.017179332874884188,
+    "max_distance_mm": 4.260345469768327,
+    "max_volume_error": 0.0006269068723008253,
+    "max_inertia_error": 0.0009944489770689882,
+    "max_com_error": 2.174150879017031e-05,
+    "midpoints_changed": 5550,
+    "midpoints": 4561219,
+    "max_depth_mm": 1.3261876107413777,
+    "spot": 18
+  },
+  "release_energy_percent": [
+    100.0,
+    45.8,
+    25.4,
+    8.0
+  ],
+  "drop": {
+    "sample": 32,
+    "passed": 31
+  },
+  "sha256": {
+    "shared_mesh_audit_20261212/分大类汇总.csv": "4b1024ebc7bf09e4a4528ea030c3dc5ffb87ff1f709cedeae0369a79179b7f34",
+    "friction_round3_20261213/summary.json": "c5f34304880ea2b1c8dc82aca08661a9b5f52e5ed753ede26ae45bbea35dbc5b",
+    "full_library_mass_20261211/assets.jsonl": "c5ca0fcedc95e8cdf519048acf4c3aa58e200857cf6a4f0642840cd5e86e4932",
+    "friction_round3_20261213/全库摩擦赋予.csv": "e3a9b11cc73b3ac43a87010ea9bb6bc22acbbdd005aae95fcc2ee80fbe60c4f3",
+    "friction_round3_20261213/历次核验明细.csv": "13c22beb69126b994504d9764106d0528333536b63f87e91ad58ddec6d92fd3c",
+    "friction_round3_20261213/净水器复核.csv": "b77a462b64310cca9096f5fb9f6893bdd4535f0554079bd74a19fc526ae7cfb0",
+    "logistics_round3_20261213/inventory.json": "1597f82f804442ac85d055cd504b835c99aa5d61bf2dc7ab6c6a2ea55f6cb8c8",
+    "logistics_round3_20261213/物流物性合并表.csv": "13679495c736e056d9d507c34de0fb55d25188a4390a143012b51d96ab601d22",
+    "logistics_round3_20261213/物流摩擦合并表.csv": "f433eb8c2609f0aee64a4383cb6b9636fe201a4bdb7a5cb6280329d697eda8d8",
+    "whole_soft_round4_20261213/SUMMARY.json": "8dd2a64ddb7cc8b7c0cc49a32fe0dca1cb5274f85250b9944456f5d69b7c9d07",
+    "whole_soft_round4_20261213/home_meshes.json": "3dea399b2bf8856bc16c95c96a712519aaeba42c4a0faac315a63719290095b7",
+    "whole_soft_round4_20261213/local_checks.json": "c3443cdf95d63a66fe0622b4868cac9b7c54a924bdac401c49f06f835a0788d2",
+    "whole_soft_round4_20261213/spot.json": "d34e4c258e979318b038506defa39a75e4c9d03142ba44e302d928ded291d496",
+    "whole_soft_review_20261213/分类汇总.csv": "f95d23b99f01bbfd4a602b648c1a98b39b737364a3ed92438c66dfd7cb117336",
+    "restitution_round2_20261213/分件汇总.csv": "10d1d8757c4f0efa7c907e87e4dd221c5592740b6cec8a0f44b65e79bd852cd0",
+    "damping_pilot_20261213/阻尼试算.csv": "67118599373a62d5b3e1cb34764c7ba94882bf58c9c0f759cda9a087a271040a",
+    "damping_pilot_20261213/ACCEPTANCE.json": "47ae45d582c54b0723275d366f82131e567aa53a5c35b56f8703ac893c848137"
+  }
+}

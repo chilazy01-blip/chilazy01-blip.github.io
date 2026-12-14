@@ -1,0 +1,92 @@
+<section id="assets-20261213" class="report-section route-section r4" aria-labelledby="r4-title" data-label="两库概览">
+<div class="eyebrow">共享资产库 · 2026 年 12 月 13 日</div>
+<h1 class="workspace-title" id="r4-title">家居与物流两库已核对 50,362 件资产</h1>
+<p class="route-intro">家居库已补齐整件搬运物性。物流库按交付批次接收减面模型，优先给可搬运的箱体、托盘和组合件估值。</p>
+<div class="r4-strip">
+<div><strong>43,139</strong>件有整件搬运估值<small>质量、质心与质心处惯量</small></div>
+<a href="#contact-20261213"><strong>19,675</strong>件有基础摩擦值 ↗<small>室内干木面低速推滑</small></a>
+<a href="#whole-20261213"><strong>278</strong>件有整件软体网格 ↗<small>按家居资产编号去重</small></a>
+</div>
+<div class="r4-grid">
+<article><div class="r4-top"><div><h2>家居库</h2><b>21 个大类 · 37,783 件</b></div><img src="round4/pillow-full.webp" alt="家居库中的长抱枕模型"></div>
+<div class="r4-meter"><span>主减面模型已交付</span><strong>37,189　98.43%</strong><progress aria-label="家居主模型交付率" max="37783" value="37189"></progress></div>
+<div class="r4-meter"><span>整件物性已估值</span><strong>37,783　100%</strong><progress aria-label="家居整件物性覆盖率" max="37783" value="37783"></progress></div>
+<p>12 月 12 日核对减面结果，36,942 件达到面数目标。另有 594 件缺主文件，247 件超目标。原始模型可用于估值，因此物性覆盖数高于减面交付数。</p>
+<a href="library-physics/index.html">浏览 21 类、63 件代表资产的参数与模型 →</a>
+</article>
+<article><div class="r4-top"><div><h2>物流库</h2><b>计划 22,556 件 · 已接收 12,579 件</b></div><img src="round4/pallet.webp" alt="物流库中的 358 号空托盘"></div>
+<div class="r4-meter"><span>三档模型路径齐备</span><strong>12,579　55.77%</strong><progress aria-label="物流计划接收率" max="22556" value="12579"></progress></div>
+<div class="r4-meter"><span>已接收中有物性估值</span><strong>5,356　42.58%</strong><progress aria-label="物流已接收资产的整件物性覆盖率" max="12579" value="5356"></progress></div>
+<p>截至 12 月 13 日 18:45，已接收件均完成 5% 主档几何计算。另有 6,821 件列为固定场景候选，402 件待辨识，暂不指定搬运质量。</p>
+<a href="#r4-scenarios">查看空载、锁轮和组合搬运的取值依据 ↓</a>
+</article>
+</div>
+<details id="r4-scenarios"><summary>统计口径与搬运示例</summary>
+<p>50,362 件包括家居原库和物流已接收批次。各项按同一资产的不同属性统计，存在重叠。物流的 3%、5%、10% 三档均核对交付路径，几何计算针对 5% 主档。</p>
+<div class="r4-grid"><div><h3>家居估值来源</h3><p>7,723 件参考几何与构造，601 件沿用同类或简化工况，29,459 件采用指定搬运质量。每件都按自身几何计算质心与惯量。</p></div>
+<div><img class="r4-bin" src="round4/bin.webp" alt="空置周转箱 002"><h3>物流工况</h3><p>1,571 件按整件搬运，1,263 件锁轮或关节，1,009 件锁定组合，1,513 件按未安装整架估值。图中空托盘按最长边 1.2 m、质量 20 kg 演示。002 号空箱按面密度估算为 3.21 kg。加装货物后需重算质量分布。</p></div></div></details>
+<div class="r4-note"><strong>交付原则</strong>　逐件核对几何和参数，物性给出有依据的初值，按类抽查仿真表现。实际载荷和目标引擎的参数由使用方校准。</div>
+</section>
+
+<section id="contact-20261213" class="report-section route-section r4" aria-labelledby="r4-contact" data-label="摩擦与抽检">
+<div class="eyebrow">接触物性 · 室内干木面</div>
+<h1 class="workspace-title" id="r4-contact">近半家居资产已有摩擦初值，物流库先处理空载搬运</h1>
+<p class="route-intro">按正常放置、低速推滑工况估算静摩擦和动摩擦系数。新增赋值的大类各抽 2 件，依次检查低坡保持、高坡滑动与水平拖动。</p>
+<div class="r4-grid">
+<article><h2>家居库 <em>18,759 / 37,783</em></h2>
+<div class="r4-meter"><span>比上次汇报增加 1,374 件</span><strong>49.65%</strong><progress aria-label="家居摩擦覆盖率" value="18759" max="37783"></progress></div>
+<p>首轮覆盖 17,385 件，随后两批增加 820 件和 554 件。累计按类抽检 <strong>77 / 88</strong> 件通过全部三项，定向复核单列。</p></article>
+<article><h2>物流库 <em>916 / 12,579</em></h2>
+<div class="r4-meter"><span>按已接收资产计算</span><strong>7.28%</strong><progress aria-label="物流摩擦覆盖率" value="916" max="12579"></progress></div>
+<p>先评估空置周转箱、托盘等底面承重的物体，排除滚动、固定安装和支撑不足的工况。累计按类抽检 <strong>11 / 11</strong> 件通过。</p></article>
+</div>
+<h2>净水器为什么会先倾倒？</h2>
+<div class="r4-compare">
+<div><p>两件样本在低坡倾倒，随后补查同类 10 件。合计 12 件中仅 2 件通过。图中两件的静、动摩擦系数都取 0.40 和 0.30，支撑范围和质心高度却不同。</p>
+<p>1286 号的估算倾倒角低于测试坡度 18.8°，低坡时就已翻倒。遇到这种情况，应先检查底座与质心。</p></div>
+<figure><img src="round4/1216.webp" alt="1216 号净水器带宽底缘"><figcaption>1216 号 · 通过<b>倾倒角约 25.31°</b></figcaption></figure>
+<figure><img src="round4/1286.webp" alt="1286 号净水器的底部轮廓"><figcaption>1286 号 · 需复核<b>倾倒角约 13.78°</b></figcaption></figure>
+</div>
+<details><summary>查看参数依据与抽检范围</summary><p>家居库 853 件有木质承重面依据，木对木参考值为 0.50 / 0.30。17,906 件采用演示预设，普通硬底常用 0.40 / 0.30。表中顺序为静摩擦 / 动摩擦。湿面、轮式滚动及夹爪抓取需要单独定参。</p>
+<p>三轮按类抽检分别通过 35/42、23/26、19/20 件。另查 10 件净水器，2 件通过。合计 19 件标记为演示前复核，保留原估值。倾倒角按离底 0.05 mm 带内的支撑范围估算。抽检结果仅描述所选样本。</p></details>
+</section>
+
+<section id="whole-20261213" class="report-section route-section r4" aria-labelledby="r4-whole" data-label="整件软体">
+<div class="eyebrow">体积变形 · 整件工程网格</div>
+<h1 class="workspace-title" id="r4-whole">278 件独立软体已有四面体网格</h1>
+<p class="route-intro">只处理海绵、枕头等整件可形变的资产。枕套随填充体共同变形。独立布料、刚柔组合和需要拆分的部件不计入交付量。</p>
+<div class="r4-switch"><h2>查看网格内部</h2><label><input type="checkbox" checked id="r4-cut"> 显示剖面</label></div>
+<div class="r4-models">
+<figure><img class="cut" src="round4/sponge.webp" alt="海绵网格剖视"><img class="full" src="round4/sponge-full.webp" alt="海绵完整表面"><figcaption>清洁海绵 961<b>26,401 个四面体 · 约 27 g</b></figcaption></figure>
+<figure><img class="cut" src="round4/pillow.webp" alt="抱枕网格剖视"><img class="full" src="round4/pillow-full.webp" alt="抱枕完整表面"><figcaption>长抱枕 1682<b>21,900 个四面体 · 约 539 g</b></figcaption></figure>
+<figure><img class="cut" src="round4/block.webp" alt="瑜伽砖网格剖视"><img class="full" src="round4/block-full.webp" alt="瑜伽砖完整表面"><figcaption>瑜伽砖 1254<b>23,045 个四面体 · 约 215 g</b></figcaption></figure>
+</div>
+<p class="r4-small">绿色为外表面，橙色为移除部分单元后露出的内部三角面。三例均由交付网格绘制，质量按当前尺度和有效密度估算。</p>
+<div class="r4-grid"><div><h2>哪些资产能整件制网？</h2><p>此前保留早期 20 件和前三轮 129 件。这次核查另 617 件，新增 129 件通过验收。其余 364 件待处理薄壳、孔洞等边界问题，93 件暂缓，31 件排除。</p></div>
+<div><h2>验收检查了什么？</h2><p>逐份检查单元体积、形状质量、轮廓和配套物性。本批 9 个子类各抽 2 件进行小变形压缩，18 件均通过静力平衡和能量一致性检查。</p></div></div>
+<details><summary>单元规模、填充假设与使用限制</summary><p>本轮 17 件为单壳，112 件按紧贴双壳的外形等效填充。保留凹陷与实际孔洞。7 件首次简化时局部区间发生变化，扩大保护区域后复算通过。总计 3,134,004 个四面体，单件最多 29,242 个，最低 mean ratio 为 0.01718。</p>
+<p>单件上限为 30,000 个四面体，具体精度由外形和使用需求决定。7 件登记为床垫的模型按小坐垫演示，4 件硅胶清洁块暂按实心构造估值。试用前应核对实际尺寸、材质和空腔。</p></details>
+</section>
+
+<section id="tests-20261213" class="report-section route-section r4" aria-labelledby="r4-tests" data-label="回弹与阻尼">
+<div class="eyebrow">仿真抽检 · 刚体跌落与软体卸载</div>
+<h1 class="workspace-title" id="r4-tests">碰撞计算的步长和软体阻尼如何影响结果？</h1>
+<p class="route-intro">用两组对照试验检查仿真设置。回弹系数和阻尼仍为试验参数，尚未作为实测值或全库默认值交付。</p>
+<div class="r4-grid">
+<article><h2>刚体从 20 cm 落下</h2><p>砧板、棋盘、文件盘和茶叶盒各 8 件，在干木面上测试 0.20 和 0.40 两档回弹目标。改变触地时刻，检查结果是否稳定。</p>
+<div class="r4-row"><span>固定步长 0.50 ms，4 种起步时刻</span><strong>0 / 32</strong></div>
+<div class="r4-row"><span>触地附近 0.025 ms，7 种起步时刻</span><strong>31 / 32</strong></div>
+<p>将触地附近的一个时间步拆为 20 个小步后，31 件在两档设置下都通过。棋盘 1329 仍需检查首次离面过程。</p>
+<small>每件须在两档目标、全部起步时刻下通过。标准块单列。</small></article>
+<article><h2>瑜伽砖受压后卸载</h2><p>19 件样本、四档阻尼、两种时间分辨率，共 152 次计算。下图显示三个主模态周期后剩余机械能的中位数。</p>
+<div class="r4-bars" aria-label="不同刚度比例系数下的剩余机械能">
+<div><span>0 μs</span><i style="--bar:100%"></i><b>100%</b></div>
+<div><span>85 μs</span><i style="--bar:45.8%"></i><b>45.8%</b></div>
+<div><span>170 μs</span><i style="--bar:25.4%"></i><b>25.4%</b></div>
+<div><span>340 μs</span><i style="--bar:8%"></i><b>8.0%</b></div>
+</div>
+<p>阻尼越大，振动能量消散越快。横条左侧是刚度比例系数 β，实际衰减还取决于形状、材料和支撑条件。</p></article>
+</div>
+<div class="r4-note"><strong>下一步</strong>　继续接收物流增量，优先处理家居缺失的减面模型和软体薄壳，按目标平台反馈调整网格精度与材料初值。</div>
+<div class="r4-links"><a href="models/index.html?model=sponge-962">回看海绵 962 压缩与释放实验 →</a><a href="round4/summary.json" download>下载本期统计与证据指纹</a></div>
+</section>

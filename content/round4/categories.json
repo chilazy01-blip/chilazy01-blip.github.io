@@ -1,0 +1,128 @@
+{
+  "balcony-and-garden": {
+    "total": 1438,
+    "pending": 943,
+    "tested": 2,
+    "passed": 2
+  },
+  "bathroom-fixtures-and-accessories": {
+    "total": 1777,
+    "pending": 1126,
+    "tested": 6,
+    "passed": 6
+  },
+  "bedroom-living-furniture": {
+    "total": 2121,
+    "pending": 919,
+    "tested": 4,
+    "passed": 4
+  },
+  "climate-ventilation-and-water-heating": {
+    "total": 1422,
+    "pending": 616,
+    "tested": 6,
+    "passed": 4
+  },
+  "decor-and-soft-furnishings": {
+    "total": 1297,
+    "pending": 340,
+    "tested": 4,
+    "passed": 3
+  },
+  "digital-and-office": {
+    "total": 2034,
+    "pending": 391,
+    "tested": 6,
+    "passed": 5
+  },
+  "electrical-and-safety": {
+    "total": 1676,
+    "pending": 1133,
+    "tested": 4,
+    "passed": 3
+  },
+  "kitchen-appliances-and-utensils": {
+    "total": 3720,
+    "pending": 1019,
+    "tested": 6,
+    "passed": 6
+  },
+  "laundry-and-cleaning": {
+    "total": 2037,
+    "pending": 1169,
+    "tested": 2,
+    "passed": 1
+  },
+  "storage-and-entry": {
+    "total": 1064,
+    "pending": 374,
+    "tested": 6,
+    "passed": 6
+  },
+  "bathroom-and-beauty-care": {
+    "total": 1795,
+    "pending": 651,
+    "tested": 6,
+    "passed": 6
+  },
+  "bedroom-living-accessories": {
+    "total": 1666,
+    "pending": 982,
+    "tested": 2,
+    "passed": 2
+  },
+  "deep-cleaning-equipment": {
+    "total": 1662,
+    "pending": 995,
+    "tested": 4,
+    "passed": 3
+  },
+  "desk-and-computer-accessories": {
+    "total": 1748,
+    "pending": 682,
+    "tested": 4,
+    "passed": 4
+  },
+  "entryway-and-travel-items": {
+    "total": 1545,
+    "pending": 1475,
+    "tested": 2,
+    "passed": 2
+  },
+  "home-entertainment-items": {
+    "total": 1756,
+    "pending": 688,
+    "tested": 2,
+    "passed": 2
+  },
+  "home-fitness-equipment": {
+    "total": 1779,
+    "pending": 1647,
+    "tested": 6,
+    "passed": 5
+  },
+  "home-healthcare-and-accessibility": {
+    "total": 1791,
+    "pending": 1563,
+    "tested": 4,
+    "passed": 3
+  },
+  "kitchen-storage-and-seasoning": {
+    "total": 2152,
+    "pending": 197,
+    "tested": 4,
+    "passed": 2
+  },
+  "pet-care-accessories": {
+    "total": 1670,
+    "pending": 1063,
+    "tested": 4,
+    "passed": 4
+  },
+  "seasonal-and-gift-items": {
+    "total": 1633,
+    "pending": 1051,
+    "tested": 4,
+    "passed": 4
+  }
+}

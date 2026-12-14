@@ -1,5 +1,11 @@
 # 场景生成工作进展网页
 
+## 两库物性进展 · 2026-12-13
+
+本期打开 [public/index.html](public/index.html)，依次查看两库概览、摩擦与抽检、整件软体、回弹与阻尼。上一期七页移到历史归档，原锚点仍可用。家居样例目录与 12 月 13 日摩擦总表同步，旧版汇报保留原统计时点。
+
+在本地项目工作区运行 `python3 content/round4/import_snapshot.py`，核对页面采用的固定批次、更新样例目录的分类计数及摘要。网格示意图由 `../scene_runs/whole_soft_round4_20261213/visuals.py` 从验收结果和主档绘制。切换数据版本时同时核对文字、图片和图表。静态构建使用已导出的公开统计和图片，不需要共享盘。运行 `./publish.sh --check` 仅构建和检查。
+
 ## 全库基础摩擦 · 2026-12-11
 
 [基础摩擦](https://chilazy01-blip.github.io/#library-friction-20261211)展示干木面估值的全库覆盖率与每类抽 2 件的仿真结果。63 件展示样例均未参加本轮抽检。网站使用 `content/library-physics/friction.json`，构建及部署无需访问实验目录。
@@ -11,7 +17,7 @@ python3 content/library-physics/import_friction.py ../scene_runs/friction_basic_
 ./publish.sh --check
 ```
 
-2026-12-04：本期汇报更新为资产物性赋予与四面体化，三页说明处理规模、合格成果、失败原因、已修问题与下次待办。原2026-10-27三页已归入历史，原锚点与素材保留。汇总JSON仅包含公开统计和证据SHA，不包含原始模型、服务器路径或资产数据包。
+2026-12-04：当期汇报更新为资产物性赋予与四面体化，三页说明处理规模、合格成果、失败原因、已修问题与下次待办。原2026-10-27三页已归入历史，原锚点与素材保留。汇总JSON仅包含公开统计和证据SHA，不包含原始模型、服务器路径或资产数据包。
 
 
 2026-10-28 参考工作更新：新增RoboSimStudio三页，并为两项工作的每页添加官方项目、论文全文、PDF与代码入口。实验进展日期仍为10月27日。
@@ -34,7 +40,7 @@ python3 content/library-physics/import_friction.py ../scene_runs/friction_basic_
 - 换电脑时解压 `scene-report-offline.zip`，保留完整目录再打开 `index.html`。视频和图片均是相对路径，不依赖网络。
 - 证据摘要可展开，原始报告、服务器路径、模型和训练数据不随公开网站上传。历史比较表筛选、场景视图切换、视频和动图交互继续保留。
 
-直达：[本期汇报](https://chilazy01-blip.github.io/#weekly-20261027) · [项目路线](https://chilazy01-blip.github.io/#project-goal) · [GRAIL参考](https://chilazy01-blip.github.io/#reference-grail) · [RoboSimStudio参考](https://chilazy01-blip.github.io/#reference-robosim) · [历史归档](https://chilazy01-blip.github.io/#history)。
+直达：[本期汇报](public/index.html#assets-20261213) · [项目路线](https://chilazy01-blip.github.io/#project-goal) · [GRAIL参考](https://chilazy01-blip.github.io/#reference-grail) · [RoboSimStudio参考](https://chilazy01-blip.github.io/#reference-robosim) · [历史归档](https://chilazy01-blip.github.io/#history)。
 
 ## 内容与证据
 

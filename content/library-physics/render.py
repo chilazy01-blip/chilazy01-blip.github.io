@@ -79,15 +79,18 @@ def build(public):
         shutil.copy2(HERE/name, dest/name)
     nav = ''.join(f'<a href="#{c["id"]}"><span>{escape(c["title"])}</span><small>{c["total"]:,}</small></a>' for c in cats)
     options = ''.join(f'<option value="{c["id"]}">{escape(c["title"])} · {c["total"]:,} 件</option>' for c in cats)
+    latest = json.loads((HERE.parent/'round4/categories.json').read_text())
+    latest_coverage = 1 - sum(c['pending'] for c in latest.values()) / sum(c['total'] for c in latest.values())
     panels = []
     for c in cats:
-        stats = friction['categories'][c['id']]
+        stats = latest[c['id']]
+        assert stats['total']==c['total']
         assigned, rate = category_coverage(c, stats)
         cards = ''.join(example_card(x, friction['examples'][x['id']]) for x in c['examples'])
-        panels.append(f'''<section class="category" id="{c["id"]}" aria-labelledby="title-{c["id"]}"><header class="category-head"><div><h2 id="title-{c["id"]}">{escape(c["title"])}</h2><p>本类 {c["total"]:,} 件均有整件搬运物性，其中本轮补齐 {c["new"]:,} 件，沿用 {c["retained"]:,} 件。</p>
-<p>干木面摩擦已赋值 {assigned:,} 件（{rate:.1%}），待评估 {stats['pending']:,} 件。本类另抽检 2 件，{stats['passed']} 件通过全部三项。</p></div></header><div class="samples">{cards}</div></section>''')
+        panels.append(f'''<section class="category" id="{c["id"]}" aria-labelledby="title-{c["id"]}"><header class="category-head"><div><h2 id="title-{c["id"]}">{escape(c["title"])}</h2><p>本类 {c["total"]:,} 件均有整件搬运物性，其中 12 月 11 日补齐 {c["new"]:,} 件，沿用 {c["retained"]:,} 件。</p>
+<p>干木面摩擦已赋值 {assigned:,} 件（{rate:.1%}），待评估 {stats['pending']:,} 件。三轮按类抽检共 {stats['tested']} 件，{stats['passed']} 件通过全部三项。</p></div></header><div class="samples">{cards}</div></section>''')
     page = (HERE/'catalog.html').read_text().replace('{{nav}}',nav).replace('{{options}}',options).replace('{{panels}}',''.join(panels))
-    (dest/'index.html').write_text(page.replace('{{coverage}}', coverage))
+    (dest/'index.html').write_text(page.replace('{{coverage}}', f'{latest_coverage:.2%}'))
     covers = [('bedroom-living-furniture',0),('home-fitness-equipment',0),('deep-cleaning-equipment',2)]
     tiles = []
     for cat, i in covers:
