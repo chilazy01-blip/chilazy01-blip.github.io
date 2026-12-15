@@ -68,9 +68,8 @@ window.InterfaceReview = (() => {
   const model=b=>'<figure class="ir-model" aria-label="带孔板的 CAD 示意和实测表面网格"><div class="ir-grid"></div><div class="ir-object">'+plate(b,-.53,'mesh')+'</div><div class="ir-model-menu"><div><button data-model="cad" aria-pressed="false">CAD 示意</button><button data-model="mesh" aria-pressed="true">三角网格</button></div><button type="button" data-rotate aria-label="旋转样件四十五度">↻ 旋转</button></div><figcaption>带孔板　60 × 40 × 8 mm　<span>孔壁 106 个三角形</span></figcaption></figure>';
   const head=(tag,title,desc)=>'<header class="ir-head"><div class="ir-tag">'+tag+'</div><h1>'+title+'</h1><p>'+desc+'</p></header>';
   function overview(b){
-    return '<div class="ir-hero"><div><div class="ir-tag">2026.12.15　 /　接口评审</div><h1>L1–L4 基础层接口设计</h1><p>从读取一个带孔零件，到把网格交给下游，算法需要调用哪些基础能力？本次按四层梳理调用方式、开源依据和交接规则。</p><div class="ir-stats">'+[['45','公共接口讨论项'],['12','内部操作'],['6','交接试验']].map(([v,t])=>'<div><b>'+v+'</b>'+t+'</div>').join('')+'</div></div>'+model(b)+'</div>'+
-    '<div class="ir-section"><h2>四层公共接口</h2><span>接口设计初稿 · 平台实现待验证</span></div><div class="ir-toc">'+b.slides.slice(1,5).map(s=>'<a href="'+route(b,s.id)+'">'+icon(s.id)+'<b>'+s.id.toUpperCase()+'</b><strong>'+s.title+'</strong><span>'+s.desc+'</span><em>'+s.items.length+' 项</em>'+icon('next')+'</a>').join('')+'</div>'+
-    '<div class="ir-section"><h2>会上优先确认</h2><span>L2 的 7 项讨论内容中，4 项建议保留，以下 3 项先确认用途</span></div><div class="ir-questions">'+b.slides[2].items.filter(it=>it.decision?.[0]==='重点确认').map(it=>'<div>'+rowBtn(it)+'<p>'+h(it.decision[3])+'</p></div>').join('')+'</div>'+
+    return '<div class="ir-hero"><div><div class="ir-tag">2026.12.15　 /　接口评审</div><h1>L1–L4 基础层接口设计</h1><p>从读取一个带孔零件，到把网格交给下游，算法需要调用哪些基础能力？初版设计按四层列出接口的用途、开源依据和调用方式。</p><div class="ir-stats">'+[['45','公共接口初版设计'],['12','内部操作'],['6','交接试验']].map(([v,t])=>'<div><b>'+v+'</b>'+t+'</div>').join('')+'</div></div>'+model(b)+'</div>'+
+    '<div class="ir-section"><h2>四层公共接口</h2><span>初版设计 · 平台实现待验证</span></div><div class="ir-toc">'+b.slides.slice(1,5).map(s=>'<a href="'+route(b,s.id)+'">'+icon(s.id)+'<b>'+s.id.toUpperCase()+'</b><strong>'+s.title+'</strong><span>'+s.desc+'</span><em>'+s.items.length+' 项</em>'+icon('next')+'</a>').join('')+'</div>'+
     '<div class="ir-section"><h2>本期材料</h2>'+link(b,'review','查看 14 项交接核查')+'</div>'+downloads(b);
   }
   function diagram(key){
@@ -106,13 +105,12 @@ window.InterfaceReview = (() => {
    l3:[['落在平面上，仍可能落进孔里','同一个点到完整平面的距离为 2 毫米。若要贴在带孔顶面上，最近点在孔沿。'],['沿整条边布点','独立计算圆周得到 18 段。整件自动划分得到 26 段，两种方法未必采用同一份点列。']],
    l4:[['改变了网格连接','算法在自己的工作区里合并三角形，整理属性和分组，再用 L4-01 提交完整网格。'],['只补写属性或分组','写入质量值后，再给一批面建组。将新版本传给下一步，避免丢掉已写入的值。']]
   };
-  const table=items=>'<table class="ir-table"><thead><tr>'+titles.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+items.map(it=>'<tr data-row="row-'+it.id+'"><th scope="row">'+rowBtn(it)+(it.decision?'<span class="ir-flag">'+it.decision[0]+'</span>':'')+'</th><td data-label="'+titles[1]+'">'+h(it.what)+'</td><td class="ir-ref" data-label="'+titles[2]+'">'+refs(it)+'</td><td data-label="'+titles[3]+'">'+h(it.how)+'</td></tr>').join('')+'</tbody></table>';
+  const table=items=>'<table class="ir-table"><thead><tr>'+titles.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+items.map(it=>'<tr data-row="row-'+it.id+'"><th scope="row">'+rowBtn(it)+'</th><td data-label="'+titles[1]+'">'+h(it.what)+'</td><td class="ir-ref" data-label="'+titles[2]+'">'+refs(it)+'</td><td data-label="'+titles[3]+'">'+h(it.how)+'</td></tr>').join('')+'</tbody></table>';
   const section=(name,n)=>'<div class="ir-section"><h2>'+name+'</h2><span>'+n+'</span></div>';
   function layer(s){
     return head('公共接口　 /　 '+s.id.toUpperCase(),s.title,s.lead)+
      '<div class="ir-illustrations">'+captions[s.id].map(([t,v],i)=>'<figure>'+diagram(s.id+(i?'b':'a'))+'<figcaption><strong>'+t+'</strong>'+v+'</figcaption></figure>').join('')+'</div>'+
      section('公共接口 · '+s.items.length+' 项','点击功能名称查看详情，点击蓝字查看开源依据')+
-     (s.id==='l2'?'<p class="ir-note">本层 9 项沿用上版。其余 7 项里，建议保留近邻查询和 3 项八叉树操作，优先讨论 14、15、16 的调用需求。</p>':'')+
      table(s.items);
   }
   function internal(b,s){
@@ -124,13 +122,13 @@ window.InterfaceReview = (() => {
       section('本轮未单列的操作','6 项预留 · 2 项合并')+b.reserved.map(([id,t,state,v])=>'<div class="ir-hold"><b>'+id+'　'+t+'</b><em>'+state+'</em><span>'+h(v)+'</span></div>').join('');
   }
   const checks=(b,print=false)=>b.handoffs.map(([i,k,t,r,s,a,m])=>'<details class="ir-check"'+(print?' open':'')+'><summary><span>'+i+'</span><b>'+h(t)+'</b><small>'+h(k)+'</small></summary><div><p>'+h(r)+'</p><p><b>交接约定　</b>'+h(s)+'</p><p><b>验收方法　</b>'+h(a)+'</p><small>'+h(m)+'</small></div></details>').join('');
-  const discussion=b=>b.slides[2].items.filter(t=>t.decision).sort((a,c)=>a.id.localeCompare(c.id)).map(it=>'<div class="ir-talk">'+rowBtn(it,true)+'<b>'+h(it.decision[0])+'</b><span>'+h(it.decision[3])+'</span></div>').join('');
+  const contracts=b=>section('L2 与算法层需要进一步明确的调用约定','查询范围、边界处理和返回结果')+b.slides[2].items.filter(t=>t.contract).sort((a,c)=>a.id.localeCompare(c.id)).map(it=>'<div class="ir-talk">'+rowBtn(it,true)+'<b>'+h(it.contract.topic)+'</b><span>'+h(it.contract.question)+'</span></div>').join('');
   function review(b,print){
     return head('审查结果　 /　 开源库与小程序','同一条射线，为什么会得到不同结果？','带孔板的真实孔壁是圆柱面，网格用三角形近似它。紧挨孔壁时，原始 CAD 和三角网格对同一个点可以给出不同的判断。')+
     '<div class="ir-demo"><div class="ir-buttons">'+['孔中心','距孔壁 0.08 mm','板内'].map((t,i)=>'<button data-case="'+i+'" aria-pressed="'+(i===1)+'">'+t+'</button>').join('')+'</div><div class="ir-case" aria-live="polite">'+compare(1)+'</div></div>'+
     section('6 组交接试验','Gmsh 4.15.0 · CGAL 5.4 · OCCT（OCP 7.9.3.1）· CGNS 3.4')+
     b.trials.map(([key,t,input,r,lim])=>'<div class="ir-trial"><h3>'+key+'　'+h(t)+'</h3><div><p>'+h(input)+'</p><p>'+h(r)+'</p><small>'+h(lim)+'</small></div></div>').join('')+
-    section('14 项跨层交接核查','交接约定、验收方法与限制')+checks(b,print)+section('L2　会上要确认什么','7 项讨论内容')+discussion(b)+section('核查材料','开源库试验尚未覆盖平台实现、并发回滚与工程规模性能。')+downloads(b);
+    section('14 项跨层交接核查','交接约定、验收方法与限制')+checks(b,print)+contracts(b)+section('核查材料','开源库试验尚未覆盖平台实现、并发回滚与工程规模性能。')+downloads(b);
   }
   function compare(i){
     const [x,inside,cadZ,meshZ]=[['30','外',[],[]],['24.08','外',[],[5.524,6.575,8]],['23','内',[8],[8]]][i];
@@ -141,8 +139,8 @@ window.InterfaceReview = (() => {
     const body=id==='overview'?overview(b):id==='internal'?internal(b,s):id==='review'?review(b,print):layer(s);
     return '<article class="ir" data-brief-slide="'+id+'">'+body+'</article>';
   };
-  const appendix=b=>'<div class="ir ir-extra">'+head('2026.12.15　 /　 备查材料','汇报与复核材料','先看 11 页汇报稿。逐项讨论时用评审表，按编号核对接口和旧字典的变化。')+downloads(b)+section('各层资料','本期公开讨论范围共 45 项')+b.slides.slice(1).map(s=>'<div class="ir-extra-row">'+link(b,s.id,s.title)+'<span>'+h(s.desc|| (s.id==='internal'?'12 项内部操作，6 项预留，2 项合并。':'6 组试验与 14 项交接约定。'))+'</span></div>').join('')+'<p class="ir-note">试验代码和带孔板样件收在复核包中。PDF 和 Excel 里的开源参考可直接点击。此前的调研快照保留在<a href="#reports">汇报记录</a>。</p></div>';
-  const plan=(b,legacy)=>'<div class="ir ir-extra">'+head('近期工作　 /　 接口对齐','从生成算法核对基础层交付','P1 三角形、P2 四边形、P3 四面体和 P6 笛卡尔切割共享基础能力。先核对 L2 的直接调用需求，再验证跨层数据。')+discussion(b)+section('跨层检查','14 项')+checks(b)+'</div><details class="ir-check"><summary>查看初期项目路线</summary>'+legacy+'</details>';
+  const appendix=b=>'<div class="ir ir-extra">'+head('2026.12.15　 /　 备查材料','汇报与复核材料','先看 11 页汇报稿。逐项讨论时用评审表，按编号核对接口和旧字典的变化。')+downloads(b)+section('各层资料','初版设计共 45 项公共接口')+b.slides.slice(1).map(s=>'<div class="ir-extra-row">'+link(b,s.id,s.title)+'<span>'+h(s.desc|| (s.id==='internal'?'12 项内部操作，6 项预留，2 项合并。':'6 组试验与 14 项交接约定。'))+'</span></div>').join('')+'<p class="ir-note">试验代码和带孔板样件收在复核包中。PDF 和 Excel 里的开源参考可直接点击。此前的调研快照保留在<a href="#reports">汇报记录</a>。</p></div>';
+  const plan=(b,legacy)=>'<div class="ir ir-extra">'+head('近期工作　 /　 接口对齐','从生成算法核对基础层交付','P1 三角形、P2 四边形、P3 四面体和 P6 笛卡尔切割共享基础能力。请各方向核对输入和返回结果，指出缺少或重复的功能。')+contracts(b)+section('跨层检查','14 项')+checks(b)+'</div><details class="ir-check"><summary>查看初期项目路线</summary>'+legacy+'</details>';
   const sources=b=>'<div class="ir ir-extra">'+head('2026.12.15　 /　 开源参考','按接口查阅开源依据','每项列出函数定义、实际调用位置或文件格式约定。组合方式和版本管理由平台设计。')+b.slides.slice(1,6).map(s=>'<details class="ir-check"><summary>'+s.label+' · '+s.items.length+' 项</summary>'+s.items.map(it=>'<div class="ir-ref"><b>'+it.id+'　'+it.title+'</b>'+refs(it)+'</div>').join('')+'</details>').join('')+'</div>';
   let active=null,turn=-.53,mode='mesh';
   function mount(b,id){
@@ -153,7 +151,7 @@ window.InterfaceReview = (() => {
     if(id==='overview'){turn=-.53;mode='mesh';}
   }
   function showInfo(dialog,it){
-    const data=it.decision;
+    const data=it.contract;
     // Expand references such as “L4-08 → 09 → 07、10” and “L2-11 至 14、07”.
     const match=active.handoffs.filter(row=>{
       const ids=[];
@@ -165,7 +163,7 @@ window.InterfaceReview = (() => {
       return ids.includes(it.id);
     });
     dialog.innerHTML='<div class="ir-dialog-head"><b>'+it.id+'　/　'+(active.slides[5].items.includes(it)?'内部操作':'公共接口')+'</b><button data-dismiss>关闭 ×</button></div><h2 id="ir-detail-heading">'+it.title+'</h2><p>'+it.what+'</p><h3>如何调用</h3><p>'+it.how+'</p>'+
-    (it.example?'<code>'+h(it.example)+'</code>':'')+(data?'<div class="ir-note"><b>'+data[0]+'</b><p>'+h(data[1])+'</p><p>'+h(data[2])+'</p><b>'+h(data[3])+'</b></div>':'')+
+    (it.example?'<code>'+h(it.example)+'</code>':'')+(data?'<h3>与算法层核对'+h(data.topic)+'</h3><p>'+h(data.reason)+'</p><p>'+h(data.design)+'</p><p><b>'+h(data.question)+'</b></p>':'')+
     (match.length?'<h3>交接时要注意什么</h3>'+match.map(row=>'<p>'+h(row[4])+'</p>').join(''):'')+'<h3>开源依据</h3><div class="ir-ref">'+refs(it)+'</div><p class="ir-muted">开源函数支持其中的具体操作，平台调用方式仍为设计稿。</p>'+(dialog.dataset.search?' <button data-find>← 返回查找</button>':'');
     dialog.scrollTop=0;
     if(!dialog.open)dialog.showModal();

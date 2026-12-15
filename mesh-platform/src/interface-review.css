@@ -37,7 +37,7 @@
 .ir-section{margin:28px 0 13px}
 .ir-section h2{font-size:22px}
 .ir-section span,.ir-trial small,.ir-check small,.ir-muted{font-size:14px;color:var(--mut);line-height:1.75}
-.ir-toc,.ir-questions,.ir-table,.ir-pair,.ir-demo{border:1px solid var(--rule);background:white;overflow:hidden;border-radius:12px}
+.ir-toc,.ir-table,.ir-pair,.ir-demo{border:1px solid var(--rule);background:white;overflow:hidden;border-radius:12px}
 .ir-toc a{display:grid;grid-template-columns:35px 48px 230px 1fr 66px 22px;align-items:center;padding:16px 24px;column-gap:12px;font-size:16px}
 .ir-toc a+a,.ir-trial+.ir-trial,.ir-hold+.ir-hold{border-top:1px solid var(--rule)}
 .ir-toc a:hover,.ir-table tbody tr:hover,.ir-results button:hover,.ir-check summary:hover{background:#ecf7f5}
@@ -45,17 +45,16 @@
 .ir-toc b,.ir-toc svg,.ir-toc em,.ir-hold b,.ir-pair b,.ir-talk button{color:var(--deep)}
 .ir-toc b{font:650 19px system-ui}
 .ir-toc strong{font-size:17px}
-.ir-toc span,.ir-questions p,.ir-pair p{color:var(--mut)}
+.ir-toc span,.ir-pair p{color:var(--mut)}
 .ir-toc em,.ir-hold em{font-style:normal;white-space:nowrap;font-size:15px}
-.ir-questions,.ir-pair,.ir-illustrations{display:grid;grid-template-columns:repeat(3,1fr)}
-.ir-questions>div,.ir-pair p{padding:22px}
-.ir-questions>div+div,.ir-pair p+p{border-left:1px solid var(--rule)}
-.ir-questions button,.ir-table th button,.ir-talk button,.ir-results button{font-weight:620;text-align:left;line-height:1.6}
+.ir-pair,.ir-illustrations{display:grid}
+.ir-pair p{padding:22px}
+.ir-pair p+p{border-left:1px solid var(--rule)}
+.ir-table th button,.ir-talk button,.ir-results button{font-weight:620;text-align:left;line-height:1.6}
 .ir button[data-lookup]:hover,.ir a:hover,.ir-pager a:hover{text-decoration:underline;text-underline-offset:.22em;color:var(--deep)}
-.ir-questions b,.ir-table button b,.ir-results b,.ir-talk button b{font:600 14px/1.5 ui-monospace,monospace;color:var(--deep)}
-.ir-questions b,.ir-table button b{display:block;margin-bottom:5px}
+.ir-table button b,.ir-results b,.ir-talk button b{font:600 14px/1.5 ui-monospace,monospace;color:var(--deep)}
+.ir-table button b{display:block;margin-bottom:5px}
 .ir button[data-lookup] span{color:var(--deep);font-size:14px}
-.ir-questions p{margin-top:10px}
 .ir-section a,.ir-extra-row a,.ir-pager a,.ir-dl a{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var(--deep);font-weight:550}
 .ir-dl a{padding:9px 16px;border-radius:7px;background:white;border:1px solid var(--rule)}
 .ir-dl a:hover{background:#eef6f5}
@@ -82,12 +81,11 @@
 .ir-ref a+a{margin-top:6px}
 .ir-note{padding:15px 20px;border-left:3px solid #cb8547;background:#fff6e9;margin:14px 0 19px}
 .ir-note a{text-decoration:underline}
-.ir-flag{display:block;width:fit-content;color:#8c4912;margin-top:7px;background:#fff2df;border-radius:4px;padding:1px 7px;font-size:13px;font-weight:550}
 .ir-hold,.ir-talk,.ir-extra-row,.ir-trial{display:grid;grid-template-columns:250px 90px 1fr;align-items:baseline;gap:14px;padding:16px 10px}
 .ir-trial,.ir-extra-row{grid-template-columns:235px 1fr}
 .ir-trial h3{font-size:17px}
 .ir-extra-row,.ir-talk{border-bottom:1px solid var(--rule)}
-.ir-talk>b{color:#8a4e1e;font-size:14px}
+.ir-talk>b{color:var(--mut);font-size:14px}
 .ir-check{background:white;border:1px solid var(--rule);margin:9px 0;border-radius:8px;overflow:hidden}
 .ir-check summary{display:flex;align-items:center;padding:14px 20px;gap:17px;cursor:pointer;list-style:none}
 .ir-check summary:after{content:'＋';color:var(--deep);font-weight:bold}
@@ -133,8 +131,8 @@
  .ir-hero{grid-template-columns:1fr}.ir-model{min-height:clamp(260px,52vw,345px)}
  .ir-toc a{grid-template-columns:28px 36px 1fr 45px 17px;gap:4px 7px}
  .ir-toc span{grid-column:2/6;grid-row:2;font-size:15px}
- .ir-questions,.ir-pair,.ir-illustrations{grid-template-columns:1fr}
- .ir-questions>div+div,.ir-pair p+p{border-left:none;border-top:1px solid var(--rule)}
+ .ir-pair,.ir-illustrations{grid-template-columns:1fr}
+ .ir-pair p+p{border-left:none;border-top:1px solid var(--rule)}
  .ir-table,.ir-table tbody,.ir-table tr,.ir-table th,.ir-table td{display:block;width:100%}
  .ir-table thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
  .ir-table tbody tr{padding:15px 19px}
@@ -142,7 +140,6 @@
  .ir-table tbody tr>*{padding:5px 0;border:none}
  .ir-table td:before{content:attr(data-label);display:block;font-size:13px;font-weight:600;color:var(--mut)}
  .ir-table button{font-size:18px}.ir-table button b{display:inline;margin-right:6px}
- .ir-table .ir-flag{display:inline-block;margin-left:10px}
  .ir-trial,.ir-hold,.ir-extra-row,.ir-talk{grid-template-columns:1fr;gap:5px}
 }
 @media screen and (max-width:600px){
@@ -191,7 +188,6 @@
  .ir-current .ir-check summary:after,.ir-current .ir-section:has(+.ir-dl) a,.ir-current .ir-section:has(+.ir-table)>span{display:none}
  .ir-current .ir-stats>div{padding:0 10px;font-size:9pt}
  .ir-current .ir-toc a{grid-template-columns:27px 29px 145px 1fr 40px 15px;padding:12px}
- .ir-current .ir-questions>div{padding:14px}
  .ir-current .ir-illustrations figcaption{padding:8px 12px}
  .ir-current .ir-table td,.ir-current .ir-table th{font-size:9pt;line-height:1.5}
  .ir-current .ir-table{overflow:visible}

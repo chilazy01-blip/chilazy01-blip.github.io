@@ -12,7 +12,8 @@ def find(s): return next(a.materials.glob(s))
 w=openpyxl.load_workbook(find('L1-L4*.xlsx'))
 def rows(t): return [list(x) for x in list(w[t].values)[3:]]
 old={r[0]:r for r in rows('编号与旧字典')}
-discussion={r[0]:r[2:6] for r in rows('L2讨论清单')}
+contracts={r[0]:dict(topic=r[2],reason=r[3],design=r[4],question=r[5]) for r in rows('L2调用约定')}
+assert len(contracts)==7
 def records(name):
  items=[]
  for cells in list(w[name].rows)[3:]:
@@ -22,7 +23,7 @@ def records(name):
   links=[x.splitlines() for x in refs.comment.text.strip().split('\n\n')] if refs.comment else []
   assert all(len(l)==2 and l[1].startswith('https://') for l in links)
   item=dict(id=k,title=title,what=purpose.value,how=call.value,refs=links)
-  if k in discussion:item['decision']=discussion[k]
+  if k in contracts:item['contract']=contracts[k]
   if k in ('L1-09','L2-09','L2-11','L2-12','L2-13','L2-14','L2-15','L2-16','L3-16','L3-17','L4-08','L4-09'):item['example']=old[k][5]
   items.append(item)
  return items
@@ -59,16 +60,16 @@ guide='review-guide-20261215.md'
 downloads.append(dict(label='讲解稿 · MD',url='downloads/'+guide))
 b=dict(id='2026-12-15',date='2026-12-15',title='L1–L4 基础层接口设计与跨层审查',shortTitle='接口总审',
  kind='briefing',edition='interface-review',template='foundation',slides=slides,downloads=downloads,guideURL='downloads/'+guide,
- summary='按 L1 至 L4 梳理 45 项公共接口和 12 项内部操作，用带孔板核查模型、网格与文件之间的数据交接。',
+ summary='初版设计包含 45 项公共接口和 12 项内部操作，用带孔板核查模型、网格与文件之间的数据交接。',
  handoffs=[r[:7] for r in rows('跨层交接')],trials=rows('新增交接试验'),
  reserved=[[r[0],r[1],r[2],r[6]] for r in old.values() if r[2] in ['预留','合并']],mesh=mesh(),sources=[])
 assert len(b['reserved'])==8
 (root/'content/briefings/2026-12-15.json').write_text(json.dumps(b,ensure_ascii=False,separators=(',',':'))+'\n')
-text=['# '+b['title'],'本期先看算法需要直接调用的功能，再看平台内部如何配合。45 项是会议讨论范围，开源库实测和平台实现进度需分别说明。']
+text=['# '+b['title'],'本期先看算法需要直接调用的功能，再看平台内部如何配合。初版设计包含 45 项公共接口和 12 项内部操作。开源库已做小规模试验，平台实现仍待验证。']
 for i,s in enumerate(slides[1:5]):
- text+=['## '+s['label'],s['lead']+s['desc'],['算法把任务和分块交给 L1，线程额度在内部申请。临时区清空后，下游仍要能读到正式网格。','先看格子和三角面的相交。包围盒筛出 19 个候选，真正相交的是 16 张。请确认 14、15、16 的返回需求。','同一条射线，查原始 CAD 无交点，查近似网格有三个。确定查询对象是先决条件。','算法在自己的工作区修改网格，完成后一次提交。只改属性或组时，直接用 08 或 09，下一步接收新的版本。'][i]]
+ text+=['## '+s['label'],s['lead']+s['desc'],['算法把任务和分块交给 L1，线程额度在内部申请。临时区清空后，下游仍要能读到正式网格。','先看格子和三角面的相交。包围盒筛出 19 个候选，真正相交的是 16 张。L2-07 负责初筛，L2-14 计算实际交集。','同一条射线，查原始 CAD 无交点，查近似网格有三个。确定查询对象是先决条件。','算法在自己的工作区修改网格，完成后一次提交。只改属性或组时，直接用 08 或 09，下一步接收新的版本。'][i]]
  for it in s['items']:text.append('**'+it['id']+' '+it['title']+'**　'+it['what']+it['how'])
 text+=['## 内部操作','L1 负责额度、诊断与资源收尾，L4 保证交付的数据与检查内容相符。L2、L3 暂不单列内部接口。']
 text+=['**'+it['id']+' '+it['title']+'**　'+it['how'] for it in slides[5]['items']]
-text+=['## 会上确认']+[k+'　'+v[3] for k,v in discussion.items()]+['## 实测边界']+[r[1]+'　'+r[3]+r[4] for r in b['trials']]
+text+=['## L2 与算法层需要进一步明确的调用约定']+[k+'　'+v['topic']+'　'+v['question'] for k,v in contracts.items()]+['## 实测边界']+[r[1]+'　'+r[3]+r[4] for r in b['trials']]
 (assets/guide).write_text('\n\n'.join(text)+'\n')

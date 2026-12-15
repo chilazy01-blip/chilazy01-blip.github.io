@@ -6,11 +6,11 @@
 
 ## 2026 年 12 月 15 日 · 基础层接口设计与跨层审查
 
-默认入口为 `#report/2026-12-15/overview`。先讲 L1–L4 的 45 项公共接口讨论稿，再讲 12 项内部操作和 14 项交接核查。L2 有 3 项优先确认。六组小试验只验证涉及的开源库操作。点击功能名称查看详情，关闭后保留阅读位置。开源参考可直接打开原始资料。
+默认入口为 `#report/2026-12-15/overview`。初版设计分层介绍 45 项公共接口和 12 项内部操作，最后列出 14 项交接核查。L2 的 16 项公共接口统一展示，另列 7 项需要与算法层核对的调用约定。六组小试验只验证涉及的开源库操作。点击功能名称查看详情，关闭后保留阅读位置。开源参考可直接打开原始资料。
 
 - `content/briefings/2026-12-15.json` 保存本期表格、审查记录和带孔板实测表面三角形。配套材料在 `content/foundation-assets/review*20261215.*`。
 - `src/interface-review.js` 和 `src/interface-review.css` 实现本期页面。静态构建无需重新导入资料。
-- 刷新资料时，将本期复核包解压在独立临时目录，按包内说明准备环境，在 tests 中运行 `python3 chain.py` 生成 surf.dat。执行 `python3 checks/make_interface_review.py 材料目录 surf.dat路径` 从审查表、PDF、复核包和同批实测表面重新生成网页数据。导入依赖 openpyxl。
+- 刷新资料时，将本期复核包解压在独立临时目录，按包内说明准备环境，在 tests 中运行 `python3 chain.py` 生成 surf.dat。执行 `python3 checks/make_interface_review.py 材料目录 surf.dat路径` 从含“L2调用约定”页的评审表、PDF、复核包和同批实测表面重新生成网页数据。导入依赖 openpyxl。
 - 运行 `python3 build.py` 和 `python3 checks/static.py` 后，用 `python3 checks/interface_review.py` 检查浏览器交互和打印。另可传入完整网址或单文件路径。依赖 Playwright Chromium、PyMuPDF。
 - 运行 `python3 checks/package_interface_review.py 输出目录` 生成可双击打开的单文件和包含 index.html 的完整网站压缩包。查看站外源码需要联网。
 

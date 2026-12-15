@@ -23,6 +23,8 @@ def run(browser):
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), page.url
     q = lambda s:page.locator('#main-view '+s)
     q('.ir-hero').wait_for()
+    assert '公共接口初版设计' in q('.ir-stats').inner_text()
+    assert not q('.ir-questions').count() and '会上优先确认' not in q('.ir').first.inner_text()
     q('[data-model=cad]').click()
     assert '圆柱面' in q('.ir-model figcaption').inner_text()
     q('[data-rotate]').click()
@@ -47,6 +49,8 @@ def run(browser):
         width_ok()
         entries=q('.ir-table [data-lookup]')
         assert len(s['items'])==entries.count()
+        if s['id']=='l2':
+            assert entries.count()==16 and not q('.ir-flag').count()
         if s['id']!='internal':
             assert q('.ir-illustrations figure').count()==2
         for n,item in enumerate(s['items']):
@@ -57,6 +61,8 @@ def run(browser):
             button.click()
             assert q('dialog h2').inner_text()==item['title']
             assert q('dialog .ir-ref a').count()==len(item['refs'])
+            if 'contract' in item:
+                assert item['contract']['question'] in q('dialog').inner_text()
             q('dialog [data-dismiss]').click()
             assert abs(page.evaluate('scrollY')-pos)<2, (item['id'],pos,page.evaluate('scrollY'))
     q('.ir-nav [data-find]').click()
@@ -70,11 +76,14 @@ def run(browser):
         q(f'[data-case="{i}"]').click()
         assert [int(t[0]) for t in q('.ir-case b').all_inner_texts()]==expected
     assert q('.ir-check').count()==14 and q('.ir-trial').count()==6
+    assert q('.ir-talk').count()==7
+    assert '与算法层需要进一步明确的调用约定' in q('[data-brief-slide=review]').inner_text()
     q('.ir-check summary').first.click()
     assert q('.ir-check[open]').count()==1
     pdf=pymupdf.open(stream=page.pdf(prefer_css_page_size=True,print_background=True),filetype='pdf')
     pages=[p.get_text() for p in pdf]
     plain=''.join(pages).replace(' ','').replace('\n','')
+    assert all(term not in plain for term in ('优先确认','重点确认','建议保留','讨论项'))
     assert all(len(t)>90 for t in pages) and plain.count('交接约定')>=14
     for s in book['slides']:
         for item in s.get('items',[]):
@@ -88,6 +97,7 @@ def run(browser):
         page.goto(url+'#report/2026-'+date+'/overview')
         page.wait_for_timeout(175)
         assert not q('.ir-hero').count() and q('h1').count()+q('h2').count()>0, (date,page.title())
+        page.wait_for_function('Array.from(document.images).every(i=>i.complete)')
         assert page.evaluate('Array.from(document.images).every(i=>i.naturalWidth>0)'),date
     for w in [1024,390,350]:
         page.set_viewport_size({'width':w,'height':810})
