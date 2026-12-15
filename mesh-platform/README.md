@@ -4,7 +4,19 @@
 
 独立的网格平台汇报区，发布到 chilazy01-blip/chilazy01-blip.github.io 仓库的 public/mesh-platform。原有主站内容保持原来的路径和入口。
 
-当前默认入口为 2026 年 12 月 8 日的「L1–L4：怎样复用现有库，交付共同数据与服务」，版本 `two-figures-one-table-v5`。主讲只有 L1、L2、L3、L4 四个板块，每层依次展示两张图和一张交付表。
+## 2026 年 12 月 15 日 · 基础层接口设计与跨层审查
+
+默认入口为 `#report/2026-12-15/overview`。先讲 L1–L4 的 45 项公共接口讨论稿，再讲 12 项内部操作和 14 项交接核查。L2 有 3 项优先确认。六组小试验只验证涉及的开源库操作。点击功能名称查看详情，关闭后保留阅读位置。开源参考可直接打开原始资料。
+
+- `content/briefings/2026-12-15.json` 保存本期表格、审查记录和带孔板实测表面三角形。配套材料在 `content/foundation-assets/review*20261215.*`。
+- `src/interface-review.js` 和 `src/interface-review.css` 实现本期页面。静态构建无需重新导入资料。
+- 刷新资料时，将本期复核包解压在独立临时目录，按包内说明准备环境，在 tests 中运行 `python3 chain.py` 生成 surf.dat。执行 `python3 checks/make_interface_review.py 材料目录 surf.dat路径` 从审查表、PDF、复核包和同批实测表面重新生成网页数据。导入依赖 openpyxl。
+- 运行 `python3 build.py` 和 `python3 checks/static.py` 后，用 `python3 checks/interface_review.py` 检查浏览器交互和打印。另可传入完整网址或单文件路径。依赖 Playwright Chromium、PyMuPDF。
+- 运行 `python3 checks/package_interface_review.py 输出目录` 生成可双击打开的单文件和包含 index.html 的完整网站压缩包。查看站外源码需要联网。
+
+## 2026 年 12 月 8 日 · 历史版本
+
+2026 年 12 月 8 日的「L1–L4：怎样复用现有库，交付共同数据与服务」，版本 `two-figures-one-table-v5`。主讲只有 L1、L2、L3、L4 四个板块，每层依次展示两张图和一张交付表。
 
 交付表保留调研报告的三列：“数据或服务—要说清楚的内容—对下游的价值”。第二列按交付内容扩写为完整段落。点击某段说明只查看相关公共接口的用途、输入输出及约定；返回时回到原句和原阅读位置。接口细节不替代表格叙述。四层正文不额外放逐个函数的清单。
 
@@ -48,11 +60,11 @@
 
 网页“汇报模式”可用左右键翻页，Esc 退出。架构图和来源数据均随静态文件提供，不依赖外部图表服务。“打印汇报”输出本期报告的各页。
 
-默认入口显示 12.08 的 L1 板块，可在四层导航间切换。备查区提供正文、完整数据/接口目录、下载和历史材料；“项目路线”说明本轮尚需实际验证的过程。
+12.08 历史入口显示 L1 板块，可在四层导航间切换。备查区提供正文、完整数据/接口目录、下载和历史材料；“项目路线”说明本轮尚需实际验证的过程。
 
-本期句子详情可用 `#catalog/2026-12-08/interfaces?delivery=l3-boundary&point=order`，返回定位为 `#report/2026-12-08/l3?row=l3-boundary&point=order`。
+12.08 句子详情可用 `#catalog/2026-12-08/interfaces?delivery=l3-boundary&point=order`，返回定位为 `#report/2026-12-08/l3?row=l3-boundary&point=order`。
 
-本期完整目录深链接为 `#catalog/2026-12-08/data`、`#catalog/2026-12-08/interfaces` 和 `#catalog/2026-12-08/native`，末尾可以加条目 ID 直接展开。
+12.08 完整目录深链接为 `#catalog/2026-12-08/data`、`#catalog/2026-12-08/interfaces` 和 `#catalog/2026-12-08/native`，末尾可以加条目 ID 直接展开。
 
 12.04 历史完整目录深链接为 `#catalog/2026-12-04/data` 和 `#catalog/2026-12-04/interfaces`，末尾再加 `/D17` 或 `/L3-09` 可定位并展开单项。目录按模块、优先级和关键词筛选，正文保留字段、输入输出、实现、生命周期、错误与验收例。旧的 geometry-interfaces 与 mesh-interfaces 主讲链接转到新的接口页。
 
@@ -99,7 +111,7 @@ GitHub Pages 仓库根目录的 mesh-platform 保存本网站源码。现有发�
 
 首次发布记录保存在 checks/deployment.json。凭据和部署密钥不随网站或源码提交。
 
-## L3 范围说明
+## 早期资料的 L3 范围说明
 
 L3 的完整职责是几何适配。本轮 13 项 L3 接口主要覆盖 CAD 通路；离散几何适配、隐式/距离场，以及隔离、缓存和失败降级规则仍需补齐。27 组数据、58 项接口是当前已列条目的草案目录，不代表全部 L1–L4 职责已覆盖。
 

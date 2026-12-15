@@ -52,13 +52,16 @@
       '<div class="brief-finish"><span>已做资料调研与 L2 微例；引擎集成和性能测量待推进。</span><strong>主讲 13 分钟 · 预留 2 分钟讨论</strong></div>';
   }
   function slide(id, print) {
+    if (B.edition === 'interface-review') return window.InterfaceReview.slide(B,id,print);
     var s = B.slides.find(function (x) { return x.id === id; }) || B.slides[0];
     var key = (print ? 'print-' : 'view-') + s.id;
     var content = B.template === 'foundation' ? foundationPage(s) : s.kind === 'overview' ? overview() : s.kind === 'reference' ? reference(s, key) : s.kind === 'ours' ? ours(s, key) : s.kind === 'foundation' ? foundation() : next();
     return '<article class="briefing-slide brief-kind-' + h(s.kind) + (B.template === 'foundation' ? ' foundation-slide' : '') + (B.edition === 'data-organization-v2' ? ' foundation-v2-slide' : '') + (B.edition === 'workflow-interfaces-v3' ? ' workflow-slide' : '') + (B.edition === 'readable-workflow-v4' ? ' readable-slide' : '') + (B.edition === 'two-figures-one-table-v5' ? ' layer-slide' : '') + '" data-brief-slide="' + h(s.id) + '"><header class="briefing-head"><div class="briefing-meta"><span class="briefing-context">' + h(s.subtitle) + '</span></div><div class="briefing-title"><h1>' + h(s.title) + '</h1>' + (s.refs.length ? '<button class="button button-quiet brief-source-button" type="button" data-brief-evidence="' + h(s.id) + '">依据与术语</button>' : '') + '</div><p class="brief-takeaway"><strong>本页结论</strong>' + h(s.takeaway) + '</p></header>' + content + '</article>';
   }
-  function nav(id) { if (B.edition === 'two-figures-one-table-v5') return window.LayerReport.nav(B,id); if (B.edition === 'readable-workflow-v4') return window.ReadableReport.nav(B,id); return '<nav class="briefing-nav" aria-label="本次汇报目录">' + B.slides.map(function (s, i) { return '<a href="' + route(s.id) + '"' + (id === s.id ? ' aria-current="page"' : '') + '><span>' + (i + 1) + '</span>' + h(s.label) + '</a>'; }).join('') + '</nav>'; }
+  function nav(id) {
+    if (B.edition === 'interface-review') return window.InterfaceReview.nav(B,id); if (B.edition === 'two-figures-one-table-v5') return window.LayerReport.nav(B,id); if (B.edition === 'readable-workflow-v4') return window.ReadableReport.nav(B,id); return '<nav class="briefing-nav" aria-label="本次汇报目录">' + B.slides.map(function (s, i) { return '<a href="' + route(s.id) + '"' + (id === s.id ? ' aria-current="page"' : '') + '><span>' + (i + 1) + '</span>' + h(s.label) + '</a>'; }).join('') + '</nav>'; }
   function pager(id) {
+    if (B.edition === 'interface-review') return window.InterfaceReview.pager(B,id);
     var i = B.slides.findIndex(function (s) { return s.id === id; });
     return '<nav class="briefing-pager" aria-label="汇报翻页"><button class="button" type="button" data-page-step="-1"' + (i <= 0 ? ' disabled' : '') + '>上一页</button><a href="' + guideURL + '" download>下载辅助讲解稿 · MD</a><a href="#appendix/' + B.id + '">查看本期备查</a><span>' + (i + 1) + ' / ' + B.slides.length + '</span><button class="button button-dark" type="button" data-page-step="1"' + (i === B.slides.length - 1 ? ' disabled' : '') + '>下一页</button></nav>' + (B.template === 'foundation' && !['readable-workflow-v4','two-figures-one-table-v5'].includes(B.edition) ? downloadBar() : '');
   }
@@ -72,6 +75,7 @@
     return '<section class="brief-appendix-block brief-layer-map" id="architecture-layer-map" aria-labelledby="layer-map-title"><h2 id="layer-map-title">' + h(m.title) + '</h2><p>' + h(m.intro) + '</p><div class="brief-layer-table-wrap"><table class="brief-layer-table"><thead><tr><th scope="col">我们的层</th><th scope="col">Gmsh 中的对应部分</th><th scope="col">SMESH 中的对应部分</th><th scope="col">对应程度</th></tr></thead><tbody>' + m.rows.map(function (r) { return '<tr><th scope="row">' + h(r.id) + ' ' + h(r.name) + '</th><td data-label="Gmsh 中的对应部分">' + h(r.gmsh) + '</td><td data-label="SMESH 中的对应部分">' + h(r.smesh) + '</td><td data-label="对应程度">' + h(r.assessment) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="brief-layer-map-note">' + h(m.note) + '</p><details class="brief-layer-map-sources"><summary>查看对应分析的来源</summary>' + m.refs.map(function (id) { var r=B.sources.find(function (x) { return x.id===id; }); return link(r.url,r.title,'text-link'); }).join('') + '</details><a class="text-link brief-layer-map-return" href="' + route('ours') + '">返回我们的架构页</a></section>';
   }
   function appendix() {
+    if (B.edition === 'interface-review') return window.InterfaceReview.appendix(B);
     if (B.template === 'foundation') return foundationAppendix();
     return '<div class="page-intro"><span class="eyebrow">主讲以外 · 按问题查阅</span><h1>备查材料</h1><p>保留完整来源、历史样本与九层细节；主讲选择两项开源参照及一个商业调用架构。</p></div>' +
       layerCorrespondence() +
@@ -82,6 +86,7 @@
       '<section class="brief-appendix-block"><h2>术语与资料</h2><div class="glossary-grid">' + B.glossary.map(function (r) { return '<article><h3>' + h(r[0]) + '</h3><p>' + h(r[1]) + '</p></article>'; }).join('') + '</div><div class="brief-downloads"><a class="button button-dark" href="' + guideURL + '" download>下载辅助理解与讲解稿</a><a class="button" href="#report/2026-11-28/matrix">历史九层矩阵</a><a class="button" href="#sources">固定版本与官方来源</a></div></section>';
   }
   function plan(legacy) {
+    if (B.edition === 'interface-review') return window.InterfaceReview.plan(B,legacy);
     if (B.template === 'foundation') return foundationPlan(legacy);
     return '<div class="page-intro"><span class="eyebrow">当前讨论口径 · 2026.12.01</span><h1>从任务与模块接口理解平台</h1><p>九层是设计职责，三大模块是会议分工；以下均为架构目标，运行与阶段验收尚未完成。</p></div>' +
       '<section class="brief-plan-diagram">' + diagram(B.slides[4].graph, 'plan') + '</section><div class="brief-module-map">' + B.moduleMap.map(function (r) { return '<div><strong>' + h(r[0]) + '</strong><span>' + h(r[1]) + '</span></div>'; }).join('') + '</div>' +

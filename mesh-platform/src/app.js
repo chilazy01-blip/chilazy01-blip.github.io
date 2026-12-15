@@ -146,6 +146,7 @@
       ((r.evidence || []).length ? '<section class="section-block">' + sectionHeading('相关证据', '') + '<div class="evidence-links">' + r.evidence.map(function (e) { return external(e.url, e.title, 'evidence-item'); }).join('') + '</div></section>' : '');
   }
   function currentSources() {
+    if (MB.data.edition === 'interface-review') return window.InterfaceReview.sources(MB.data);
     var b = MB.data;
     var sourceIndexURL = b.edition === 'two-figures-one-table-v5' ? 'downloads/research-20261206/source-index.json' : b.edition === 'data-organization-v2' ? 'downloads/foundation-source-index-v2-20261204.json' : 'downloads/foundation-source-index-20261204.json';
     var featured = b.featuredSources || b.sources.map(function (s) { return s.id; });
@@ -207,6 +208,7 @@
     document.body.classList.toggle('briefing-present', presenting && briefing);
     document.body.classList.toggle('workflow-current', r.edition === 'workflow-interfaces-v3');
     document.body.classList.toggle('readable-current', r.edition === 'readable-workflow-v4');
+    document.body.classList.toggle('ir-current', r.edition === 'interface-review');
     document.body.classList.toggle('layer-current', r.edition === 'two-figures-one-table-v5');
     document.getElementById('report-sidebar').hidden = !architecture;
     document.querySelectorAll('[data-nav]').forEach(function (el) { if (el.dataset.nav === (current.area === 'catalog' ? 'appendix' : current.area)) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
@@ -222,6 +224,7 @@
       document.title = (current.area === 'catalog' ? (r.catalog[current.catalogType].length + ' 项' + ({data:'公共数据草案',interfaces:'公共接口草案',native:'原生接口说明'}[current.catalogType])) : { plan: '项目路线', reports: '汇报记录', sources: '资料与来源', appendix: '备查材料' }[current.area]) + ' | AI 原生网格平台';
     }
     main.innerHTML = html;
+    if (r.edition === 'interface-review') window.InterfaceReview.mount(r,current.page);
     updatePresentation();
     main.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -264,7 +267,7 @@
     var keys = brief ? MB.data.slides.map(function (s) { return s.id; }) : pageKeys;
     var i = keys.indexOf(current.page), total = r && ['architecture', 'briefing'].includes(r.kind) ? keys.length : 1;
     var title = brief ? MB.data.slides[Math.max(0,i)].label : r && r.kind === 'architecture' ? pageNames[current.page] : '进度汇报';
-    document.querySelector('#presentation-toolbar>div>span').textContent = ['readable-workflow-v4','two-figures-one-table-v5'].includes(r.edition) ? '本章可向下阅读 · 左右键切章 · Esc 退出' : '左右键翻页 · Esc 退出';
+    document.querySelector('#presentation-toolbar>div>span').textContent = ['readable-workflow-v4','two-figures-one-table-v5','interface-review'].includes(r.edition) ? '本章可向下阅读 · 左右键切章 · Esc 退出' : '左右键翻页 · Esc 退出';
     document.getElementById('slide-position').textContent = title + ' · ' + (total === 1 ? 1 : i + 1) + ' / ' + total;
     document.getElementById('slide-prev').disabled = total === 1 || i <= 0;
     document.getElementById('slide-next').disabled = total === 1 || i >= total - 1;
@@ -339,7 +342,7 @@
   window.addEventListener('beforeprint', preparePrint);
   window.addEventListener('hashchange', render);
   document.addEventListener('keydown', function (event) {
-    if (!presenting || dialog.open || event.altKey || event.ctrlKey || event.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) return;
+    if (!presenting || document.querySelector('dialog[open]') || dialog.open || event.altKey || event.ctrlKey || event.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) return;
     if (event.key === 'Escape') setPresentation(false);
     if (event.target.closest('[data-layer-diagram]')) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); stepPage(event.key === 'ArrowRight' ? 1 : -1); }

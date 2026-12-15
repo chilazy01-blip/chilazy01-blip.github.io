@@ -61,10 +61,10 @@ for case in proof['cases']:
 assert proof['cases'][0]['c_fast_determinant'] == 0
 assert proof['cases'][0]['exact_integer_determinant'] == proof['cases'][0]['c_adaptive_determinant'] == 1
 assert (OUT / 'downloads/predicate-counterexample.py').read_bytes() == (ROOT / 'checks/research/predicate_counterexample.py').read_bytes()
-assert len(manifest['reports']) == 4
+assert len(manifest['reports']) == 5
 current = json.loads((ROOT / 'content/briefings/2026-12-04.json').read_text())
 assert current['id'] in [r['id'] for r in manifest['reports']]
-assert manifest['reports'][0]['id'] == '2026-12-08'
+assert manifest['reports'][0]['id'] == '2026-12-15'
 assert [s['id'] for s in current['slides']] == ['overview', 'cgal', 'geogram', 'occt', 'smlib', 'integration', 'l3-scope', 'data-delivery', 'data-geometry-mesh', 'data-octree', 'interface-summary', 'interfaces', 'validation']
 current_refs = {s['id'] for s in current['sources']}
 assert len(current_refs) == len(current['sources']) == 68
