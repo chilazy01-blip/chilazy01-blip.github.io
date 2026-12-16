@@ -1,0 +1,105 @@
+<section id="assets-20261216" class="report-section route-section r6" aria-labelledby="r6-title" data-label="新增进展">
+<div class="r6-kicker">共享资产库　/　2026.12.13 → 12.16</div>
+<div class="r6-hero">
+<div>
+<h1 id="r6-title">两库已有 <em>11,985</em> 件资产<br>通过体网格验收</h1>
+<p class="r6-intro">本期把四面体制网从整件软体扩展到普通资产。按资产编号去重，已有网格的资产占两库登记量的 <b>20.37%</b>。</p>
+<div class="r6-key"><a href="#volume-20261216"><strong>11,503</strong>普通体网格 ↗<small>描述物体占据的空间</small></a>
+<a href="#whole-20261216"><strong>482</strong>整件软体 ↗<small>支持小变形分析</small></a></div>
+</div>
+<fieldset class="r6-gallery"><legend class="sr-only">切换外形和剖切示例</legend>
+<input type="radio" name="r6-shape" id="r6-box" checked><label for="r6-box">托盘箱</label>
+<input type="radio" name="r6-shape" id="r6-can"><label for="r6-can">浇水壶</label>
+<input type="radio" name="r6-shape" id="r6-roll"><label for="r6-roll">薄膜卷</label>
+<figure><img src="round6/crate.webp" alt="托盘箱完整外形与剖开后的板条和内部空间"><figcaption>托盘箱 251　·　29,938 个四面体</figcaption></figure>
+<figure><img src="round6/can.webp" alt="浇水壶的薄壁与内部空腔"><figcaption>浇水壶 488　·　22,277 个四面体</figcaption></figure>
+<figure><img src="round6/roll.webp" alt="薄膜卷的截面保留中心孔"><figcaption>薄膜卷 004　·　29,517 个四面体</figcaption></figure>
+<span>左图为外形，右图橙色部分是剖开后露出的单元面。</span>
+</fieldset>
+</div>
+<div class="r6-heading"><h2>与上期相比</h2><a href="#assets-20261213">回看 12 月 13 日汇报 →</a></div>
+<div class="r6-deltas">
+<a href="#logistics-20261216">登记资产<strong>58,849</strong><small>上期 50,362　<b>+8,487</b></small></a>
+<a href="#logistics-20261216">搬运物性估值<strong>46,839</strong><small>上期 43,139　<b>+3,700</b></small></a>
+<a href="#logistics-20261216">干木面摩擦初值<strong>20,701</strong><small>上期 19,675　<b>+1,026</b></small></a>
+<a href="#whole-20261216">整件软体网格<strong>482</strong><small>上期 278　<b>+204</b></small></a>
+</div>
+<p class="r6-note">四项有重叠。物流接收统计截至 12 月 14 日，体网格统计截至 12 月 16 日第六轮验收。<a href="#queue-20261216">第七轮已启动，10,000 件尚未计入收录量 →</a></p>
+</section>
+
+<section id="logistics-20261216" class="report-section route-section r6" aria-labelledby="r6-log" data-label="物流与摩擦">
+<div class="r6-kicker">物流接收　/　12 月 14 日批次</div>
+<h1 id="r6-log">物流库新增 8,487 件，其中 3,700 件可估算搬运物性</h1>
+<p class="r6-intro">物流库已接收 21,066 件，计划接收 22,556 件。本批逐件核验了主减面模型的文件指纹、闭合边、面朝向和体积。</p>
+<div class="r6-cols">
+<article class="r6-panel"><h2>新增模型怎么用</h2>
+<div class="r6-band" aria-hidden="true"><i style="flex:3700"></i><i style="flex:3269"></i><i style="flex:1518"></i></div>
+<dl class="r6-list">
+<div><dt>有质量、质心和惯量估值</dt><dd>3,700</dd></div>
+<div><dt>拟作固定设施</dt><dd>3,269</dd></div>
+<div><dt>结构或用途待确认</dt><dd>1,518</dd></div>
+</dl>
+<p>后两类保留归一化几何，暂不填写搬运质量。更换尺度、载荷或固定方式后，需要重算质量分布。</p>
+<p>物流库累计有 <b>9,056 件</b>搬运估值、<b>1,942 件</b>干木面摩擦初值。本批筛查 1,083 件，57 件底部支撑不足，其余 1,026 件获得初值。</p></article>
+<article class="r6-panel r6-case"><h2>空托盘 922 的坡面试验</h2>
+<img src="round6/pallet.webp" alt="空托盘 922 的网格外形和剖切，示意模型结构">
+<p>按最长边 1.20 m、空载 20 kg 估算。干木面静摩擦系数取 0.40，动摩擦系数取 0.30。</p>
+<dl class="r6-list"><div><dt>18.8° 低坡位移</dt><dd>1.30 mm</dd></div><div><dt>24.8° 高坡位移</dt><dd>295.75 mm</dd></div><div><dt>水平拖动平均牵引力</dt><dd>58.83 N</dd></div></dl>
+</article></div>
+<p class="r6-call"><b>本批 13 件抽检样本均通过。</b> MuJoCo 检查了低坡保持、高坡滑动和水平拖动。初值限室内干木面低速推滑，湿面、车轮滚动和夹爪抓取需要另行标定。</p>
+</section>
+
+<section id="whole-20261216" class="report-section route-section r6" aria-labelledby="r6-soft" data-label="整件软体">
+<div class="r6-kicker">家居整件软体　/　第五轮</div>
+<h1 id="r6-soft">上期遗留的 364 件已核查，204 件通过验收</h1>
+<p class="r6-intro">累计收录从 278 件增至 482 件。新增网格中，160 件沿用完整外表面，35 件从薄壳重建，9 件修复了局部自交。</p>
+<div class="r6-trio">
+<figure><img src="round6/sponge.webp" alt="多孔海绵剖面，中间的孔道完整贯通"><figcaption>清洁海绵 1007<small>保留原有孔道　·　29,894 个单元</small></figcaption></figure>
+<figure><img src="round6/pillow.webp" alt="薄壳重建后的床枕剖面"><figcaption>床枕 1685<small>由薄壳重建填充体　·　21,955 个单元</small></figcaption></figure>
+<figure><img src="round6/block.webp" alt="瑜伽砖剖面可见中心开口"><figcaption>瑜伽砖 1235<small>保留中心开口　·　27,576 个单元</small></figcaption></figure>
+</div>
+<div class="r6-cols r6-copy">
+<div><h2>压缩抽检通过 19 / 19 件</h2><p>从 10 个子类选样，在最大应变不超过 2% 的条件下做线弹性压缩。结果支持小变形分析，尚未验证大幅挤压、层间滑动或实际材料响应。</p></div>
+<div><h2>还有 160 件暂缓</h2><p>65 件结构或部件归属不清，42 件需辨别壳层与空气夹层，43 件薄壳重建不稳定。余下 6 件仍有自交，4 件未通过网格验收，可优先复查这 10 件。</p></div>
+</div>
+<p class="r6-note">软体范围限可按整件均质材料建模的独立资产。枕套与填充体一起运动，独立布料和刚柔组合件另行处理。</p>
+</section>
+
+<section id="volume-20261216" class="report-section route-section r6" aria-labelledby="r6-volume" data-label="体网格验收">
+<div class="r6-kicker">普通体网格　/　第六轮</div>
+<h1 id="r6-volume">第六轮处理 10,000 件，最终收录 4,097 件</h1>
+<p class="r6-intro">自动制网得到 7,174 件候选，超时重试又补回 2 件。逐件核对网格和外形，按类别查看剖切，并在源模型与网格上用相同的 81 条竖向射线检查开口和薄壁。</p>
+<div class="r6-trio r6-decisions">
+<figure><figcaption>正式收录<strong>4,097</strong></figcaption><img src="round6/film.webp" alt="薄膜卷料 016 的外形和内部空腔"><h2>薄膜卷料 016</h2><p>超时后改用分壳修复，质量和射线检查均通过。仅表示当前卷绕形态。</p></figure>
+<figure><figcaption>几何待复核<strong>3,291</strong></figcaption><img src="round6/edge.webp" alt="空托盘 476 的板条和边缘"><h2>空托盘 476</h2><p>一条射线交点数不同，向两侧平移后差异消失。可能擦过板条边缘，保留复核。</p></figure>
+<figure><figcaption>活动结构暂缓<strong>2,612</strong></figcaption><img src="round6/toaster.webp" alt="烤面包机 241 外部有推杆和旋钮"><h2>烤面包机 241</h2><p>重试后几何检查通过，但有推杆和旋钮。待核对分件与关节后再决定如何建模。</p></figure>
+</div>
+<p class="r6-call"><b>射线差异如何计数？</b> 799 件存在差异，其中 332 件已因活动线索暂缓。其余 467 件与制网未通过的 2,824 件合并，得到 3,291 件待复核。中心附近的射线无法覆盖所有偏心开口。</p>
+<details><summary>查看验收门槛与本轮实测范围</summary><p>逐件核对源文件指纹、米制尺度、正体积、单元质量和边界。收录项单件最多 29,998 个四面体，限值 30,000。边界面上限 20,000，最低单元质量 mean ratio 不低于 0.01。表面采样偏差最大为最长边的 0.9985%，上限 1%。体积相对偏差最大 2.93%，上限 5%。材料与空气的占据误差深度最大为最长边的 0.1998%，上限 0.2%。</p></details>
+</section>
+
+<section id="queue-20261216" class="report-section route-section r6" aria-labelledby="r6-queue" data-label="全库与第七轮">
+<div class="r6-kicker">全库去向　/　12 月 16 日</div>
+<h1 id="r6-queue">第七轮已启动，新增 10,000 件制网任务</h1>
+<p class="r6-intro">从第六轮验收后的剩余资产中，筛出有尺度、没有软体线索的 15,415 件。先按类别暂缓 4,687 件，再筛出 680 件有活动线索的模型。其余 10,048 件中选取 10,000 件，覆盖 195 类，分 79 组处理。</p>
+<div class="r6-cols">
+<article class="r6-panel"><h2>58,849 件资产的去向</h2>
+<div class="r6-band r6-total" aria-hidden="true"><i style="flex:11985"></i><i style="flex:5255"></i><i style="flex:13995"></i><i style="flex:470"></i><i style="flex:27144"></i></div>
+<dl class="r6-list">
+<div><dt>正式收录体网格</dt><dd>11,985</dd></div>
+<div><dt>几何待复核</dt><dd>5,255</dd></div>
+<div><dt>有活动或可拆线索</dt><dd>13,995</dd></div>
+<div><dt>待绑定 OBJ 文件</dt><dd>470</dd></div>
+<div><dt>剩余资产，含第七轮队列</dt><dd>27,144</dd></div>
+</dl>
+<p>已收录的普通体网格包括家居 9,411 件、物流 2,092 件。另有家居整件软体 482 件。</p>
+</article>
+<article class="r6-panel r6-dark"><h2>第七轮队列构成</h2>
+<div class="r6-key"><div>家居<strong>7,682</strong></div><div>物流<strong>2,318</strong></div></div>
+<p>12 月 16 日 10:24 启动。先自动制网和回读，再核对外形、活动部件及内部空腔。通过验收后才更新收录量。</p>
+<p>另有 10,744 件物流模型缺少尺度，985 件家居资产有软体线索。缺少尺度的模型保留原坐标，待补充尺寸后再换算成米。</p>
+</article>
+</div>
+<details><summary>查看六轮普通体网格新增量</summary><p>第一至第六轮依次收录 64、604、1,191、1,246、4,301 和 4,097 件，共 11,503 件。各轮均按资产编号计数，单独保留的备选版本不重复计算。</p></details>
+<p class="r6-note">以上为发布时的批次记录。物性采用工程估值，回弹与阻尼仍处于<a href="#tests-20261213">试验阶段</a>。<a href="library-physics/index.html">查看家居库 63 件代表资产 →</a></p>
+</section>

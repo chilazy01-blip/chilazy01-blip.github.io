@@ -1,5 +1,11 @@
 # 场景生成工作进展网页
 
+## 共享资产与体网格验收 · 2026-12-16
+
+[五页汇报](https://chilazy01-blip.github.io/#assets-20261216)对照 12 月 13 日发布口径，展示物流增量、整件软体、普通体网格验收及第七轮启动记录。前一期四页保留在历史归档。正式收录累计 11,985 件，第七轮 10,000 件单列为启动批次。
+
+在实验工作区运行 `python3 content/round6/import_snapshot.py` 核验冻结批次并复制展示图。发布仅使用 `content/round6/` 的页面和静态图片，不依赖原始模型或正在运行的制网任务。修改快照后应同步复核页面文字和统计。用 `./publish.sh --check` 检查。
+
 ## 两库物性进展 · 2026-12-13
 
 本期打开 [public/index.html](public/index.html)，依次查看两库概览、摩擦与抽检、整件软体、回弹与阻尼。上一期七页移到历史归档，原锚点仍可用。家居样例目录与 12 月 13 日摩擦总表同步，旧版汇报保留原统计时点。
@@ -40,7 +46,7 @@ python3 content/library-physics/import_friction.py ../scene_runs/friction_basic_
 - 换电脑时解压 `scene-report-offline.zip`，保留完整目录再打开 `index.html`。视频和图片均是相对路径，不依赖网络。
 - 证据摘要可展开，原始报告、服务器路径、模型和训练数据不随公开网站上传。历史比较表筛选、场景视图切换、视频和动图交互继续保留。
 
-直达：[本期汇报](public/index.html#assets-20261213) · [项目路线](https://chilazy01-blip.github.io/#project-goal) · [GRAIL参考](https://chilazy01-blip.github.io/#reference-grail) · [RoboSimStudio参考](https://chilazy01-blip.github.io/#reference-robosim) · [历史归档](https://chilazy01-blip.github.io/#history)。
+直达：[本期汇报](public/index.html#assets-20261216) · [项目路线](https://chilazy01-blip.github.io/#project-goal) · [GRAIL参考](https://chilazy01-blip.github.io/#reference-grail) · [RoboSimStudio参考](https://chilazy01-blip.github.io/#reference-robosim) · [历史归档](https://chilazy01-blip.github.io/#history)。
 
 ## 内容与证据
 

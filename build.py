@@ -152,8 +152,13 @@ def generate():
     template = (HERE/'content/page.html').read_text()
     replacements = {'metrics': metrics,'stages': stages,'papers': papers,'comparisons': comparisons,'plans': plans,'evidence': evidence_items,'frames': frames,'evidence_count':str(len(DATA['evidence']))}
     runpy.run_path(str(HERE/'content/model-demos/registry.py'))['build']()
+    round6 = HERE/'content/round6'
+    replacements['round6_report'] = (round6/'section.html').read_text()
+    shutil.copytree(round6/'media', OUT/'round6', dirs_exist_ok=True)
     round4 = HERE/'content/round4'
-    replacements['round4_report'] = (round4/'section.html').read_text()
+    replacements['round4_report'] = (round4/'section.html').read_text().replace(
+        '共享资产库 · 2026 年 12 月 13 日', '共享资产库', 1).replace(
+        '<div class="eyebrow">', '<div class="eyebrow">历史记录 · 2026-12-13　/　')
     shutil.copytree(round4/'media', OUT/'round4', dirs_exist_ok=True)
     library = HERE/'content/library-physics'
     replacements['library_mass_report'] = runpy.run_path(str(library/'render.py'))['build'](OUT)
