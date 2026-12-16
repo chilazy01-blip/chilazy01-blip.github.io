@@ -152,8 +152,12 @@ def generate():
     template = (HERE/'content/page.html').read_text()
     replacements = {'metrics': metrics,'stages': stages,'papers': papers,'comparisons': comparisons,'plans': plans,'evidence': evidence_items,'frames': frames,'evidence_count':str(len(DATA['evidence']))}
     runpy.run_path(str(HERE/'content/model-demos/registry.py'))['build']()
+    round8 = HERE/'content/round8'
+    replacements['round8_report'] = (round8/'section.html').read_text()
+    shutil.copytree(round8/'media', OUT/'round8', dirs_exist_ok=True)
     round6 = HERE/'content/round6'
-    replacements['round6_report'] = (round6/'section.html').read_text()
+    replacements['round6_report'] = (round6/'section.html').read_text().replace(
+        '<div class="r6-kicker">', '<div class="r6-kicker">历史记录 · 2026-12-16　/　')
     shutil.copytree(round6/'media', OUT/'round6', dirs_exist_ok=True)
     round4 = HERE/'content/round4'
     replacements['round4_report'] = (round4/'section.html').read_text().replace(

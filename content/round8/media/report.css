@@ -1,0 +1,14 @@
+#r8-box:checked~figure:nth-of-type(1),#r8-board:checked~figure:nth-of-type(2),#r8-rack:checked~figure:nth-of-type(3){display:block}
+.r8 .r8-img{display:block;width:100%;object-fit:contain;max-height:211px;margin:6px auto 14px}
+.r8 .r8-bar{display:flex;gap:3px;height:12px;border-radius:5px;overflow:hidden;margin:16px 0}
+.r8 .r8-bar span{background:var(--teal)}
+.r8 .r8-bar span+span{background:#7991a4}
+.r8 .r8-bar span+span+span{background:#d5944d}
+.r8 .r8-evidence{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}
+.r8 .r8-evidence figure{margin:0}
+.r8 .r8-evidence figcaption{font-size:14px;text-align:center}
+.r8 .r8-evidence img{display:block;width:100%}
+.r8 .r6-panel h2{margin-top:0}
+.r8 .r6-hero h1{font-size:clamp(26px,3vw,44px)}
+@media(max-width:700px){.r8 .r8-evidence{grid-template-columns:1fr}.r8 .r6-heading{flex-wrap:wrap;gap:8px}}
+@media print{.r8 .r8-img{max-height:158px}}
