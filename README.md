@@ -1,5 +1,11 @@
 # 场景生成工作进展网页
 
+## 三库网格验收 · 2026-12-18
+
+[五页汇报](https://chilazy01-blip.github.io/#assets-20261218)与 [PDF](https://chilazy01-blip.github.io/round17/report.pdf) 均以 12 月 16 日的 11,985 件为基线。第七至十七轮净增 2,884 件，含 12 月 17 日已公布的 2,487 件。逐轮增量见 [CSV](content/round17/media/rounds.csv)。前两期保留原锚点。
+
+在实验工作区可用含 NumPy 和 Pillow 的 Python 执行 `python3 -B content/round17/import_snapshot.py`，核对各轮正式索引并渲染剖面。页面和 PDF 是发布时的固定快照，构建只读取静态资料。执行 `./publish.sh --check` 检查构建。
+
 ## 两轮网格验收 · 2026-12-17
 
 [四页汇报](https://chilazy01-blip.github.io/#assets-20261217)从 12 月 16 日发布的 11,985 件算起，更新第七、八轮验收和软体专项。上一期五页按原地址保留。网站仅使用 `content/round8` 下的汇总和展示图，运行 `./publish.sh --check` 可以离线核验构建结果。
