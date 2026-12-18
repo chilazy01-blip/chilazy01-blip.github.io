@@ -2,13 +2,9 @@
 
 ## 三库网格验收 · 2026-12-18
 
-[五页汇报](https://chilazy01-blip.github.io/#assets-20261218)与 [PDF](https://chilazy01-blip.github.io/round17/report.pdf) 均以 12 月 16 日的 11,985 件为基线。第七至十七轮净增 2,884 件，含 12 月 17 日已公布的 2,487 件。逐轮增量见 [CSV](content/round17/media/rounds.csv)。前两期保留原锚点。
+[七页汇报](https://chilazy01-blip.github.io/#assets-20261218)与 [PDF](https://chilazy01-blip.github.io/round17/report.pdf) 均以 12 月 16 日的 11,985 件为基线。第七至十七轮净增 2,884 件，涵盖批量验收、物流尺度、几何修复、质量分配与整件软体。逐轮增量见 [CSV](content/round17/media/rounds.csv)。上期为 12 月 16 日，已有的中间版本书签会打开本期相应章节。
 
 在实验工作区可用含 NumPy 和 Pillow 的 Python 执行 `python3 -B content/round17/import_snapshot.py`，核对各轮正式索引并渲染剖面。页面和 PDF 是发布时的固定快照，构建只读取静态资料。执行 `./publish.sh --check` 检查构建。
-
-## 两轮网格验收 · 2026-12-17
-
-[四页汇报](https://chilazy01-blip.github.io/#assets-20261217)从 12 月 16 日发布的 11,985 件算起，更新第七、八轮验收和软体专项。上一期五页按原地址保留。网站仅使用 `content/round8` 下的汇总和展示图，运行 `./publish.sh --check` 可以离线核验构建结果。
 
 ## 共享资产与体网格验收 · 2026-12-16
 
@@ -56,7 +52,7 @@ python3 content/library-physics/import_friction.py ../scene_runs/friction_basic_
 - 换电脑时解压 `scene-report-offline.zip`，保留完整目录再打开 `index.html`。视频和图片均是相对路径，不依赖网络。
 - 证据摘要可展开，原始报告、服务器路径、模型和训练数据不随公开网站上传。历史比较表筛选、场景视图切换、视频和动图交互继续保留。
 
-直达：[本期汇报](public/index.html#assets-20261217) · [项目路线](https://chilazy01-blip.github.io/#project-goal) · [GRAIL参考](https://chilazy01-blip.github.io/#reference-grail) · [RoboSimStudio参考](https://chilazy01-blip.github.io/#reference-robosim) · [历史归档](https://chilazy01-blip.github.io/#history)。
+直达：[本期汇报](public/index.html#assets-20261218) · [项目路线](https://chilazy01-blip.github.io/#project-goal) · [GRAIL参考](https://chilazy01-blip.github.io/#reference-grail) · [RoboSimStudio参考](https://chilazy01-blip.github.io/#reference-robosim) · [历史归档](https://chilazy01-blip.github.io/#history)。
 
 ## 内容与证据
 

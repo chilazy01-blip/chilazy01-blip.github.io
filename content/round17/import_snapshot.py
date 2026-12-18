@@ -41,6 +41,18 @@ assert Counter(v[k]['library'] for k in v.keys()-old.keys()) == dict(home=1809,l
 assert Counter(all_assets[k]['library'] for k in all_assets.keys()-original.keys()) == dict(logistics=950,factory=21968)
 pool = read(folder(14)/'未收录候选.jsonl').keys() | read(folder(14)/'release/new_meshes.jsonl').keys()
 assert len(pool)==6617 and pool-(v.keys()-before_review.keys())==read(folder(17)/'未收录候选.jsonl').keys()
+# Match the initial logistics cohorts to the current release, without adding them twice.
+scale = read(folder(8)/'release/source_unit_index.jsonl')
+review = read(folder(8)/'release/logistics_review.jsonl')
+clues = read(folder(8)/'logistics/normalized_checks.jsonl')
+assert (len(scale),len(review),len(clues)) == (4152,1191,78)
+assert not scale.keys() & review.keys() and clues.keys() <= scale.keys()
+for batch, count in [(scale,223),(review,4)]:
+    accepted = batch.keys() & v.keys()
+    assert len(accepted)==count
+    assert all(batch[k]['source_sha256']==v[k]['source_sha256'] for k in accepted)
+assert clues.keys() & v.keys() == {'prompt_floor-and-access_783'}
+assert not v['prompt_floor-and-access_783']['deformable']
 for name in ['main','variants']:
     data = json.loads((folder(11)/(name+'.json')).read_text())
     assert data['checked']==22918 and not data['errors']

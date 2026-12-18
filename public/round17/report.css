@@ -88,3 +88,36 @@
 .r17-stages>div{padding-top:14px}
 .r17-grid,.r17-note,.r17-end{margin-top:18px}
 }
+.r17 .r17-three,.r17-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.r17-strip{margin:16px 0 22px}
+.r17-strip figure{display:flex;align-items:center;background:white;padding:10px 12px;gap:12px;border-radius:10px}
+.r17-strip img{width:49%;height:auto}
+.r17-strip figcaption,.r17-pair figcaption{font-size:15px}
+.r17-strip small{font-size:13px}
+.r17-three .r17-box{padding:18px}
+.r17-three .r17-box img{height:clamp(88px,9vw,139px);margin:10px auto}
+.r17-three figcaption{font-size:18px}
+.r17-soft figcaption{font-size:16px}
+.r17 .r17-caption{font-size:14px;color:var(--muted);margin-top:14px}
+.r17-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;text-align:center}
+.r17-pair img{height:auto;max-height:112px;margin:0 auto 5px}
+.r17-box p+p{margin-top:8px}
+@media(max-width:880px){
+.r17 .r17-three,.r17-strip{grid-template-columns:1fr}
+.r17-strip{gap:6px}
+.r17-strip img{max-height:85px;object-fit:contain}
+.r17-three .r17-box img{height:auto;max-height:165px}
+.r17-strip figcaption,.r17-pair figcaption{font-size:14px}
+}
+@media print{
+.r17 .r17-three,.r17-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.r17-strip{margin:12px 0 20px}
+.r17-strip figure{padding:5px;gap:9px}
+.r17-strip small,.r17 .r17-caption{font-size:13px}
+.r17-three .r17-box{padding:13px}
+.r17-three .r17-box img{height:100px;margin:6px auto}
+.r17-three figcaption{font-size:16px}
+.r17-soft figcaption{font-size:15px}
+.r17-pair img{height:85px}
+.r17 .r17-soft p,#logistics-20261218 .r17-box p{font-size:14px}
+}

@@ -156,8 +156,6 @@ def generate():
     replacements['round17_report'] = (round17/'section.html').read_text()
     shutil.copytree(round17/'media', OUT/'round17', dirs_exist_ok=True)
     round8 = HERE/'content/round8'
-    replacements['round8_report'] = (round8/'section.html').read_text().replace(
-        '<div class="r6-kicker">', '<div class="r6-kicker">历史记录 · 2026-12-17　/　')
     shutil.copytree(round8/'media', OUT/'round8', dirs_exist_ok=True)
     round6 = HERE/'content/round6'
     replacements['round6_report'] = (round6/'section.html').read_text().replace(

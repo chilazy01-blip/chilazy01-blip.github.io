@@ -133,7 +133,16 @@
     navigate(target);
   });
 
+  // Keep bookmarks to the interim pages on the corresponding merged section.
+  const mergedSections = new Map(['assets', 'volume', 'logistics', 'whole'].map(
+    topic => ['#' + topic + '-20261217', '#' + topic + '-20261218']
+  ));
   function followHash() {
+    const merged = mergedSections.get(location.hash);
+    if (merged) {
+      try { history.replaceState(history.state, '', merged); }
+      catch (_) { location.replace(merged); return; }
+    }
     const target = document.getElementById(location.hash.slice(1));
     if (target && target !== document.getElementById('main')) navigate(target, false);
     else showSection(document.getElementById(groups[0].dataset.entry));
